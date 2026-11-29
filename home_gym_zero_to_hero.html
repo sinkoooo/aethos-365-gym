@@ -51,41 +51,38 @@
   </script>
   <style>
     :root {
-      --bg-dark: #050811;
-      --bg-mesh: radial-gradient(ellipse 90% 55% at 50% -20%, rgba(56, 189, 248, 0.16) 0%, transparent 65%),
-                 radial-gradient(ellipse 70% 50% at 95% 85%, rgba(139, 92, 246, 0.12) 0%, transparent 55%),
-                 radial-gradient(ellipse 65% 45% at 5% 75%, rgba(16, 185, 129, 0.09) 0%, transparent 50%),
-                 radial-gradient(circle at 50% 40%, rgba(15, 23, 42, 0.5) 0%, transparent 80%),
-                 #050811;
-      --bg-surface: rgba(13, 20, 36, 0.78);
-      --bg-surface-elevated: rgba(18, 28, 50, 0.88);
-      --bg-card: rgba(15, 23, 42, 0.72);
-      --bg-card-hover: rgba(22, 34, 62, 0.92);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-subtle: rgba(255, 255, 255, 0.05);
-      --border-glass: rgba(255, 255, 255, 0.12);
-      --border-focus: #38bdf8;
-      --cyan: #38bdf8;
-      --cyan-glow: rgba(56, 189, 248, 0.38);
-      --emerald: #10b981;
-      --emerald-glow: rgba(16, 185, 129, 0.38);
-      --amber: #fbbf24;
-      --amber-glow: rgba(251, 191, 36, 0.38);
-      --rose: #f43f5e;
-      --rose-glow: rgba(244, 63, 94, 0.38);
-      --purple: #a855f7;
-      --purple-glow: rgba(168, 85, 247, 0.38);
-      --electric-blue: #3b82f6;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 18px;
-      --radius-xl: 24px;
-      --shadow-glow: 0 10px 35px -10px rgba(56, 189, 248, 0.35);
-      --shadow-card: 0 14px 34px -8px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
-      --shadow-card-hover: 0 20px 48px -10px rgba(0, 0, 0, 0.8), 0 0 28px -6px rgba(56, 189, 248, 0.25), inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+      --bg-dark: #0c0e12;
+      --bg-mesh: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(255, 255, 255, 0.03) 0%, transparent 65%),
+                 #0c0e12;
+      --bg-surface: #13161d;
+      --bg-surface-elevated: #191d26;
+      --bg-card: #14171f;
+      --bg-card-hover: #1a1e28;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-subtle: rgba(255, 255, 255, 0.04);
+      --border-glass: rgba(255, 255, 255, 0.09);
+      --border-focus: #5fa8d3;
+      --cyan: #5fa8d3;
+      --cyan-glow: rgba(95, 168, 211, 0.16);
+      --emerald: #2e9e6b;
+      --emerald-glow: rgba(46, 158, 107, 0.16);
+      --amber: #d99b26;
+      --amber-glow: rgba(217, 155, 38, 0.16);
+      --rose: #c94a58;
+      --rose-glow: rgba(201, 74, 88, 0.16);
+      --purple: #7c859e;
+      --purple-glow: rgba(124, 133, 158, 0.16);
+      --electric-blue: #4a7ebb;
+      --text: #f1f5f9;
+      --text-muted: #9aa3b2;
+      --text-dim: #646e80;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+      --shadow-glow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.42);
+      --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.55);
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     }
@@ -142,8 +139,8 @@
     /* TOP HEADER: MODERN FLOATING FROSTED DOCK */
     .top-header {
       background: rgba(6, 9, 19, 0.82);
-      backdrop-filter: blur(28px) saturate(200%);
-      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      backdrop-filter: blur(28px) ;
+      -webkit-backdrop-filter: blur(28px) ;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.7), inset 0 -1px 0 rgba(255, 255, 255, 0.03);
       position: sticky;
@@ -324,8 +321,8 @@
       right: 0;
       width: 270px;
       background: rgba(10, 16, 30, 0.97);
-      backdrop-filter: blur(30px) saturate(190%);
-      -webkit-backdrop-filter: blur(30px) saturate(190%);
+      backdrop-filter: blur(30px) ;
+      -webkit-backdrop-filter: blur(30px) ;
       border: 1px solid rgba(56, 189, 248, 0.3);
       border-radius: 16px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 30px rgba(56, 189, 248, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.12);
@@ -1134,15 +1131,15 @@
     }
 
     .hud-pod-fill.cyan {
-      background: linear-gradient(90deg, #00f2fe, #38bdf8);
+      background: linear-gradient(90deg, #5fa8d3, #38bdf8);
       box-shadow: 0 0 6px rgba(56, 189, 248, 0.5);
     }
 
     /* ── SLEEK DAILY READINESS & HYDRATION BIOMETRIC COCKPIT ── */
     .readiness-strip {
       background: linear-gradient(135deg, rgba(13, 20, 36, 0.78) 0%, rgba(8, 14, 26, 0.88) 100%);
-      backdrop-filter: blur(24px) saturate(190%);
-      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      backdrop-filter: blur(24px) ;
+      -webkit-backdrop-filter: blur(24px) ;
       border: 1px solid rgba(56, 189, 248, 0.16);
       box-shadow: 0 12px 35px -8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       border-radius: var(--radius-md);
@@ -1239,10 +1236,10 @@
     }
 
     .btn-energy.active-high {
-      background: linear-gradient(135deg, rgba(0, 242, 254, 0.22), rgba(56, 189, 248, 0.22));
-      border-color: rgba(0, 242, 254, 0.65);
+      background: linear-gradient(135deg, rgba(95, 168, 211, 0.22), rgba(56, 189, 248, 0.22));
+      border-color: rgba(95, 168, 211, 0.65);
       color: var(--cyan);
-      box-shadow: 0 0 12px rgba(0, 242, 254, 0.35);
+      box-shadow: 0 0 12px rgba(95, 168, 211, 0.35);
     }
 
     .btn-energy.active-norm {
@@ -1344,14 +1341,14 @@
     .water-cup:hover {
       transform: translateY(-1px) scale(1.06);
       border-color: var(--cyan);
-      box-shadow: 0 2px 8px rgba(0, 242, 254, 0.35);
+      box-shadow: 0 2px 8px rgba(95, 168, 211, 0.35);
     }
 
     .water-cup.filled {
-      background: linear-gradient(180deg, rgba(0, 242, 254, 0.45) 0%, rgba(37, 99, 235, 0.65) 100%);
+      background: linear-gradient(180deg, rgba(95, 168, 211, 0.45) 0%, rgba(37, 99, 235, 0.65) 100%);
       border-color: var(--cyan);
       color: #fff;
-      box-shadow: 0 0 8px rgba(0, 242, 254, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 8px rgba(95, 168, 211, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
       animation: waterCupSplash 0.3s ease;
     }
 
@@ -1378,7 +1375,7 @@
     .water-quick-btn:hover {
       background: var(--cyan);
       color: #000;
-      box-shadow: 0 0 8px rgba(0, 242, 254, 0.4);
+      box-shadow: 0 0 8px rgba(95, 168, 211, 0.4);
     }
 
     /* DAY CONTROLLER DOCK */
@@ -1574,8 +1571,8 @@
 
     .workout-main {
       background: rgba(13, 20, 36, 0.72);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(24px) ;
+      -webkit-backdrop-filter: blur(24px) ;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: var(--radius-xl);
       padding: 24px 26px;
@@ -1676,8 +1673,8 @@
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
     }
     .stage-min-warmup {
-      background: linear-gradient(135deg, rgba(0, 242, 254, 0.09) 0%, rgba(168, 85, 247, 0.07) 100%);
-      border: 1px dashed rgba(0, 242, 254, 0.38);
+      background: linear-gradient(135deg, rgba(95, 168, 211, 0.09) 0%, rgba(168, 85, 247, 0.07) 100%);
+      border: 1px dashed rgba(95, 168, 211, 0.38);
     }
     .stage-min-cooldown {
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.09) 0%, rgba(56, 189, 248, 0.07) 100%);
@@ -1701,7 +1698,7 @@
       align-items: center;
       gap: 6px;
       transition: all 0.2s;
-      box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+      box-shadow: 0 0 15px rgba(95, 168, 211, 0.4);
     }
 
     .btn-launch-warmup:hover {
@@ -1719,9 +1716,9 @@
       text-transform: uppercase;
     }
     .pillar-warmup {
-      background: rgba(0, 242, 254, 0.15);
+      background: rgba(95, 168, 211, 0.15);
       color: var(--cyan);
-      border: 1px solid rgba(0, 242, 254, 0.3);
+      border: 1px solid rgba(95, 168, 211, 0.3);
     }
     .pillar-cooldown {
       background: rgba(16, 185, 129, 0.15);
@@ -1748,15 +1745,15 @@
       transition: all 0.2s ease;
     }
     .mobility-chip:hover {
-      background: rgba(0, 242, 254, 0.12);
+      background: rgba(95, 168, 211, 0.12);
       border-color: var(--cyan);
       color: #fff;
     }
     .mobility-chip.active {
-      background: rgba(0, 242, 254, 0.2);
+      background: rgba(95, 168, 211, 0.2);
       border-color: var(--cyan);
       color: var(--cyan);
-      box-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+      box-shadow: 0 0 10px rgba(95, 168, 211, 0.3);
     }
     .mobility-chip.cooldown-chip:hover {
       background: rgba(16, 185, 129, 0.12);
@@ -1794,11 +1791,11 @@
     .warmup-player-hud,
     .cooldown-player-hud {
       background: linear-gradient(145deg, rgba(20, 31, 58, 0.95) 0%, rgba(13, 21, 40, 0.98) 100%);
-      border: 1.5px solid rgba(0, 242, 254, 0.45);
+      border: 1.5px solid rgba(95, 168, 211, 0.45);
       border-radius: var(--radius-md);
       padding: 20px;
       margin-bottom: 20px;
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 242, 254, 0.15);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(95, 168, 211, 0.15);
       animation: fadeIn 0.3s ease;
     }
     .cooldown-player-hud {
@@ -1810,7 +1807,7 @@
       width: 72px;
       height: 72px;
       border-radius: 50%;
-      background: rgba(0, 242, 254, 0.08);
+      background: rgba(95, 168, 211, 0.08);
       border: 2.5px solid var(--cyan);
       display: flex;
       flex-direction: column;
@@ -1820,7 +1817,7 @@
       font-weight: 800;
       font-size: 1.35rem;
       color: var(--cyan);
-      box-shadow: 0 0 20px rgba(0, 242, 254, 0.35);
+      box-shadow: 0 0 20px rgba(95, 168, 211, 0.35);
       flex-shrink: 0;
     }
     .cooldown-player-hud .player-clock-circle {
@@ -1877,7 +1874,7 @@
       border-left-color: var(--emerald);
     }
     .technique-card:hover {
-      border-color: rgba(0, 242, 254, 0.5);
+      border-color: rgba(95, 168, 211, 0.5);
       transform: translateY(-1px);
     }
     .technique-card.minimized {
@@ -1931,7 +1928,7 @@
     }
 
     .tech-why-callout {
-      background: rgba(0, 242, 254, 0.06);
+      background: rgba(95, 168, 211, 0.06);
       border-left: 3px solid var(--cyan);
       padding: 10px 14px;
       border-radius: 0 6px 6px 0;
@@ -1991,8 +1988,8 @@
       align-items: center;
       gap: 10px;
       background: rgba(13, 20, 36, 0.75);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) ;
+      -webkit-backdrop-filter: blur(20px) ;
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 99px;
       padding: 5px 14px 5px 8px;
@@ -2299,8 +2296,8 @@
       bottom: 84px;
       right: 24px;
       background: rgba(10, 16, 30, 0.88);
-      backdrop-filter: blur(28px) saturate(190%);
-      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      backdrop-filter: blur(28px) ;
+      -webkit-backdrop-filter: blur(28px) ;
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 99px;
       padding: 6px 14px 6px 8px;
@@ -2331,9 +2328,9 @@
       width: 100vw;
       height: 100vh;
       background: radial-gradient(circle at 50% 20%, rgba(10, 20, 44, 0.88) 0%, rgba(4, 8, 20, 0.94) 70%, rgba(2, 4, 12, 0.97) 100%);
-      backdrop-filter: blur(28px) saturate(190%);
-      -webkit-backdrop-filter: blur(28px) saturate(190%);
-      border: 2px solid rgba(0, 242, 254, 0.35);
+      backdrop-filter: blur(28px) ;
+      -webkit-backdrop-filter: blur(28px) ;
+      border: 2px solid rgba(95, 168, 211, 0.35);
       z-index: 100000;
       display: flex;
       flex-direction: column;
@@ -2357,35 +2354,18 @@
     .set-music-graphics-hud.active ~ .floating-music-capsule {
       display: none !important;
     }
-    /* HIGH-IMPACT BASS PULSE (AURA ONLY, ZERO SCREEN JITTER) */
+    /* SUBTLE MATTE STEEL BASS EDGE REACTION (SOBER GYM MONITOR) */
     .set-music-graphics-hud.hud-heavy-bass {
-      animation: hudNeonBreathingFS 3.5s ease-in-out infinite alternate, hudBassGlowPulse 0.18s ease-in-out infinite alternate !important;
-      border-color: rgba(0, 242, 254, 0.95) !important;
-      box-shadow: inset 0 0 140px rgba(0, 242, 254, 0.4), 0 0 75px rgba(0, 242, 254, 0.7), 0 0 110px rgba(168, 85, 247, 0.35) !important;
+      border-color: rgba(95, 168, 211, 0.45) !important;
+      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.65) !important;
     }
     @keyframes hudBassGlowPulse {
-      0% {
-        box-shadow: inset 0 0 80px rgba(0, 242, 254, 0.2), 0 0 45px rgba(0, 242, 254, 0.35);
-        border-color: rgba(0, 242, 254, 0.5);
-      }
-      100% {
-        box-shadow: inset 0 0 150px rgba(0, 242, 254, 0.45), 0 0 85px rgba(0, 242, 254, 0.75), 0 0 120px rgba(168, 85, 247, 0.4);
-        border-color: rgba(0, 242, 254, 0.95);
-      }
+      0% { border-color: rgba(95, 168, 211, 0.2); }
+      100% { border-color: rgba(95, 168, 211, 0.45); }
     }
     @keyframes hudNeonBreathingFS {
-      0% {
-        box-shadow: inset 0 0 80px rgba(0, 242, 254, 0.16), 0 0 40px rgba(0, 0, 0, 0.85);
-        border-color: rgba(0, 242, 254, 0.4);
-      }
-      50% {
-        box-shadow: inset 0 0 120px rgba(168, 85, 247, 0.24), 0 0 60px rgba(168, 85, 247, 0.3);
-        border-color: rgba(168, 85, 247, 0.7);
-      }
-      100% {
-        box-shadow: inset 0 0 100px rgba(244, 63, 94, 0.2), 0 0 50px rgba(244, 63, 94, 0.25);
-        border-color: rgba(0, 242, 254, 0.6);
-      }
+      0% { border-color: rgba(255, 255, 255, 0.08); }
+      100% { border-color: rgba(95, 168, 211, 0.22); }
     }
     /* DOCKED MODE (PICTURE-IN-PICTURE / BOTTOM DOCK) */
     .set-music-graphics-hud.docked {
@@ -2401,11 +2381,11 @@
       max-height: 86vh;
       border-radius: 22px;
       padding: 14px 20px;
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.95), 0 0 40px rgba(0, 242, 254, 0.35);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.95), 0 0 40px rgba(95, 168, 211, 0.35);
       background: linear-gradient(155deg, rgba(8, 14, 30, 0.93) 0%, rgba(4, 7, 18, 0.98) 100%);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1.5px solid rgba(0, 242, 254, 0.45);
+      backdrop-filter: blur(24px) ;
+      -webkit-backdrop-filter: blur(24px) ;
+      border: 1.5px solid rgba(95, 168, 211, 0.45);
       z-index: 100000;
     }
     .set-music-graphics-hud.docked .set-hud-hero-ex {
@@ -2488,8 +2468,8 @@
       gap: 8px;
       padding: 3px 10px;
       border-radius: 99px;
-      background: rgba(0, 242, 254, 0.08);
-      border: 1px solid rgba(0, 242, 254, 0.25);
+      background: rgba(95, 168, 211, 0.08);
+      border: 1px solid rgba(95, 168, 211, 0.25);
       color: #38bdf8;
       font-weight: 700;
       font-size: 0.74rem;
@@ -2503,8 +2483,8 @@
       letter-spacing: 0.4px;
       padding: 2px 7px;
       border-radius: 99px;
-      background: linear-gradient(135deg, rgba(0, 242, 254, 0.18), rgba(168, 85, 247, 0.22));
-      border: 1px solid rgba(0, 242, 254, 0.4);
+      background: linear-gradient(135deg, rgba(95, 168, 211, 0.18), rgba(168, 85, 247, 0.22));
+      border: 1px solid rgba(95, 168, 211, 0.4);
       color: #38bdf8;
     }
     .set-hud-hero {
@@ -2531,11 +2511,11 @@
       letter-spacing: 1.5px;
       padding: 3px 12px;
       border-radius: 99px;
-      background: linear-gradient(135deg, rgba(0, 242, 254, 0.18), rgba(168, 85, 247, 0.22));
-      border: 1px solid rgba(0, 242, 254, 0.5);
-      color: #00f2fe;
+      background: linear-gradient(135deg, rgba(95, 168, 211, 0.18), rgba(168, 85, 247, 0.22));
+      border: 1px solid rgba(95, 168, 211, 0.5);
+      color: #5fa8d3;
       margin-bottom: 6px;
-      box-shadow: 0 0 16px rgba(0, 242, 254, 0.25);
+      box-shadow: 0 0 16px rgba(95, 168, 211, 0.25);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
     }
@@ -2547,7 +2527,7 @@
       letter-spacing: -0.5px;
       line-height: 1.1;
       margin-bottom: 10px;
-      text-shadow: 0 0 35px rgba(0, 242, 254, 0.6), 0 2px 10px rgba(0,0,0,0.8);
+      text-shadow: 0 0 35px rgba(95, 168, 211, 0.6), 0 2px 10px rgba(0,0,0,0.8);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
     /* ACTIVE SET REACTIVE SOUNDWAVE STAGE & PACER */
@@ -2557,7 +2537,7 @@
       max-width: 920px;
       height: clamp(140px, 24vh, 230px);
       background: radial-gradient(ellipse 90% 90% at 50% 50%, rgba(13, 22, 46, 0.6) 0%, rgba(4, 7, 18, 0.8) 100%);
-      border: 1px solid rgba(0, 242, 254, 0.3);
+      border: 1px solid rgba(95, 168, 211, 0.3);
       border-radius: 18px;
       overflow: hidden;
       box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.75), 0 12px 36px rgba(0, 0, 0, 0.5);
@@ -2577,10 +2557,10 @@
       bottom: 0;
       left: 0;
       height: 4px;
-      background: linear-gradient(90deg, #00f2fe, #a855f7, #f43f5e, #10b981);
+      background: linear-gradient(90deg, #5fa8d3, #a855f7, #f43f5e, #10b981);
       width: 0%;
       transition: width 0.1s linear;
-      box-shadow: 0 0 14px #00f2fe;
+      box-shadow: 0 0 14px #5fa8d3;
       z-index: 5;
     }
     .set-hud-tempo-callout {
@@ -2595,7 +2575,7 @@
       padding: 5px 16px;
       border-radius: 99px;
       background: rgba(10, 18, 36, 0.75);
-      border: 1px solid rgba(0, 242, 254, 0.3);
+      border: 1px solid rgba(95, 168, 211, 0.3);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       color: #fff;
@@ -2695,8 +2675,8 @@
       box-shadow: 0 0 30px rgba(16, 185, 129, 0.55);
     }
     .btn-start-set {
-      background: linear-gradient(135deg, rgba(0, 242, 254, 0.15), rgba(168, 85, 247, 0.2));
-      border: 1px solid rgba(0, 242, 254, 0.4);
+      background: linear-gradient(135deg, rgba(95, 168, 211, 0.15), rgba(168, 85, 247, 0.2));
+      border: 1px solid rgba(95, 168, 211, 0.4);
       color: #38bdf8;
       font-weight: 700;
       font-size: 0.74rem;
@@ -2710,9 +2690,9 @@
       gap: 4px;
     }
     .btn-start-set:hover {
-      background: linear-gradient(135deg, #00f2fe, #a855f7);
+      background: linear-gradient(135deg, #5fa8d3, #a855f7);
       color: #000;
-      box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+      box-shadow: 0 0 15px rgba(95, 168, 211, 0.5);
     }
     .btn-start-set.active-set {
       background: linear-gradient(135deg, #ec4899, #8b5cf6);
@@ -2727,7 +2707,7 @@
       100% { transform: scale(1); box-shadow: 0 0 10px rgba(236, 72, 153, 0.5); }
     }
     .active-working-set-row {
-      background: rgba(0, 242, 254, 0.08) !important;
+      background: rgba(95, 168, 211, 0.08) !important;
       border-left: 3px solid var(--cyan) !important;
     }
     .focus-music-visualizer-dock {
@@ -2735,7 +2715,7 @@
       max-width: 580px;
       margin: 12px auto 0 auto;
       background: rgba(0, 0, 0, 0.4);
-      border: 1px solid rgba(0, 242, 254, 0.3);
+      border: 1px solid rgba(95, 168, 211, 0.3);
       border-radius: 12px;
       padding: 8px 12px;
       overflow: hidden;
@@ -2756,7 +2736,7 @@
     .live-music-visualizer-dock {
       width: 100%;
       background: rgba(0, 0, 0, 0.4);
-      border: 1px solid rgba(0, 242, 254, 0.25);
+      border: 1px solid rgba(95, 168, 211, 0.25);
       border-radius: 10px;
       padding: 6px 10px;
       margin-bottom: 12px;
@@ -3087,8 +3067,8 @@
       content-visibility: auto;
       contain-intrinsic-size: 0 450px;
       background: rgba(13, 20, 36, 0.65);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) ;
+      -webkit-backdrop-filter: blur(20px) ;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: var(--radius-lg);
       padding: 22px;
@@ -3360,9 +3340,9 @@
     }
 
     .btn-hold-timer {
-      background: linear-gradient(135deg, rgba(0, 242, 254, 0.12), rgba(56, 189, 248, 0.12));
-      border: 1px solid rgba(0, 242, 254, 0.4);
-      color: #00f2fe;
+      background: linear-gradient(135deg, rgba(95, 168, 211, 0.12), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(95, 168, 211, 0.4);
+      color: #5fa8d3;
       padding: 5px 10px;
       border-radius: 4px;
       font-size: 0.78rem;
@@ -3373,7 +3353,7 @@
       transition: all 0.2s;
       font-weight: 600;
     }
-    .btn-hold-timer:hover { background: rgba(0, 242, 254, 0.22); }
+    .btn-hold-timer:hover { background: rgba(95, 168, 211, 0.22); }
     .btn-hold-timer.running {
       background: rgba(251, 191, 36, 0.18);
       border-color: rgba(251, 191, 36, 0.6);
@@ -3402,7 +3382,7 @@
       width: 28px;
       height: 28px;
       flex-shrink: 0;
-      filter: drop-shadow(0 0 4px rgba(0, 242, 254, 0.4));
+      filter: drop-shadow(0 0 4px rgba(95, 168, 211, 0.4));
     }
     .hold-ring-circle-bg {
       fill: none;
@@ -3505,14 +3485,14 @@
       transition: all 0.2s;
     }
     .btn-ghost-toggle:hover {
-      background: rgba(0, 242, 254, 0.15);
+      background: rgba(95, 168, 211, 0.15);
       color: #fff;
     }
     .btn-ghost-toggle.active {
-      background: rgba(0, 242, 254, 0.25);
+      background: rgba(95, 168, 211, 0.25);
       border-color: var(--cyan);
       color: var(--cyan);
-      box-shadow: 0 0 12px rgba(0, 242, 254, 0.45);
+      box-shadow: 0 0 12px rgba(95, 168, 211, 0.45);
     }
 
     /* ── Multi-Tier Tonnage Shading for 365 Heatmap & Calendar (2F) ── */
@@ -3526,9 +3506,9 @@
       border-color: rgba(16, 185, 129, 0.5) !important;
     }
     .h-cell.tonnage-3 {
-      background: linear-gradient(135deg, #00f2fe, #10b981) !important;
-      box-shadow: 0 0 10px rgba(0, 242, 254, 0.6) !important;
-      border-color: rgba(0, 242, 254, 0.6) !important;
+      background: linear-gradient(135deg, #5fa8d3, #10b981) !important;
+      box-shadow: 0 0 10px rgba(95, 168, 211, 0.6) !important;
+      border-color: rgba(95, 168, 211, 0.6) !important;
     }
     .h-cell.tonnage-4 {
       background: linear-gradient(135deg, #38bdf8, #10b981, #34d399) !important;
@@ -3543,9 +3523,9 @@
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.4), rgba(5, 150, 105, 0.5)) !important;
     }
     .cal-cell.completed.tonnage-3 {
-      background: linear-gradient(135deg, rgba(0, 242, 254, 0.3), rgba(16, 185, 129, 0.45)) !important;
-      border-color: #00f2fe !important;
-      box-shadow: 0 0 10px rgba(0, 242, 254, 0.35) !important;
+      background: linear-gradient(135deg, rgba(95, 168, 211, 0.3), rgba(16, 185, 129, 0.45)) !important;
+      border-color: #5fa8d3 !important;
+      box-shadow: 0 0 10px rgba(95, 168, 211, 0.35) !important;
     }
     .cal-cell.completed.tonnage-4 {
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(16, 185, 129, 0.55)) !important;
@@ -3592,8 +3572,8 @@
 
     .side-widget {
       background: rgba(13, 20, 36, 0.72);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(24px) ;
+      -webkit-backdrop-filter: blur(24px) ;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: var(--radius-lg);
       padding: 18px 20px;
@@ -3781,7 +3761,7 @@
       gap: 1px;
     }
 
-    .kinetic-seg-upper { background: linear-gradient(90deg, #00f2fe, #38bdf8); transition: width 0.4s ease; }
+    .kinetic-seg-upper { background: linear-gradient(90deg, #5fa8d3, #38bdf8); transition: width 0.4s ease; }
     .kinetic-seg-lower { background: linear-gradient(90deg, #f59e0b, #ef4444); transition: width 0.4s ease; }
     .kinetic-seg-core  { background: linear-gradient(90deg, #10b981, #06b6d4); transition: width 0.4s ease; }
 
@@ -3974,7 +3954,7 @@
       background: var(--cyan);
       color: #000;
       border-color: var(--cyan);
-      box-shadow: 0 0 18px rgba(0, 242, 254, 0.4);
+      box-shadow: 0 0 18px rgba(95, 168, 211, 0.4);
     }
 
     .meal-timeline {
@@ -4255,10 +4235,10 @@
     }
     .badge-trainee.trainee-recomp,
     .badge-trainee.trainee-shivam {
-      background: rgba(0, 242, 254, 0.15);
+      background: rgba(95, 168, 211, 0.15);
       border: 1.5px solid var(--cyan);
       color: var(--cyan);
-      box-shadow: 0 0 12px rgba(0, 242, 254, 0.3);
+      box-shadow: 0 0 12px rgba(95, 168, 211, 0.3);
     }
     .badge-trainee.trainee-garima {
       background: rgba(244, 114, 182, 0.18);
@@ -4288,7 +4268,7 @@
     }
 
     .rir-pill:hover {
-      background: rgba(0, 242, 254, 0.2);
+      background: rgba(95, 168, 211, 0.2);
       border-color: var(--cyan);
       color: #fff;
     }
@@ -4346,9 +4326,9 @@
 
     .swap-card:hover {
       border-color: var(--cyan);
-      background: rgba(0, 242, 254, 0.08);
+      background: rgba(95, 168, 211, 0.08);
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0, 242, 254, 0.18);
+      box-shadow: 0 8px 24px rgba(95, 168, 211, 0.18);
     }
 
     .swap-title {
@@ -4399,7 +4379,7 @@
       display: inline-block;
       min-width: 28px;
       padding: 3px 8px;
-      background: rgba(0, 242, 254, 0.15);
+      background: rgba(95, 168, 211, 0.15);
       border: 1px solid var(--cyan);
       border-radius: 4px;
       color: var(--cyan);
@@ -4434,7 +4414,7 @@
     }
     .fullscreen-focus-hud.hud-heavy-bass {
       animation: hudNeonBreathingFS 3.5s ease-in-out infinite alternate, hudBassGlowPulse 0.18s ease-in-out infinite alternate !important;
-      border-color: rgba(0, 242, 254, 0.95) !important;
+      border-color: rgba(95, 168, 211, 0.95) !important;
     }
 
     .focus-hud-inner {
@@ -4458,12 +4438,12 @@
 
     .focus-main-hero {
       background: linear-gradient(145deg, rgba(26, 40, 74, 0.7) 0%, rgba(13, 20, 40, 0.8) 100%);
-      border: 1.5px solid rgba(0, 242, 254, 0.35);
+      border: 1.5px solid rgba(95, 168, 211, 0.35);
       border-radius: var(--radius-lg);
       padding: 22px 24px;
       text-align: center;
       position: relative;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 35px rgba(0, 242, 254, 0.15);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 35px rgba(95, 168, 211, 0.15);
     }
 
     .focus-ex-title {
@@ -4478,7 +4458,7 @@
       display: inline-block;
       padding: 3px 12px;
       border-radius: 20px;
-      background: rgba(0, 242, 254, 0.15);
+      background: rgba(95, 168, 211, 0.15);
       border: 1px solid var(--cyan);
       color: var(--cyan);
       font-size: 0.82rem;
@@ -4566,7 +4546,7 @@
     }
 
     .focus-step-btn:hover {
-      background: rgba(0, 242, 254, 0.25);
+      background: rgba(95, 168, 211, 0.25);
       border-color: var(--cyan);
     }
 
@@ -4596,7 +4576,7 @@
       font-size: 0.95rem;
       font-weight: 850;
       cursor: pointer;
-      box-shadow: 0 10px 30px rgba(0, 242, 254, 0.4);
+      box-shadow: 0 10px 30px rgba(95, 168, 211, 0.4);
       transition: all 0.2s ease;
       display: flex;
       align-items: center;
@@ -4606,7 +4586,7 @@
 
     .btn-focus-log:hover {
       transform: translateY(-2px);
-      box-shadow: 0 15px 40px rgba(0, 242, 254, 0.6);
+      box-shadow: 0 15px 40px rgba(95, 168, 211, 0.6);
     }
 
     /* 5-PILLAR RPG ATHLETIC RADAR */
@@ -4697,8 +4677,8 @@
     }
 
     .essential-box:hover {
-      border-color: rgba(0, 242, 254, 0.45);
-      box-shadow: 0 12px 30px rgba(0, 242, 254, 0.18);
+      border-color: rgba(95, 168, 211, 0.45);
+      box-shadow: 0 12px 30px rgba(95, 168, 211, 0.18);
       transform: translateY(-2px);
     }
 
@@ -4717,7 +4697,7 @@
        ========================================== */
     .codex-hero-card {
       background: linear-gradient(135deg, rgba(16, 28, 54, 0.9) 0%, rgba(9, 15, 29, 0.95) 100%);
-      border: 1px solid rgba(0, 242, 254, 0.35);
+      border: 1px solid rgba(95, 168, 211, 0.35);
       border-radius: var(--radius-lg);
       padding: 24px;
       margin-bottom: 24px;
@@ -4732,7 +4712,7 @@
       right: -60px;
       width: 220px;
       height: 220px;
-      background: radial-gradient(circle, rgba(0, 242, 254, 0.15) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(95, 168, 211, 0.15) 0%, transparent 70%);
       pointer-events: none;
     }
     .codex-filter-bar {
@@ -4757,10 +4737,10 @@
       color: #fff;
     }
     .codex-filter-btn.active {
-      background: linear-gradient(135deg, rgba(0, 242, 254, 0.2), rgba(0, 119, 255, 0.25));
+      background: linear-gradient(135deg, rgba(95, 168, 211, 0.2), rgba(0, 119, 255, 0.25));
       border-color: var(--cyan);
       color: #fff;
-      box-shadow: 0 0 12px rgba(0, 242, 254, 0.3);
+      box-shadow: 0 0 12px rgba(95, 168, 211, 0.3);
     }
     .codex-nav-bar {
       display: flex;
@@ -4790,10 +4770,10 @@
       transform: translateY(-1px);
     }
     .codex-nav-btn.active {
-      background: linear-gradient(135deg, rgba(0, 242, 254, 0.25), rgba(0, 119, 255, 0.3));
+      background: linear-gradient(135deg, rgba(95, 168, 211, 0.25), rgba(0, 119, 255, 0.3));
       border-color: var(--cyan);
       color: #fff;
-      box-shadow: 0 0 16px rgba(0, 242, 254, 0.35);
+      box-shadow: 0 0 16px rgba(95, 168, 211, 0.35);
     }
     .codex-readiness-hud {
       background: rgba(8, 14, 28, 0.85);
@@ -4821,7 +4801,7 @@
     }
     .readiness-lock-item:hover {
       border-color: var(--cyan);
-      background: rgba(0, 242, 254, 0.05);
+      background: rgba(95, 168, 211, 0.05);
     }
     .readiness-lock-item.locked {
       border-color: var(--emerald);
@@ -4875,7 +4855,7 @@
       letter-spacing: 0.5px;
       padding: 3px 8px;
       border-radius: 4px;
-      background: rgba(0, 242, 254, 0.15);
+      background: rgba(95, 168, 211, 0.15);
       border: 1px solid var(--cyan);
       color: var(--cyan);
     }
@@ -4947,7 +4927,7 @@
       position: relative;
     }
     .iron-law-card:hover {
-      border-color: rgba(0, 242, 254, 0.4);
+      border-color: rgba(95, 168, 211, 0.4);
       transform: translateX(4px);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     }
@@ -4955,7 +4935,7 @@
       width: 44px;
       height: 44px;
       border-radius: 8px;
-      background: linear-gradient(135deg, rgba(0, 242, 254, 0.15), rgba(0, 119, 255, 0.25));
+      background: linear-gradient(135deg, rgba(95, 168, 211, 0.15), rgba(0, 119, 255, 0.25));
       border: 1px solid var(--cyan);
       color: var(--cyan);
       display: flex;
@@ -5023,7 +5003,7 @@
     }
     .triage-opt-btn:hover {
       border-color: var(--cyan);
-      background: rgba(0, 242, 254, 0.06);
+      background: rgba(95, 168, 211, 0.06);
       color: #fff;
     }
     .triage-opt-btn.active {
@@ -5051,7 +5031,7 @@
       border-radius: 50%;
       background: #fff;
       border: 2px solid var(--cyan);
-      box-shadow: 0 0 10px rgba(0, 242, 254, 0.8);
+      box-shadow: 0 0 10px rgba(95, 168, 211, 0.8);
       cursor: pointer;
     }
     .rpe-metric-grid {
@@ -5077,12 +5057,12 @@
       bottom: 24px;
       right: 24px;
       background: linear-gradient(135deg, rgba(13, 20, 36, 0.92) 0%, rgba(6, 11, 22, 0.96) 100%);
-      backdrop-filter: blur(28px) saturate(200%);
-      -webkit-backdrop-filter: blur(28px) saturate(200%);
-      border: 1.5px solid rgba(0, 242, 254, 0.35);
+      backdrop-filter: blur(28px) ;
+      -webkit-backdrop-filter: blur(28px) ;
+      border: 1.5px solid rgba(95, 168, 211, 0.35);
       border-radius: 20px;
       padding: 10px 16px;
-      box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.7), 0 0 25px rgba(0, 242, 254, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.7), 0 0 25px rgba(95, 168, 211, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.12);
       display: flex;
       align-items: center;
       gap: 14px;
@@ -5093,7 +5073,7 @@
 
     .floating-timer.active-running {
       border-color: var(--cyan);
-      box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.75), 0 0 35px rgba(0, 242, 254, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.75), 0 0 35px rgba(95, 168, 211, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
 
     .floating-timer.active-warning {
@@ -5179,7 +5159,7 @@
       color: #fff;
       line-height: 1.1;
       letter-spacing: -0.5px;
-      text-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+      text-shadow: 0 0 15px rgba(95, 168, 211, 0.5);
     }
 
     .timer-sub-status {
@@ -5218,10 +5198,10 @@
     }
 
     .t-btn:hover {
-      background: rgba(0, 242, 254, 0.2);
+      background: rgba(95, 168, 211, 0.2);
       color: #fff;
       border-color: var(--cyan);
-      box-shadow: 0 0 10px rgba(0, 242, 254, 0.35);
+      box-shadow: 0 0 10px rgba(95, 168, 211, 0.35);
       transform: translateY(-1px);
     }
 
@@ -5229,14 +5209,14 @@
       background: var(--cyan);
       color: #000;
       border-color: var(--cyan);
-      box-shadow: 0 0 14px rgba(0, 242, 254, 0.5);
+      box-shadow: 0 0 14px rgba(95, 168, 211, 0.5);
     }
 
     .t-btn-step {
       padding: 4px 7px;
       color: var(--cyan);
-      background: rgba(0, 242, 254, 0.1);
-      border-color: rgba(0, 242, 254, 0.25);
+      background: rgba(95, 168, 211, 0.1);
+      border-color: rgba(95, 168, 211, 0.25);
     }
 
     .t-btn-step:hover {
@@ -5309,8 +5289,8 @@
       will-change: transform, opacity;
       transform: translateZ(0);
       background: rgba(10, 16, 30, 0.94);
-      backdrop-filter: blur(32px) saturate(190%);
-      -webkit-backdrop-filter: blur(32px) saturate(190%);
+      backdrop-filter: blur(32px) ;
+      -webkit-backdrop-filter: blur(32px) ;
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 20px;
       max-width: 920px;
@@ -5484,8 +5464,8 @@
     /* 365-DAY CONSISTENCY MATRIX */
     .consistency-heatmap-card {
       background: rgba(13, 20, 36, 0.72);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(24px) ;
+      -webkit-backdrop-filter: blur(24px) ;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: var(--radius-lg);
       padding: 18px 22px;
@@ -5533,7 +5513,7 @@
       overflow-x: auto;
       padding-bottom: 8px;
       scrollbar-width: thin;
-      scrollbar-color: rgba(0, 242, 254, 0.4) rgba(15, 23, 42, 0.6);
+      scrollbar-color: rgba(95, 168, 211, 0.4) rgba(15, 23, 42, 0.6);
       -webkit-overflow-scrolling: touch;
     }
     .heatmap-scroll-area::-webkit-scrollbar {
@@ -5585,11 +5565,11 @@
       transform: scale(1.6);
       z-index: 10;
       outline: 1.5px solid var(--cyan);
-      box-shadow: 0 0 10px rgba(0, 242, 254, 0.6);
+      box-shadow: 0 0 10px rgba(95, 168, 211, 0.6);
     }
 
     .h-cell.done {
-      background: linear-gradient(135deg, #00f2fe, #10b981);
+      background: linear-gradient(135deg, #5fa8d3, #10b981);
       box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
       border-color: rgba(16, 185, 129, 0.4);
     }
@@ -5615,7 +5595,7 @@
     .h-cell.done.active-day {
       outline: 2.5px solid #10b981 !important;
       outline-offset: 1px;
-      box-shadow: 0 0 14px rgba(16, 185, 129, 0.95), 0 0 6px #00f2fe !important;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.95), 0 0 6px #5fa8d3 !important;
       animation: cellPulseGreen 1.8s infinite alternate !important;
     }
     @keyframes cellPulse {
@@ -5624,7 +5604,7 @@
     }
     @keyframes cellPulseGreen {
       from { box-shadow: 0 0 8px rgba(16, 185, 129, 0.8); }
-      to { box-shadow: 0 0 16px rgba(16, 185, 129, 1), 0 0 24px rgba(0, 242, 254, 0.6); }
+      to { box-shadow: 0 0 16px rgba(16, 185, 129, 1), 0 0 24px rgba(95, 168, 211, 0.6); }
     }
 
     /* COOLDOWN GUIDED BANNER */
@@ -5719,8 +5699,8 @@
     /* TDEE & MACRO CALCULATOR */
     .macro-calc-box {
       background: rgba(13, 20, 36, 0.72);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(24px) ;
+      -webkit-backdrop-filter: blur(24px) ;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: var(--radius-xl);
       padding: 24px;
@@ -5818,8 +5798,8 @@
       height: 2px;
     }
 
-    .macro-card-cals::before { background: linear-gradient(90deg, #00f2fe, #38bdf8); }
-    .macro-card-cals:hover { border-color: rgba(0, 242, 254, 0.4); box-shadow: 0 8px 28px -4px rgba(0, 242, 254, 0.2); }
+    .macro-card-cals::before { background: linear-gradient(90deg, #5fa8d3, #38bdf8); }
+    .macro-card-cals:hover { border-color: rgba(95, 168, 211, 0.4); box-shadow: 0 8px 28px -4px rgba(95, 168, 211, 0.2); }
 
     .macro-card-prot::before { background: linear-gradient(90deg, #10b981, #34d399); }
     .macro-card-prot:hover { border-color: rgba(16, 185, 129, 0.4); box-shadow: 0 8px 28px -4px rgba(16, 185, 129, 0.2); }
@@ -6046,13 +6026,13 @@
       background: rgba(14, 21, 38, 0.95);
       -webkit-backdrop-filter: blur(16px);
       backdrop-filter: blur(16px);
-      border: 1.5px solid rgba(0, 242, 254, 0.4);
+      border: 1.5px solid rgba(95, 168, 211, 0.4);
       color: #fff;
       font-size: 0.88rem;
       font-weight: 700;
       padding: 12px 20px;
       border-radius: var(--radius-md);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 242, 254, 0.25);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(95, 168, 211, 0.25);
       z-index: 99999;
       pointer-events: none;
       opacity: 0;
@@ -6582,7 +6562,7 @@
       padding: 3px 8px;
       border-radius: 6px;
       letter-spacing: 0.5px;
-      box-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+      box-shadow: 0 0 10px rgba(95, 168, 211, 0.5);
     }
     .lvl-progress-wrap {
       display: flex;
@@ -6642,10 +6622,10 @@
       background: rgba(255, 255, 255, 0.05);
     }
     .profile-switch-btn.active-shivam {
-      background: linear-gradient(135deg, rgba(0, 242, 254, 0.22), rgba(0, 119, 255, 0.28));
-      border-color: rgba(0, 242, 254, 0.65);
+      background: linear-gradient(135deg, rgba(95, 168, 211, 0.22), rgba(0, 119, 255, 0.28));
+      border-color: rgba(95, 168, 211, 0.65);
       color: #fff;
-      box-shadow: 0 0 14px rgba(0, 242, 254, 0.4);
+      box-shadow: 0 0 14px rgba(95, 168, 211, 0.4);
     }
     .profile-switch-btn.active-garima {
       background: linear-gradient(135deg, rgba(244, 114, 182, 0.22), rgba(217, 70, 239, 0.28));
@@ -6718,8 +6698,8 @@
 
     /* DAY DOCK QUICK ACTIONS & TIMELINE RESET */
     .btn-quick-log {
-      background: linear-gradient(135deg, rgba(0, 242, 254, 0.15), rgba(56, 189, 248, 0.22));
-      border: 1px solid rgba(0, 242, 254, 0.4);
+      background: linear-gradient(135deg, rgba(95, 168, 211, 0.15), rgba(56, 189, 248, 0.22));
+      border: 1px solid rgba(95, 168, 211, 0.4);
       color: var(--cyan);
       font-size: 0.8rem;
       font-weight: 700;
@@ -6732,9 +6712,9 @@
       transition: all 0.2s ease;
     }
     .btn-quick-log:hover {
-      background: rgba(0, 242, 254, 0.28);
+      background: rgba(95, 168, 211, 0.28);
       border-color: var(--cyan);
-      box-shadow: 0 0 15px rgba(0, 242, 254, 0.35);
+      box-shadow: 0 0 15px rgba(95, 168, 211, 0.35);
       transform: translateY(-1px);
     }
 
@@ -6788,8 +6768,8 @@
     /* ACTIVE MILESTONE QUEST BANNER */
     .milestone-quest-banner {
       background: rgba(13, 20, 36, 0.72);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(24px) ;
+      -webkit-backdrop-filter: blur(24px) ;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: var(--radius-md);
       padding: 14px 20px;
@@ -6817,7 +6797,7 @@
       left: 0;
       right: 0;
       height: 2px;
-      background: linear-gradient(90deg, #c084fc, #00f2fe, #10b981);
+      background: linear-gradient(90deg, #c084fc, #5fa8d3, #10b981);
     }
     .quest-left {
       display: flex;
@@ -7034,7 +7014,7 @@
       border-radius: 8px;
       object-fit: cover;
       border: 1.5px solid var(--cyan);
-      box-shadow: 0 0 12px rgba(0, 242, 254, 0.35);
+      box-shadow: 0 0 12px rgba(95, 168, 211, 0.35);
       cursor: pointer;
     }
     .btn-photo-action {
@@ -7100,8 +7080,8 @@
        ========================================== */
     .ba-studio-card {
       background: rgba(13, 20, 36, 0.78);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      backdrop-filter: blur(28px) ;
+      -webkit-backdrop-filter: blur(28px) ;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: var(--radius-lg);
       padding: 20px;
@@ -7152,7 +7132,7 @@
     }
     .ba-select:focus, .ba-select:hover {
       border-color: var(--cyan);
-      box-shadow: 0 0 10px rgba(0, 242, 254, 0.25);
+      box-shadow: 0 0 10px rgba(95, 168, 211, 0.25);
     }
     .ba-angle-bar {
       display: inline-flex;
@@ -7185,7 +7165,7 @@
       background: linear-gradient(135deg, var(--cyan) 0%, #0284c7 100%);
       color: #000;
       font-weight: 800;
-      box-shadow: 0 2px 8px rgba(0, 242, 254, 0.35);
+      box-shadow: 0 2px 8px rgba(95, 168, 211, 0.35);
     }
     .ba-mode-bar {
       display: flex;
@@ -7279,7 +7259,7 @@
       left: 50%;
       width: 3px;
       background: #fff;
-      box-shadow: 0 0 15px rgba(0, 242, 254, 0.9), 0 0 30px rgba(0, 242, 254, 0.6);
+      box-shadow: 0 0 15px rgba(95, 168, 211, 0.9), 0 0 30px rgba(95, 168, 211, 0.6);
       z-index: 25;
       cursor: ew-resize;
       display: flex;
@@ -7291,9 +7271,9 @@
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #00f2fe, #38bdf8);
+      background: #265c8f; color: #fff;
       border: 3px solid #fff;
-      box-shadow: 0 0 20px rgba(0, 242, 254, 0.8), 0 4px 15px rgba(0,0,0,0.6);
+      box-shadow: 0 0 20px rgba(95, 168, 211, 0.8), 0 4px 15px rgba(0,0,0,0.6);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -7307,7 +7287,7 @@
     }
     .ba-split-handle:hover, .ba-split-handle.dragging {
       transform: scale(1.15);
-      box-shadow: 0 0 30px rgba(0, 242, 254, 1), 0 6px 20px rgba(0,0,0,0.8);
+      box-shadow: 0 0 30px rgba(95, 168, 211, 1), 0 6px 20px rgba(0,0,0,0.8);
       cursor: grabbing;
     }
     /* Side-by-Side Dual View */
@@ -7450,7 +7430,7 @@
     .photo-angle-btn.active {
       background: var(--cyan);
       color: #000;
-      box-shadow: 0 0 12px rgba(0, 242, 254, 0.4);
+      box-shadow: 0 0 12px rgba(95, 168, 211, 0.4);
     }
 
     /* 2. Biometric Pose Symmetry Grid Overlay */
@@ -7470,8 +7450,8 @@
       bottom: 0;
       left: 50%;
       width: 1.5px;
-      background: rgba(0, 242, 254, 0.5);
-      box-shadow: 0 0 8px rgba(0, 242, 254, 0.6);
+      background: rgba(95, 168, 211, 0.5);
+      box-shadow: 0 0 8px rgba(95, 168, 211, 0.6);
     }
     .cam-grid-h {
       position: absolute;
@@ -7504,7 +7484,7 @@
       font-size: 5rem;
       font-weight: 900;
       color: #fff;
-      text-shadow: 0 0 30px var(--cyan), 0 0 60px rgba(0,242,254,0.8);
+      text-shadow: 0 0 30px var(--cyan), 0 0 60px rgba(95,168,211,0.8);
       z-index: 30;
       pointer-events: none;
       display: none;
@@ -7552,21 +7532,21 @@
       transition: all 0.2s;
     }
     .studio-filter-chip:hover {
-      background: rgba(0, 242, 254, 0.12);
+      background: rgba(95, 168, 211, 0.12);
       color: #fff;
     }
     .studio-filter-chip.active {
-      background: linear-gradient(135deg, rgba(0, 242, 254, 0.25), rgba(56, 189, 248, 0.35));
+      background: linear-gradient(135deg, rgba(95, 168, 211, 0.25), rgba(56, 189, 248, 0.35));
       border-color: var(--cyan);
       color: var(--cyan);
-      box-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+      box-shadow: 0 0 10px rgba(95, 168, 211, 0.4);
     }
 
     /* 5. Cinematic Transformation Time-Lapse Player */
     .timelapse-dock {
       background: rgba(13, 20, 36, 0.78);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      backdrop-filter: blur(28px) ;
+      -webkit-backdrop-filter: blur(28px) ;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: var(--radius-lg);
       padding: 20px;
@@ -7644,7 +7624,7 @@
       max-width: 580px;
       background: #0b1120;
       border: 1.5px solid var(--cyan);
-      box-shadow: 0 0 45px rgba(0, 242, 254, 0.35);
+      box-shadow: 0 0 45px rgba(95, 168, 211, 0.35);
     }
 
     /* ==========================================
@@ -7681,10 +7661,10 @@
     }
     .inline-player-box {
       background: rgba(10, 16, 30, 0.96);
-      border: 1.5px solid rgba(0, 242, 254, 0.45);
+      border: 1.5px solid rgba(95, 168, 211, 0.45);
       border-radius: var(--radius-md);
       overflow: hidden;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65), 0 0 25px rgba(0, 242, 254, 0.2);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65), 0 0 25px rgba(95, 168, 211, 0.2);
       animation: fadeInVideo 0.25s ease-out;
     }
     @keyframes fadeInVideo {
@@ -7799,8 +7779,8 @@
        ========================================== */
     .mission-checklist-card {
       background: rgba(13, 20, 36, 0.72);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(24px) ;
+      -webkit-backdrop-filter: blur(24px) ;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 16px;
       padding: 16px 20px;
@@ -7991,7 +7971,7 @@
       border-color: var(--cyan);
       color: var(--cyan);
       transform: scale(1.15);
-      box-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+      box-shadow: 0 0 10px rgba(95, 168, 211, 0.5);
     }
     .chip-check-toggle.done {
       background: linear-gradient(135deg, #10b981, #059669);
@@ -8031,7 +8011,7 @@
     /* 365 CALENDAR DAY INSPECTOR & QUICK CHECKLIST DOCK */
     .calendar-inspector-card {
       background: linear-gradient(135deg, rgba(15, 23, 42, 0.97) 0%, rgba(20, 31, 58, 0.97) 100%);
-      border: 1.5px solid rgba(0, 242, 254, 0.45);
+      border: 1.5px solid rgba(95, 168, 211, 0.45);
       border-radius: var(--radius-md);
       padding: 14px 18px;
       margin-bottom: 20px;
@@ -8039,7 +8019,7 @@
       top: 0;
       z-index: 30;
       backdrop-filter: blur(12px);
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(0, 242, 254, 0.06);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(95, 168, 211, 0.06);
     }
     .cal-inspect-top-row {
       display: flex;
@@ -8104,8 +8084,8 @@
       box-shadow: 0 0 14px rgba(16, 185, 129, 0.5);
     }
     .btn-cal-inspect-open {
-      background: linear-gradient(135deg, rgba(0, 242, 254, 0.2), rgba(0, 119, 255, 0.25));
-      border: 1.5px solid rgba(0, 242, 254, 0.45);
+      background: linear-gradient(135deg, rgba(95, 168, 211, 0.2), rgba(0, 119, 255, 0.25));
+      border: 1.5px solid rgba(95, 168, 211, 0.45);
       color: var(--cyan);
       font-size: 0.8rem;
       font-weight: 800;
@@ -8118,8 +8098,8 @@
       transition: all 0.2s ease;
     }
     .btn-cal-inspect-open:hover {
-      background: rgba(0, 242, 254, 0.35);
-      box-shadow: 0 0 14px rgba(0, 242, 254, 0.4);
+      background: rgba(95, 168, 211, 0.35);
+      box-shadow: 0 0 14px rgba(95, 168, 211, 0.4);
       color: #fff;
       transform: translateY(-1px);
     }
@@ -8245,7 +8225,7 @@
       transform: scale(1.08);
       border-color: var(--cyan);
       color: #fff;
-      box-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+      box-shadow: 0 0 10px rgba(95, 168, 211, 0.3);
       z-index: 2;
     }
     .m-day-cell.active-day {
@@ -8254,7 +8234,7 @@
       color: #fff;
     }
     .m-day-cell.done {
-      background: linear-gradient(135deg, rgba(0, 242, 254, 0.35), rgba(16, 185, 129, 0.35));
+      background: linear-gradient(135deg, rgba(95, 168, 211, 0.35), rgba(16, 185, 129, 0.35));
       border-color: var(--emerald);
       color: #fff;
     }
@@ -8274,8 +8254,8 @@
       left: 50%;
       transform: translateX(-50%);
       background: rgba(13, 20, 36, 0.85);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(24px) ;
+      -webkit-backdrop-filter: blur(24px) ;
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 99px;
       padding: 6px 12px;
@@ -8321,8 +8301,8 @@
     /* AETHOS CNS RECOVERY TERMINAL & RESTORATION STYLES */
     .cns-recovery-terminal {
       background: rgba(13, 20, 36, 0.78);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      backdrop-filter: blur(28px) ;
+      -webkit-backdrop-filter: blur(28px) ;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: var(--radius-lg);
       padding: 28px;
@@ -8563,7 +8543,7 @@
       user-select: none;
     }
     .btn-micro-step:hover {
-      background: rgba(0, 242, 254, 0.15);
+      background: rgba(95, 168, 211, 0.15);
       border-color: var(--cyan);
       color: #fff;
       transform: translateY(-1px);
@@ -8577,7 +8557,7 @@
        ========================================== */
     .pr-vault-section {
       background: linear-gradient(145deg, rgba(15, 23, 42, 0.95) 0%, rgba(10, 16, 30, 0.95) 100%);
-      border: 1px solid rgba(0, 242, 254, 0.25);
+      border: 1px solid rgba(95, 168, 211, 0.25);
       border-radius: var(--radius-md);
       padding: 22px;
       margin-top: 22px;
@@ -8607,9 +8587,9 @@
       overflow: hidden;
     }
     .pr-card:hover {
-      border-color: rgba(0, 242, 254, 0.4);
+      border-color: rgba(95, 168, 211, 0.4);
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0, 242, 254, 0.12);
+      box-shadow: 0 8px 24px rgba(95, 168, 211, 0.12);
     }
     .pr-card-head {
       display: flex;
@@ -8982,7 +8962,7 @@
       margin-top: 8px;
     }
     .hud-pod-fill.cyan {
-      background: linear-gradient(90deg, #00f2fe, var(--cyan)) !important;
+      background: linear-gradient(90deg, #5fa8d3, var(--cyan)) !important;
       box-shadow: 0 0 10px rgba(56, 189, 248, 0.5) !important;
     }
 
@@ -9140,9 +9120,9 @@
       border: 1.2px solid rgba(56, 189, 248, 0.25) !important;
     }
     .water-cup.filled {
-      background: linear-gradient(180deg, #00f2fe 0%, #2563eb 100%) !important;
+      background: linear-gradient(180deg, #5fa8d3 0%, #2563eb 100%) !important;
       border-color: var(--cyan) !important;
-      box-shadow: 0 0 12px rgba(0, 242, 254, 0.5) !important;
+      box-shadow: 0 0 12px rgba(95, 168, 211, 0.5) !important;
     }
     .water-quick-btn {
       border-radius: 99px !important;
@@ -9189,7 +9169,7 @@
       margin: 12px 0 14px !important;
     }
     .checklist-progress-fill {
-      background: linear-gradient(90deg, #00f2fe, #38bdf8, #10b981, #a855f7) !important;
+      background: linear-gradient(90deg, #5fa8d3, #38bdf8, #10b981, #a855f7) !important;
       background-size: 200% 100% !important;
       animation: shimmerFill 3.5s infinite linear;
       box-shadow: 0 0 12px rgba(56, 189, 248, 0.5) !important;
@@ -9631,8 +9611,8 @@
 
     /* 11. Modals & Dialog Overlays */
     .modal {
-      backdrop-filter: blur(28px) saturate(200%) !important;
-      -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+      backdrop-filter: blur(28px)  !important;
+      -webkit-backdrop-filter: blur(28px)  !important;
       background: rgba(4, 7, 16, 0.85) !important;
     }
     .modal-box, .modal-content, .focus-hud-container {
@@ -10038,7 +10018,7 @@
     }
     .btn-rep-clicker:active {
       transform: scale(0.9) !important;
-      box-shadow: 0 0 40px rgba(0, 242, 254, 0.8), inset 0 0 10px #fff;
+      box-shadow: 0 0 40px rgba(95, 168, 211, 0.8), inset 0 0 10px #fff;
     }
 
     /* ========================================================
@@ -10218,8 +10198,8 @@
       align-items: center;
       gap: 6px;
       background: rgba(11, 17, 33, 0.78);
-      backdrop-filter: blur(24px) saturate(200%);
-      -webkit-backdrop-filter: blur(24px) saturate(200%);
+      backdrop-filter: blur(24px) ;
+      -webkit-backdrop-filter: blur(24px) ;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 99px;
       padding: 5px 8px;
@@ -10527,8 +10507,8 @@
       gap: 12px;
       padding: 6px 14px;
       background: rgba(9, 14, 28, 0.88);
-      backdrop-filter: blur(28px) saturate(220%);
-      -webkit-backdrop-filter: blur(28px) saturate(220%);
+      backdrop-filter: blur(28px) ;
+      -webkit-backdrop-filter: blur(28px) ;
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 99px;
       box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.2);
@@ -10729,8 +10709,8 @@
       z-index: 998;
       width: min(1240px, calc(100vw - 24px));
       background: rgba(8, 13, 27, 0.92);
-      backdrop-filter: blur(32px) saturate(220%);
-      -webkit-backdrop-filter: blur(32px) saturate(220%);
+      backdrop-filter: blur(32px) ;
+      -webkit-backdrop-filter: blur(32px) ;
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 20px;
       padding: 10px 18px;
@@ -10859,7 +10839,7 @@
       border-color: rgba(255, 255, 255, 0.3);
     }
     .dock-play-btn {
-      background: linear-gradient(135deg, #00f2fe 0%, #38bdf8 100%);
+      background: linear-gradient(135deg, #5fa8d3 0%, #38bdf8 100%);
       border: none;
       color: #000;
       width: 42px;
@@ -11155,7 +11135,7 @@
     .vis-stage-expand-btn:hover {
       color: #fff;
       border-color: var(--cyan);
-      background: rgba(0, 242, 254, 0.15);
+      background: rgba(95, 168, 211, 0.15);
     }
     .vis-mode-dock {
       position: absolute;
@@ -11198,164 +11178,115 @@
       background: rgba(255, 255, 255, 0.08);
     }
     .vis-mode-btn.active {
-      background: linear-gradient(135deg, rgba(0, 242, 254, 0.25), rgba(168, 85, 247, 0.28));
+      background: linear-gradient(135deg, rgba(95, 168, 211, 0.25), rgba(168, 85, 247, 0.28));
       color: #38bdf8;
-      border-color: rgba(0, 242, 254, 0.6);
-      box-shadow: 0 0 12px rgba(0, 242, 254, 0.35);
+      border-color: rgba(95, 168, 211, 0.6);
+      box-shadow: 0 0 12px rgba(95, 168, 211, 0.35);
       font-weight: 800;
     }
 
   
     
     /* ==========================================================
-       GEN-Z DOPAMINE COLOR ENGINE & 1000X GRAPHICS ARCHITECTURE
+       SOBER IRONWORKS GYM DESIGN SYSTEM (MATTE OBSIDIAN & STEEL)
        ========================================================== */
-    
-    /* 1. DEFAULT GEN-Z THEME: CYBER DOPAMINE (ELECTRIC MAGENTA / CYAN / VIOLET) */
-    :root, body, [data-genz-theme="cyber-dopamine"] {
-      --bg-dark: #0d0722;
-      --bg-mesh: radial-gradient(ellipse 90% 65% at 20% -10%, rgba(255, 0, 128, 0.28) 0%, transparent 60%),
-                 radial-gradient(ellipse 85% 60% at 85% 15%, rgba(0, 242, 254, 0.24) 0%, transparent 55%),
-                 radial-gradient(ellipse 80% 70% at 50% 90%, rgba(121, 40, 202, 0.3) 0%, transparent 65%),
-                 radial-gradient(circle 500px at 10% 60%, rgba(0, 255, 163, 0.18) 0%, transparent 55%),
-                 radial-gradient(circle 600px at 90% 70%, rgba(255, 230, 0, 0.15) 0%, transparent 50%),
-                 #0d0722;
-      --bg-surface: rgba(25, 14, 48, 0.82);
-      --bg-surface-elevated: rgba(38, 20, 72, 0.88);
-      --bg-card: rgba(28, 16, 56, 0.78);
-      --bg-card-hover: rgba(45, 25, 88, 0.94);
-      --border: rgba(255, 255, 255, 0.15);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-glass: rgba(255, 255, 255, 0.22);
-      --border-focus: #ff007f;
-      --cyan: #00f2fe;
-      --cyan-glow: rgba(0, 242, 254, 0.5);
-      --emerald: #00ffa3;
-      --emerald-glow: rgba(0, 255, 163, 0.5);
-      --amber: #ffe600;
-      --amber-glow: rgba(255, 230, 0, 0.5);
-      --rose: #ff007f;
-      --rose-glow: rgba(255, 0, 127, 0.55);
-      --purple: #b026ff;
-      --purple-glow: rgba(176, 38, 255, 0.55);
-      --electric-blue: #4facfe;
-      --text: #ffffff;
-      --text-muted: #c4b5fd;
-      --text-dim: #a78bfa;
-      --shadow-card: 0 14px 34px -8px rgba(13, 7, 34, 0.8), 0 0 20px -5px rgba(255, 0, 128, 0.18), inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
-      --shadow-card-hover: 0 20px 48px -10px rgba(0, 0, 0, 0.85), 0 0 35px -4px rgba(0, 242, 254, 0.35), 0 0 25px -4px rgba(255, 0, 128, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
+
+    /* 1. DEFAULT GYM THEME: IRON & CHARCOAL (MATTE GRAPHITE / STEEL / BRONZE) */
+    :root, body, [data-genz-theme="iron-charcoal"] {
+      --bg-dark: #0c0e12;
+      --bg-mesh: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(255, 255, 255, 0.03) 0%, transparent 65%), #0c0e12;
+      --bg-surface: #13161d;
+      --bg-surface-elevated: #191d26;
+      --bg-card: #14171f;
+      --bg-card-hover: #1a1e28;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-subtle: rgba(255, 255, 255, 0.04);
+      --border-glass: rgba(255, 255, 255, 0.1);
+      --border-focus: #5fa8d3;
+      --cyan: #5fa8d3;
+      --cyan-glow: rgba(95, 168, 211, 0.16);
+      --emerald: #2e9e6b;
+      --emerald-glow: rgba(46, 158, 107, 0.16);
+      --amber: #d99b26;
+      --amber-glow: rgba(217, 155, 38, 0.16);
+      --rose: #c94a58;
+      --rose-glow: rgba(201, 74, 88, 0.16);
+      --purple: #7c859e;
+      --purple-glow: rgba(124, 133, 158, 0.16);
+      --electric-blue: #4a7ebb;
+      --text: #f1f5f9;
+      --text-muted: #9aa3b2;
+      --text-dim: #646e80;
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.45);
+      --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.6);
     }
 
-    /* 2. THEME: SUNSET HYPE (EUPHORIC CORAL / NEON PEACH / GOLD) */
-    body[data-genz-theme="sunset-hype"] {
-      --bg-dark: #1b0918;
-      --bg-mesh: radial-gradient(ellipse 90% 65% at 20% -10%, rgba(255, 65, 108, 0.32) 0%, transparent 60%),
-                 radial-gradient(ellipse 85% 60% at 85% 15%, rgba(255, 75, 43, 0.28) 0%, transparent 55%),
-                 radial-gradient(ellipse 80% 70% at 50% 90%, rgba(138, 35, 135, 0.32) 0%, transparent 65%),
-                 radial-gradient(circle 500px at 10% 60%, rgba(254, 225, 64, 0.2) 0%, transparent 55%),
-                 #1b0918;
-      --bg-surface: rgba(38, 14, 32, 0.84);
-      --bg-surface-elevated: rgba(52, 20, 44, 0.9);
-      --bg-card: rgba(42, 17, 36, 0.8);
-      --bg-card-hover: rgba(62, 25, 52, 0.94);
-      --border-focus: #ff416c;
-      --cyan: #ff7e40;
-      --cyan-glow: rgba(255, 126, 64, 0.5);
-      --emerald: #10b981;
-      --amber: #ffcc00;
-      --amber-glow: rgba(255, 204, 0, 0.5);
-      --rose: #ff2a7a;
-      --rose-glow: rgba(255, 42, 122, 0.55);
-      --purple: #d946ef;
-      --purple-glow: rgba(217, 70, 239, 0.55);
-      --electric-blue: #ff6b6b;
-      --text: #fff5f5;
-      --text-muted: #fed7aa;
-      --text-dim: #fdba74;
-      --shadow-card: 0 14px 34px -8px rgba(27, 9, 24, 0.8), 0 0 20px -5px rgba(255, 65, 108, 0.2);
+    /* 2. THEME: RAW CONCRETE (WAREHOUSE SLATE / COMPETITION CRIMSON) */
+    body[data-genz-theme="raw-concrete"] {
+      --bg-dark: #121316;
+      --bg-mesh: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(255, 255, 255, 0.025) 0%, transparent 65%), #121316;
+      --bg-surface: #181a1f;
+      --bg-surface-elevated: #20232a;
+      --bg-card: #191b20;
+      --bg-card-hover: #21242b;
+      --border-focus: #c94a58;
+      --cyan: #b8c2cc;
+      --cyan-glow: rgba(184, 194, 204, 0.14);
+      --emerald: #3a9668;
+      --amber: #d4892a;
+      --rose: #c94a58;
+      --purple: #8b949e;
+      --electric-blue: #768390;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.5);
     }
 
-    /* 3. THEME: TOXIC ACID (CYBER LIME / RADIOACTIVE MINT / OBSIDIAN) */
-    body[data-genz-theme="toxic-acid"] {
-      --bg-dark: #061410;
-      --bg-mesh: radial-gradient(ellipse 90% 65% at 20% -10%, rgba(204, 255, 0, 0.26) 0%, transparent 60%),
-                 radial-gradient(ellipse 85% 60% at 85% 15%, rgba(0, 255, 170, 0.26) 0%, transparent 55%),
-                 radial-gradient(ellipse 80% 70% at 50% 90%, rgba(0, 242, 254, 0.22) 0%, transparent 65%),
-                 radial-gradient(circle 500px at 10% 60%, rgba(176, 38, 255, 0.18) 0%, transparent 55%),
-                 #061410;
-      --bg-surface: rgba(10, 28, 22, 0.84);
-      --bg-surface-elevated: rgba(16, 42, 33, 0.9);
-      --bg-card: rgba(12, 34, 27, 0.8);
-      --bg-card-hover: rgba(20, 52, 41, 0.94);
-      --border-focus: #ccff00;
-      --cyan: #00ffaa;
-      --cyan-glow: rgba(0, 255, 170, 0.5);
-      --emerald: #ccff00;
-      --emerald-glow: rgba(204, 255, 0, 0.5);
-      --amber: #ffff00;
-      --rose: #ff007f;
-      --purple: #00ffa3;
-      --text: #f0fdf4;
-      --text-muted: #bbf7d0;
-      --text-dim: #86efac;
-      --shadow-card: 0 14px 34px -8px rgba(6, 20, 16, 0.8), 0 0 20px -5px rgba(204, 255, 0, 0.2);
+    /* 3. THEME: TACTICAL OLIVE (FIELD CONDITIONING / RANGER SAGE / BRASS) */
+    body[data-genz-theme="tactical-olive"] {
+      --bg-dark: #0d110e;
+      --bg-mesh: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(110, 140, 115, 0.04) 0%, transparent 65%), #0d110e;
+      --bg-surface: #131915;
+      --bg-surface-elevated: #19211b;
+      --bg-card: #141b16;
+      --bg-card-hover: #1b241e;
+      --border-focus: #4f8f6e;
+      --cyan: #5e9e7e;
+      --cyan-glow: rgba(94, 158, 126, 0.16);
+      --emerald: #4d9a6a;
+      --amber: #c99e38;
+      --rose: #b85454;
+      --purple: #7d8a7e;
+      --electric-blue: #527e68;
+      --text: #eef2ef;
+      --text-muted: #97a399;
+      --text-dim: #636f65;
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.48);
     }
 
-    /* 4. THEME: KAWAII VAPOR (Y2K PASTEL PINK / LILAC / DREAM CYAN) */
-    body[data-genz-theme="kawaii-vapor"] {
-      --bg-dark: #120b22;
-      --bg-mesh: radial-gradient(ellipse 90% 65% at 20% -10%, rgba(255, 117, 140, 0.3) 0%, transparent 60%),
-                 radial-gradient(ellipse 85% 60% at 85% 15%, rgba(177, 118, 250, 0.3) 0%, transparent 55%),
-                 radial-gradient(ellipse 80% 70% at 50% 90%, rgba(105, 255, 235, 0.24) 0%, transparent 65%),
-                 radial-gradient(circle 500px at 10% 60%, rgba(255, 209, 148, 0.2) 0%, transparent 55%),
-                 #120b22;
-      --bg-surface: rgba(28, 18, 50, 0.82);
-      --bg-surface-elevated: rgba(40, 26, 70, 0.88);
-      --bg-card: rgba(32, 21, 58, 0.78);
-      --bg-card-hover: rgba(50, 32, 88, 0.94);
-      --border-focus: #ff758c;
-      --cyan: #69ffeb;
-      --cyan-glow: rgba(105, 255, 235, 0.5);
-      --emerald: #a7f3d0;
-      --amber: #ffd194;
-      --rose: #ff758c;
-      --rose-glow: rgba(255, 117, 140, 0.55);
-      --purple: #b176fa;
-      --purple-glow: rgba(177, 118, 250, 0.55);
-      --text: #faf5ff;
-      --text-muted: #e9d5ff;
-      --text-dim: #d8b4fe;
-      --shadow-card: 0 14px 34px -8px rgba(18, 11, 34, 0.8), 0 0 20px -5px rgba(255, 117, 140, 0.2);
+    /* 4. THEME: MIDNIGHT CARBON (STEALTH TITANIUM / CLINICAL COBALT) */
+    body[data-genz-theme="midnight-carbon"] {
+      --bg-dark: #090b0e;
+      --bg-mesh: #090b0e;
+      --bg-surface: #101318;
+      --bg-surface-elevated: #161b22;
+      --bg-card: #11151b;
+      --bg-card-hover: #171c24;
+      --border-focus: #4a7ebb;
+      --cyan: #6495c9;
+      --cyan-glow: rgba(100, 149, 201, 0.16);
+      --emerald: #2c9466;
+      --amber: #cc952b;
+      --rose: #c24c58;
+      --purple: #6e7b8b;
+      --electric-blue: #4a7ebb;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --text-dim: #57606a;
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.55);
     }
 
-    /* 5. THEME: ARCADE NITRO (ELECTRIC COBALT / LASER PINK / NITRO GOLD) */
-    body[data-genz-theme="arcade-nitro"] {
-      --bg-dark: #060b24;
-      --bg-mesh: radial-gradient(ellipse 90% 65% at 20% -10%, rgba(0, 85, 255, 0.32) 0%, transparent 60%),
-                 radial-gradient(ellipse 85% 60% at 85% 15%, rgba(255, 0, 85, 0.32) 0%, transparent 55%),
-                 radial-gradient(ellipse 80% 70% at 50% 90%, rgba(255, 230, 0, 0.24) 0%, transparent 65%),
-                 radial-gradient(circle 500px at 10% 60%, rgba(0, 242, 254, 0.2) 0%, transparent 55%),
-                 #060b24;
-      --bg-surface: rgba(12, 22, 58, 0.84);
-      --bg-surface-elevated: rgba(18, 32, 80, 0.9);
-      --bg-card: rgba(14, 26, 68, 0.8);
-      --bg-card-hover: rgba(24, 42, 105, 0.94);
-      --border-focus: #00f2fe;
-      --cyan: #00f2fe;
-      --cyan-glow: rgba(0, 242, 254, 0.55);
-      --emerald: #00ff88;
-      --amber: #ffe600;
-      --rose: #ff0055;
-      --rose-glow: rgba(255, 0, 85, 0.55);
-      --purple: #0055ff;
-      --purple-glow: rgba(0, 85, 255, 0.55);
-      --text: #f0f9ff;
-      --text-muted: #bfdbfe;
-      --text-dim: #93c5fd;
-      --shadow-card: 0 14px 34px -8px rgba(6, 11, 36, 0.8), 0 0 20px -5px rgba(0, 85, 255, 0.2);
-    }
-
-    
     /* COCKPIT TABS & ACTIONS CLICK PRIORITY */
     .workout-cockpit-nav {
       position: relative;
@@ -11380,7 +11311,7 @@
       pointer-events: auto !important;
     }
 
-    /* DYNAMIC ISLAND NON-INTRUSIVE DOCKING */
+    /* DYNAMIC ISLAND DOCKING */
     .dynamic-island-capsule {
       position: fixed;
       top: 66px;
@@ -11409,7 +11340,7 @@
       padding-bottom: 160px !important;
     }
 
-    /* 1000X GRAPHICS: LIQUID AURORA CANVAS */
+    /* SUBTLE ARCHITECTURAL CANVAS (ZERO DISTRACTING AURORA) */
     .genz-aurora-canvas {
       position: fixed;
       inset: 0;
@@ -11417,129 +11348,209 @@
       height: 100vh;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.85;
-      transition: opacity 0.5s ease;
+      opacity: 0.22;
+      transition: opacity 0.4s ease;
+    }
+    .ambient-mesh-canvas {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px) !important;
+      background-size: 32px 32px !important;
+      mask-image: none !important;
+      -webkit-mask-image: none !important;
     }
 
-    /* HOLOGRAPHIC RAINBOW SHIMMER CARDS */
-    .pro-ex-card {
-      background: linear-gradient(135deg, rgba(30, 17, 60, 0.75) 0%, rgba(16, 9, 36, 0.85) 100%) padding-box,
-                  linear-gradient(135deg, rgba(255, 0, 128, 0.35), rgba(0, 242, 254, 0.35), rgba(121, 40, 202, 0.35), rgba(0, 255, 163, 0.35)) border-box;
-      border: 1.5px solid transparent !important;
-      box-shadow: 0 14px 35px -8px rgba(0, 0, 0, 0.6), 0 0 25px -6px rgba(255, 0, 128, 0.15) !important;
-      backdrop-filter: blur(24px) saturate(200%) !important;
-      -webkit-backdrop-filter: blur(24px) saturate(200%) !important;
+    /* ==========================================================
+       SOBER MATTE GYM OVERRIDES (NO GLOSS / NO NEON GLOW)
+       ========================================================== */
+    .pro-ex-card,
+    .hud-card,
+    .bento-hud-card,
+    .consistency-heatmap-card,
+    .mission-checklist-card,
+    .readiness-strip,
+    .day-dock,
+    .pro-section-card,
+    .pr-vault-section,
+    .pr-card,
+    .milestone-hub-hero,
+    .milestone-holo-card,
+    .timelapse-dock,
+    .photo-gallery-card,
+    .essential-box,
+    .codex-module,
+    .iron-law-card,
+    .longevity-hub-hero,
+    .longevity-bento-card,
+    .longevity-rx-card,
+    .titan-bestiary-wrap {
+      background: var(--bg-card) !important;
+      border: 1px solid var(--border) !important;
+      box-shadow: var(--shadow-card) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
     }
-    .pro-ex-card:hover {
-      transform: translateY(-4px) scale(1.006);
-      background: linear-gradient(135deg, rgba(42, 24, 82, 0.88) 0%, rgba(22, 12, 48, 0.94) 100%) padding-box,
-                  linear-gradient(135deg, #ff007f, #00f2fe, #ffe600, #00ffa3, #7928ca) border-box;
-      box-shadow: 0 22px 50px -10px rgba(0, 0, 0, 0.75), 0 0 35px -2px rgba(0, 242, 254, 0.35), 0 0 30px -2px rgba(255, 0, 128, 0.35) !important;
+    .pro-ex-card:hover,
+    .hud-card:hover,
+    .bento-hud-card:hover,
+    .pro-section-card:hover,
+    .milestone-holo-card:hover,
+    .photo-gallery-card:hover {
+      background: var(--bg-card-hover) !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
+      box-shadow: var(--shadow-card-hover) !important;
+      transform: translateY(-1px) !important;
     }
-
     .pro-ex-card::before {
-      background: linear-gradient(180deg, #ff007f 0%, #7928ca 35%, #00f2fe 70%, #00ffa3 100%) !important;
-      width: 4px !important;
-      box-shadow: 0 0 12px rgba(255, 0, 128, 0.6);
+      background: var(--cyan) !important;
+      width: 3px !important;
+      box-shadow: none !important;
+    }
+    .essential-box::before,
+    .codex-module::before {
+      background: var(--cyan) !important;
     }
 
-    /* TOP HEADER & DYNAMIC ISLAND VIBRANT GLOW */
+    /* TOP HEADER & CAPSULES (MATTE MACHINED SLATE) */
     .top-header {
-      background: rgba(18, 9, 38, 0.85) !important;
-      backdrop-filter: blur(24px) saturate(190%) !important;
-      -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
-      border-bottom: 1px solid rgba(255, 0, 128, 0.22) !important;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 0, 128, 0.1) !important;
+      background: rgba(15, 18, 24, 0.96) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      border-bottom: 1px solid var(--border) !important;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45) !important;
     }
-
+    .brand-logo {
+      background: var(--bg-surface-elevated) !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      box-shadow: none !important;
+    }
+    .brand-logo:hover {
+      border-color: var(--cyan) !important;
+      box-shadow: none !important;
+      transform: none !important;
+    }
+    .brand-accent {
+      background: none !important;
+      -webkit-text-fill-color: var(--amber) !important;
+      color: var(--amber) !important;
+    }
+    .header-nav-inline,
+    .workout-cockpit-nav {
+      background: var(--bg-surface) !important;
+      border: 1px solid var(--border) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: none !important;
+    }
+    .header-nav-tab.active,
+    .cockpit-nav-pill.active {
+      background: rgba(95, 168, 211, 0.14) !important;
+      border-color: rgba(95, 168, 211, 0.45) !important;
+      color: #fff !important;
+      box-shadow: none !important;
+    }
     .dynamic-island-capsule {
-      background: rgba(24, 11, 48, 0.9) !important;
-      border: 1.5px solid rgba(0, 242, 254, 0.45) !important;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), 0 0 25px rgba(0, 242, 254, 0.35), 0 0 15px rgba(255, 0, 128, 0.25) !important;
+      background: rgba(18, 21, 28, 0.96) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
+    }
+    .dynamic-island-capsule.active-timer {
+      animation: none !important;
+      border-color: var(--cyan) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
+    }
+    .global-music-dock {
+      background: rgba(16, 19, 25, 0.96) !important;
+      backdrop-filter: blur(14px) !important;
+      -webkit-backdrop-filter: blur(14px) !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65) !important;
+    }
+    .global-music-dock.playing {
+      border-color: rgba(95, 168, 211, 0.45) !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65) !important;
+    }
+    .global-music-dock.playing .music-vinyl-disc {
+      box-shadow: none !important;
+      border-color: var(--cyan) !important;
     }
 
-    /* GEN-Z THEME PILL IN HEADER */
+    /* CLEAN THEME PILL IN HEADER */
     .genz-theme-pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: linear-gradient(135deg, rgba(255, 0, 128, 0.18) 0%, rgba(121, 40, 202, 0.18) 100%);
-      border: 1.5px solid rgba(255, 0, 128, 0.45);
-      border-radius: 99px;
-      padding: 5px 12px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 11px;
       cursor: pointer;
-      box-shadow: 0 0 14px rgba(255, 0, 128, 0.25);
-      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
     .genz-theme-pill:hover {
-      transform: scale(1.05);
-      border-color: #00f2fe;
-      box-shadow: 0 0 22px rgba(0, 242, 254, 0.45), 0 0 15px rgba(255, 0, 128, 0.45);
+      border-color: var(--cyan);
+      background: var(--bg-card-hover);
     }
     .theme-glow-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #ff007f, #00f2fe);
-      box-shadow: 0 0 8px #ff007f;
-      animation: themeDotPulse 2s infinite alternate;
-    }
-    @keyframes themeDotPulse {
-      0% { transform: scale(0.9); box-shadow: 0 0 5px #ff007f; }
-      100% { transform: scale(1.3); box-shadow: 0 0 12px #00f2fe; }
+      background: var(--amber);
+      box-shadow: none;
+      animation: none;
     }
     .theme-pill-label {
       font-size: 0.72rem;
-      font-weight: 800;
-      color: #ff007f;
-      letter-spacing: 0.04em;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
     }
     .theme-pill-active {
       font-size: 0.74rem;
-      font-weight: 800;
-      color: #fff;
+      font-weight: 700;
+      color: var(--text);
     }
 
-    /* GEN-Z THEME SELECTOR MODAL / PANEL */
+    /* GYM THEME SELECTOR PANEL */
     .genz-theme-modal {
       display: none;
       position: absolute;
       top: 60px;
       right: 20px;
-      width: 320px;
-      background: rgba(22, 10, 46, 0.95);
-      backdrop-filter: blur(28px) saturate(220%);
-      -webkit-backdrop-filter: blur(28px) saturate(220%);
-      border: 1.5px solid rgba(255, 0, 128, 0.4);
-      border-radius: 18px;
-      padding: 16px;
+      width: 310px;
+      background: #151820;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 14px;
       z-index: 1000;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(255, 0, 128, 0.35);
-      animation: modalSpringPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
+      animation: modalSpringPop 0.2s ease-out;
     }
     .genz-theme-modal.active {
       display: block;
     }
     @keyframes modalSpringPop {
-      0% { opacity: 0; transform: translateY(-12px) scale(0.95); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
+      0% { opacity: 0; transform: translateY(-6px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
     .genz-theme-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       padding-bottom: 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: 0.76rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.74rem;
       font-weight: 800;
-      letter-spacing: 0.06em;
-      color: #ff007f;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      text-transform: uppercase;
     }
     .genz-theme-close {
       background: transparent;
       border: none;
-      color: #94a3b8;
+      color: var(--text-dim);
       font-size: 1rem;
       cursor: pointer;
       line-height: 1;
@@ -11548,38 +11559,37 @@
     .genz-theme-grid {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
     .genz-theme-btn {
       display: flex;
       align-items: center;
       gap: 12px;
       width: 100%;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
-      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
       cursor: pointer;
       text-align: left;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: border-color 0.15s ease, background 0.15s ease;
       color: #fff;
     }
     .genz-theme-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: #00f2fe;
-      transform: translateX(4px);
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.2);
     }
     .genz-theme-btn.active {
-      background: linear-gradient(135deg, rgba(255, 0, 128, 0.25) 0%, rgba(121, 40, 202, 0.25) 100%);
-      border-color: #ff007f;
-      box-shadow: 0 0 16px rgba(255, 0, 128, 0.35);
+      background: rgba(95, 168, 211, 0.14);
+      border-color: var(--cyan);
+      box-shadow: none;
     }
     .theme-btn-preview {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
       flex-shrink: 0;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.15);
     }
     .theme-btn-meta {
       display: flex;
@@ -11587,65 +11597,157 @@
       gap: 2px;
     }
     .theme-btn-meta strong {
-      font-size: 0.82rem;
-      color: #fff;
+      font-size: 0.8rem;
+      color: var(--text);
     }
     .theme-btn-meta small {
-      font-size: 0.7rem;
-      color: #c4b5fd;
+      font-size: 0.68rem;
+      color: var(--text-muted);
     }
 
-    /* RAINBOW XP BAR ANIMATION */
+    /* CLEAN STATIC PROGRESS & XP BARS (NO RAINBOW SHIMMER) */
     .lvl-bar {
-      background: rgba(0, 0, 0, 0.5) !important;
-      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+      background: rgba(0, 0, 0, 0.45) !important;
+      border: 1px solid var(--border) !important;
     }
     .lvl-fill {
-      background: linear-gradient(90deg, #ff007f, #7928ca, #00f2fe, #00ffa3, #ffe600, #ff007f) !important;
-      background-size: 250% 100% !important;
-      animation: rainbowShimmer 3.5s linear infinite !important;
-      box-shadow: 0 0 15px rgba(0, 242, 254, 0.7) !important;
+      background: linear-gradient(90deg, var(--electric-blue), var(--cyan)) !important;
+      background-size: 100% 100% !important;
+      animation: none !important;
+      box-shadow: none !important;
     }
-    @keyframes rainbowShimmer {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 250% 50%; }
+    .checklist-progress-fill {
+      background: linear-gradient(90deg, var(--electric-blue), var(--emerald)) !important;
+      background-size: 100% 100% !important;
+      animation: none !important;
+      box-shadow: none !important;
     }
-
-    /* GEN-Z HYPE BADGES & PILLS */
-    .genz-hype-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 99px;
-      background: linear-gradient(135deg, rgba(255, 0, 128, 0.22) 0%, rgba(0, 242, 254, 0.22) 100%);
-      border: 1px solid rgba(255, 0, 128, 0.45);
-      color: #fff;
-      box-shadow: 0 0 10px rgba(255, 0, 128, 0.3);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+    .hud-pod-fill.cyan {
+      background: var(--cyan) !important;
+      box-shadow: none !important;
+    }
+    .hud-val, .bio-age-val, .set-hud-hero-ex {
+      text-shadow: none !important;
+    }
+    .water-cup.filled {
+      background: var(--cyan) !important;
+      border-color: var(--cyan) !important;
+      box-shadow: none !important;
     }
 
-    /* COMPLETE DAY & SET BUTTON DOPAMINE STYLING */
-    .btn-set-done.done {
-      background: linear-gradient(135deg, #00ffa3 0%, #00f2fe 100%) !important;
-      color: #000 !important;
-      font-weight: 900 !important;
-      box-shadow: 0 0 20px rgba(0, 255, 163, 0.65) !important;
-      border-color: #00ffa3 !important;
-      transform: scale(1.02);
+    /* SOBER DISCIPLINED ACTION BUTTONS */
+    .btn-set-done.done,
+    .btn-check-set.done {
+      background: rgba(46, 158, 107, 0.22) !important;
+      color: #4ade80 !important;
+      font-weight: 800 !important;
+      box-shadow: none !important;
+      border: 1px solid rgba(46, 158, 107, 0.6) !important;
+      transform: none !important;
     }
     .btn-complete-day {
-      background: linear-gradient(135deg, #ff007f 0%, #7928ca 50%, #00f2fe 100%) !important;
-      box-shadow: 0 0 25px rgba(255, 0, 128, 0.6) !important;
-      font-weight: 900 !important;
-      letter-spacing: 0.03em;
+      background: #1f7a53 !important;
+      border: 1px solid #2e9e6b !important;
+      color: #ffffff !important;
+      box-shadow: none !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.02em;
     }
     .btn-complete-day:hover {
-      box-shadow: 0 0 35px rgba(0, 242, 254, 0.8), 0 0 25px rgba(255, 0, 128, 0.8) !important;
-      transform: scale(1.03);
+      background: #258f61 !important;
+      box-shadow: none !important;
+      transform: translateY(-1px) !important;
+    }
+    .btn-complete-day.completed {
+      background: #2e9e6b !important;
+      color: #fff !important;
+      border-color: #3db880 !important;
+      box-shadow: none !important;
+    }
+    .btn-live-session {
+      background: #265c8f !important;
+      border: 1px solid rgba(95, 168, 211, 0.45) !important;
+      color: #fff !important;
+      box-shadow: none !important;
+    }
+    .btn-live-session:hover {
+      background: #2e6ca8 !important;
+      box-shadow: none !important;
+    }
+    .dock-play-btn {
+      background: var(--cyan) !important;
+      color: #0b0d11 !important;
+      box-shadow: none !important;
+    }
+    .dock-play-btn:hover {
+      background: #7bbbe0 !important;
+      box-shadow: none !important;
+    }
+    .dock-bass-btn.active {
+      background: rgba(217, 155, 38, 0.2) !important;
+      border-color: var(--amber) !important;
+      color: var(--amber) !important;
+      box-shadow: none !important;
+    }
+    .btn-start-set {
+      background: rgba(95, 168, 211, 0.12) !important;
+      border: 1px solid rgba(95, 168, 211, 0.35) !important;
+      color: var(--cyan) !important;
+      box-shadow: none !important;
+    }
+    .btn-start-set:hover {
+      background: var(--cyan) !important;
+      color: #0b0d11 !important;
+      box-shadow: none !important;
+    }
+    .btn-start-set.active-set {
+      background: rgba(217, 155, 38, 0.22) !important;
+      border-color: var(--amber) !important;
+      color: var(--amber) !important;
+      box-shadow: none !important;
+      animation: none !important;
+    }
+    .btn-set-hud-finish, .btn-focus-log, .btn-longevity-passport {
+      background: #1f7a53 !important;
+      border: 1px solid #2e9e6b !important;
+      color: #fff !important;
+      box-shadow: none !important;
+    }
+    .btn-set-hud-finish:hover, .btn-focus-log:hover, .btn-longevity-passport:hover {
+      background: #268f61 !important;
+      box-shadow: none !important;
+    }
+    .set-hud-cadence-pacer {
+      background: var(--amber) !important;
+      box-shadow: none !important;
+    }
+    .h-cell.done.tonnage-1 { background: #16422f !important; box-shadow: none !important; }
+    .h-cell.done.tonnage-2 { background: #1e5e43 !important; box-shadow: none !important; }
+    .h-cell.done.tonnage-3 { background: #267d57 !important; box-shadow: none !important; }
+    .h-cell.done.tonnage-4 { background: #2e9e6b !important; box-shadow: none !important; }
+    .h-cell.active-day { box-shadow: 0 0 0 2px var(--cyan) !important; }
+
+    /* HIDE FLASHY GENZ SLANG BADGE */
+    .genz-hype-badge {
+      display: none !important;
+    }
+    .day-display-box {
+      background: var(--bg-dark) !important;
+      border: 1px solid var(--border-glass) !important;
+      box-shadow: none !important;
+    }
+    .longevity-hero-title {
+      background: none !important;
+      -webkit-text-fill-color: #f1f5f9 !important;
+      color: #f1f5f9 !important;
+    }
+    .text-cyan { color: var(--cyan) !important; }
+    .text-emerald { color: var(--emerald) !important; }
+    .longevity-slider::-webkit-slider-thumb,
+    input[type="range"]::-webkit-slider-thumb {
+      background: var(--cyan) !important;
+      box-shadow: none !important;
+      border: 2px solid #0c0e12 !important;
     }
 
     /* ==========================================================
@@ -11692,42 +11794,34 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12) 0%, rgba(16, 185, 129, 0.12) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 8px;
+      background: rgba(95, 168, 211, 0.08);
+      border: 1px solid rgba(95, 168, 211, 0.25);
+      border-left: 3px solid var(--cyan);
+      border-radius: 6px;
       padding: 8px 12px;
       margin-top: 10px;
       font-size: 0.76rem;
-      color: #e2e8f0;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-      animation: overloadGlowPulse 2.5s infinite alternate;
-    }
-    @keyframes overloadGlowPulse {
-      0% { border-color: rgba(56, 189, 248, 0.25); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3); }
-      100% { border-color: rgba(56, 189, 248, 0.65); box-shadow: 0 4px 20px rgba(56, 189, 248, 0.25); }
+      color: var(--text);
     }
     .btn-quick-apply-overload {
-      background: linear-gradient(135deg, #00f2fe 0%, #10b981 100%);
+      background: var(--cyan);
       border: none;
-      color: #000;
+      color: #0b0d11;
       font-size: 0.72rem;
       font-weight: 800;
       padding: 4px 12px;
-      border-radius: 6px;
+      border-radius: 5px;
       cursor: pointer;
-      box-shadow: 0 0 12px rgba(0, 242, 254, 0.4);
-      transition: all 0.2s var(--ease-spring);
+      transition: background 0.15s ease;
     }
     .btn-quick-apply-overload:hover {
-      transform: scale(1.05);
-      box-shadow: 0 0 18px rgba(0, 242, 254, 0.6);
+      background: #7bbbe0;
     }
 
-    /* Biomechanics Muscle Illumination Glow */
+    /* Biomechanics Muscle Illumination (Clean Anatomical Highlight) */
     .heat-part.active-hover-highlight {
-      fill: #00f2fe !important;
-      filter: drop-shadow(0 0 6px #00f2fe);
-      transition: all 0.2s ease;
+      fill: var(--cyan) !important;
+      transition: fill 0.15s ease;
     }
 
     /* ========================================================
@@ -11945,7 +12039,7 @@
       margin-top: 2px;
     }
     .text-emerald { color: #10b981 !important; }
-    .text-cyan { color: #00f2fe !important; }
+    .text-cyan { color: #5fa8d3 !important; }
     .text-dim-small { font-size: 0.7rem; color: #94a3b8; }
 
     /* BIOMARKER INPUT SLIDERS */
@@ -11976,9 +12070,9 @@
     .b-val {
       font-size: 0.82rem;
       font-weight: 850;
-      color: #00f2fe;
+      color: #5fa8d3;
       font-family: 'JetBrains Mono', monospace;
-      background: rgba(0, 242, 254, 0.1);
+      background: rgba(95, 168, 211, 0.1);
       padding: 1px 7px;
       border-radius: 4px;
     }
@@ -12130,7 +12224,105 @@
       background: linear-gradient(90deg, #f43f5e, #f59e0b);
     }
 
-  </style>
+  
+    /* DEEP MATTE GYM PASS: MODALS, DOCKS, WIDGETS & TIMER */
+    .modal-box {
+      background: #14171f !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.78) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .modal-header {
+      background: #181c26 !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+    .side-widget,
+    .floating-timer,
+    .floating-quick-dock,
+    .tools-dropdown-panel,
+    .boss-arena-card,
+    .rpg-radar-section,
+    .streak-pill-chip,
+    .cockpit-workout-quickbar,
+    .header-music-pill,
+    .user-sync-pill,
+    .user-level-pill,
+    .user-account-pill,
+    .tools-menu-btn {
+      background: #14171f !important;
+      border-color: rgba(255, 255, 255, 0.09) !important;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .header-music-pill:hover,
+    .user-sync-pill:hover,
+    .user-level-pill:hover,
+    .user-account-pill:hover,
+    .tools-menu-btn:hover,
+    .cockpit-workout-quickbar:hover {
+      background: #1a1e28 !important;
+      border-color: rgba(95, 168, 211, 0.35) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
+    }
+    .music-visualizer-container {
+      background: #0d1016 !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.7) !important;
+    }
+    .music-visualizer-container.stage-expanded {
+      border-color: rgba(95, 168, 211, 0.45) !important;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.7) !important;
+    }
+    .set-music-graphics-hud,
+    .fullscreen-focus-hud {
+      background: rgba(11, 13, 17, 0.98) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      animation: none !important;
+      box-shadow: none !important;
+    }
+    .set-music-graphics-hud.active {
+      animation: none !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    }
+    .set-hud-canvas-wrap,
+    .focus-main-hero,
+    .set-hud-telemetry-card,
+    .set-hud-tempo-callout,
+    .hud-exercise-active {
+      background: #14171f !important;
+      border: 1px solid rgba(255, 255, 255, 0.09) !important;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .set-hud-hero-badge {
+      background: rgba(95, 168, 211, 0.12) !important;
+      border-color: rgba(95, 168, 211, 0.35) !important;
+      color: var(--cyan) !important;
+      box-shadow: none !important;
+    }
+    .vis-mode-btn.active {
+      background: rgba(95, 168, 211, 0.18) !important;
+      color: #f1f5f9 !important;
+      border-color: var(--cyan) !important;
+      box-shadow: none !important;
+    }
+    .sync-dot-live, .island-pulse-dot {
+      box-shadow: none !important;
+    }
+    .btn-streak-action, .btn-streak-action:hover,
+    .mission-chip.completed .chip-check-toggle {
+      box-shadow: none !important;
+    }
+    .badge-trainee.trainee-recomp,
+    .badge-trainee.trainee-shivam,
+    .badge-trainee.trainee-garima {
+      box-shadow: none !important;
+    }
+</style>
 </head>
 <body>
 
@@ -12176,17 +12368,17 @@
           <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="zenithGrad1" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#00f2fe"/>
-                <stop offset="50%" stop-color="#38bdf8"/>
-                <stop offset="100%" stop-color="#a855f7"/>
+                <stop offset="0%" stop-color="#cbd5e1"/>
+                <stop offset="50%" stop-color="#5fa8d3"/>
+                <stop offset="100%" stop-color="#d99b26"/>
               </linearGradient>
               <linearGradient id="zenithFacetL" x1="4" y1="12" x2="16" y2="29" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#00f2fe" stop-opacity="0.32"/>
-                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.08"/>
+                <stop offset="0%" stop-color="#5fa8d3" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.05"/>
               </linearGradient>
               <linearGradient id="zenithFacetR" x1="28" y1="12" x2="16" y2="29" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#a855f7" stop-opacity="0.32"/>
-                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.08"/>
+                <stop offset="0%" stop-color="#d99b26" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#64748b" stop-opacity="0.05"/>
               </linearGradient>
               <filter id="zenithGlow" x="-30%" y="-30%" width="160%" height="160%">
                 <feGaussianBlur stdDeviation="1.2" result="blur"/>
@@ -12252,53 +12444,46 @@
           <span id="headerSyncText">🟢 Synced</span>
         </div>
 
-        <!-- Live Gen-Z Dopamine Theme Switcher Pill -->
-        <div class="genz-theme-pill" id="genzThemePill" onclick="toggleGenzThemeModal(event)" title="Gen-Z Dopamine Color Engine & Aesthetic Themes">
+        <!-- Sober Gym Theme Switcher Pill -->
+        <div class="genz-theme-pill" id="genzThemePill" onclick="toggleGenzThemeModal(event)" title="Select Gym Aesthetic Theme">
           <div class="theme-glow-dot"></div>
-          <span class="theme-pill-label">🌈 Vibe:</span>
-          <span class="theme-pill-active" id="activeGenzThemeLabel">Cyber Dopamine</span>
+          <span class="theme-pill-label">🏋️ Theme:</span>
+          <span class="theme-pill-active" id="activeGenzThemeLabel">Iron & Charcoal</span>
           <span style="font-size: 0.65rem; opacity: 0.7;">▼</span>
         </div>
 
         <div class="genz-theme-modal" id="genzThemeModal" onclick="event.stopPropagation()">
           <div class="genz-theme-header">
-            <span>🌈 GEN-Z DOPAMINE THEMES</span>
+            <span>🏋️ GYM ENVIRONMENT THEMES</span>
             <button type="button" class="genz-theme-close" onclick="closeGenzThemeModal()">✕</button>
           </div>
           <div class="genz-theme-grid">
-            <button type="button" class="genz-theme-btn active" data-theme="cyber-dopamine" onclick="setGenzTheme('cyber-dopamine')">
-              <span class="theme-btn-preview" style="background: linear-gradient(135deg, #ff007f, #7928ca, #00f2fe);"></span>
+            <button type="button" class="genz-theme-btn active" data-theme="iron-charcoal" onclick="setGenzTheme('iron-charcoal')">
+              <span class="theme-btn-preview" style="background: linear-gradient(135deg, #14171f, #5fa8d3, #d99b26);"></span>
               <div class="theme-btn-meta">
-                <strong>Cyber Dopamine</strong>
-                <small>Neon Magenta • Violet • Cyan</small>
+                <strong>Iron &amp; Charcoal</strong>
+                <small>Matte Rubber • Olympic Steel • Brass</small>
               </div>
             </button>
-            <button type="button" class="genz-theme-btn" data-theme="sunset-hype" onclick="setGenzTheme('sunset-hype')">
-              <span class="theme-btn-preview" style="background: linear-gradient(135deg, #ff416c, #ff4b2b, #fee140);"></span>
+            <button type="button" class="genz-theme-btn" data-theme="raw-concrete" onclick="setGenzTheme('raw-concrete')">
+              <span class="theme-btn-preview" style="background: linear-gradient(135deg, #191b20, #b8c2cc, #c94a58);"></span>
               <div class="theme-btn-meta">
-                <strong>Sunset Hype</strong>
-                <small>Hot Coral • Neon Peach • Gold</small>
+                <strong>Raw Concrete</strong>
+                <small>Warehouse Slate • Chalk • Plate Red</small>
               </div>
             </button>
-            <button type="button" class="genz-theme-btn" data-theme="toxic-acid" onclick="setGenzTheme('toxic-acid')">
-              <span class="theme-btn-preview" style="background: linear-gradient(135deg, #ccff00, #00ffa3, #00f2fe);"></span>
+            <button type="button" class="genz-theme-btn" data-theme="tactical-olive" onclick="setGenzTheme('tactical-olive')">
+              <span class="theme-btn-preview" style="background: linear-gradient(135deg, #141b16, #4d9a6a, #c99e38);"></span>
               <div class="theme-btn-meta">
-                <strong>Toxic Acid</strong>
-                <small>Cyber Lime • Radioactive Mint</small>
+                <strong>Tactical Olive</strong>
+                <small>Field Slate • Ranger Sage • Brass</small>
               </div>
             </button>
-            <button type="button" class="genz-theme-btn" data-theme="kawaii-vapor" onclick="setGenzTheme('kawaii-vapor')">
-              <span class="theme-btn-preview" style="background: linear-gradient(135deg, #ff758c, #b176fa, #69ffeb);"></span>
+            <button type="button" class="genz-theme-btn" data-theme="midnight-carbon" onclick="setGenzTheme('midnight-carbon')">
+              <span class="theme-btn-preview" style="background: linear-gradient(135deg, #11151b, #6495c9, #2c9466);"></span>
               <div class="theme-btn-meta">
-                <strong>Kawaii Vapor</strong>
-                <small>Pastel Pink • Lilac • Dream Cyan</small>
-              </div>
-            </button>
-            <button type="button" class="genz-theme-btn" data-theme="arcade-nitro" onclick="setGenzTheme('arcade-nitro')">
-              <span class="theme-btn-preview" style="background: linear-gradient(135deg, #0055ff, #ff0055, #ffe600);"></span>
-              <div class="theme-btn-meta">
-                <strong>Arcade Nitro</strong>
-                <small>Electric Cobalt • Laser Pink • Gold</small>
+                <strong>Midnight Carbon</strong>
+                <small>Stealth Obsidian • Titanium • Cobalt</small>
               </div>
             </button>
           </div>
@@ -12532,7 +12717,7 @@
           <div class="readiness-brand">
             <div class="readiness-brand-title">
               <span>⚡ Daily Energy &amp; Autoregulation</span>
-              <span id="readinessVolumeBadge" style="font-size: 0.70rem; color: var(--cyan); background: rgba(0, 242, 254, 0.12); border: 1px solid rgba(0, 242, 254, 0.25); padding: 1px 6px; border-radius: 4px; font-weight: 800;">100% VOLUME</span>
+              <span id="readinessVolumeBadge" style="font-size: 0.70rem; color: var(--cyan); background: rgba(95, 168, 211, 0.12); border: 1px solid rgba(95, 168, 211, 0.25); padding: 1px 6px; border-radius: 4px; font-weight: 800;">100% VOLUME</span>
             </div>
             <div class="readiness-brand-sub" id="readinessStatusSub">Adaptive neurological load &amp; volume scaling</div>
           </div>
@@ -12982,7 +13167,7 @@
                     </div>
                   </div>
                   <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-                    <button type="button" class="btn-photo-action" onclick="openPhotoZoomModal(currentDay)" style="background: linear-gradient(135deg, rgba(0,242,254,0.2), rgba(0,119,255,0.2)); border-color: var(--cyan); color: #fff;">
+                    <button type="button" class="btn-photo-action" onclick="openPhotoZoomModal(currentDay)" style="background: linear-gradient(135deg, rgba(95,168,211,0.2), rgba(0,119,255,0.2)); border-color: var(--cyan); color: #fff;">
                       🔍 Zoom / Fullscreen
                     </button>
                     <button type="button" class="btn-photo-action" onclick="openPhotoModal(currentDay)">
@@ -13646,7 +13831,7 @@
             <div style="font-size: 0.72rem; color: var(--cyan); font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">RPG Athletic Progression</div>
             <h3 style="color: #fff; font-size: 1.05rem; display: flex; align-items: center; gap: 8px;">
               <span>🛡️ Trainee Mastery Radar</span>
-              <span id="rpgOverallRank" style="font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; background: rgba(0,242,254,0.15); border: 1px solid var(--cyan); color: var(--cyan);">Tier 1: Recruit</span>
+              <span id="rpgOverallRank" style="font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; background: rgba(95,168,211,0.15); border: 1px solid var(--cyan); color: var(--cyan);">Tier 1: Recruit</span>
             </h3>
           </div>
           <span style="font-size: 0.75rem; color: var(--text-dim);">Live stat masteries based on completed volume & daily disciplines</span>
@@ -13908,7 +14093,7 @@
           <button class="btn-photo-action" onclick="openPhotoModal(currentDay)" style="font-size: 0.9rem; padding: 10px 18px;">
             📸 Upload Today's Photo (Day <span id="photoHeroDay">1</span>)
           </button>
-          <button class="btn-photo-action" onclick="openCardExportModal()" style="font-size: 0.9rem; padding: 10px 18px; background: linear-gradient(135deg, rgba(0, 242, 254, 0.15), rgba(56, 189, 248, 0.25)); border-color: var(--cyan); color: #fff;">
+          <button class="btn-photo-action" onclick="openCardExportModal()" style="font-size: 0.9rem; padding: 10px 18px; background: linear-gradient(135deg, rgba(95, 168, 211, 0.15), rgba(56, 189, 248, 0.25)); border-color: var(--cyan); color: #fff;">
             🏆 Export HD Poster Card
           </button>
         </div>
@@ -14435,7 +14620,7 @@
 
         <div class="macro-stat-cards" style="grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));">
           <div class="macro-stat-card macro-card-cals">
-            <div class="m-num" id="calcCalories" style="color: var(--cyan); text-shadow: 0 0 14px rgba(0, 242, 254, 0.4);">2,376</div>
+            <div class="m-num" id="calcCalories" style="color: var(--cyan); ">2,376</div>
             <div class="m-label" style="color: #38bdf8; font-weight: 700;">Daily Calories (kcal)</div>
           </div>
           <div class="macro-stat-card macro-card-prot">
@@ -15065,7 +15250,7 @@
               Elite training discipline and sports science handbook. Covers the 10 unwritten laws of athletic lifting, Dr. Stuart McGill spinal mechanics, real-time pain vs DOMS clinical triage, RPE velocity calibration, and home facility safety architecture.
             </p>
           </div>
-          <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(0, 242, 254, 0.25); border-radius: var(--radius-md); padding: 14px 18px; text-align: right;">
+          <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(95, 168, 211, 0.25); border-radius: var(--radius-md); padding: 14px 18px; text-align: right;">
             <div style="font-size: 0.72rem; color: var(--cyan); text-transform: uppercase; font-weight: 800;">Target Training Safety</div>
             <div style="font-size: 1.3rem; font-weight: 900; color: #fff; margin: 2px 0;">100% Joint Preservation</div>
             <div style="font-size: 0.74rem; color: var(--text-dim);">Zero Shearing • Pure Hypertrophy</div>
@@ -15074,7 +15259,7 @@
 
         <!-- SEARCH PROTOCOLS & RULES BAR -->
         <div style="margin-top: 18px; position: relative;">
-          <input type="text" id="codexSearchInput" oninput="searchCodex(this.value)" placeholder="🔍 Search any rule, movement pattern, pain symptom, or gear spec (e.g. Valsalva, Knee, DOMS, Footwear)..." style="width: 100%; background: rgba(7, 13, 24, 0.85); border: 1.5px solid rgba(0, 242, 254, 0.35); border-radius: 8px; padding: 12px 16px; color: #fff; font-size: 0.88rem; outline: none; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
+          <input type="text" id="codexSearchInput" oninput="searchCodex(this.value)" placeholder="🔍 Search any rule, movement pattern, pain symptom, or gear spec (e.g. Valsalva, Knee, DOMS, Footwear)..." style="width: 100%; background: rgba(7, 13, 24, 0.85); border: 1.5px solid rgba(95, 168, 211, 0.35); border-radius: 8px; padding: 12px 16px; color: #fff; font-size: 0.88rem; outline: none; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
         </div>
 
         <!-- PRE-FLIGHT BIOMECHANICAL READINESS HUD -->
@@ -15776,7 +15961,7 @@
               <span style="font-size: 1.1rem; color: #94a3b8; margin: 0 8px;">/</span>
               <span id="rirDisplayVal" style="font-size: 1.4rem; font-weight: 800; color: var(--emerald); font-family: 'JetBrains Mono', monospace;">2 RIR</span>
             </div>
-            <div id="rpeSfrBadge" style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; padding: 4px 12px; border-radius: 6px; border: 1.5px solid var(--cyan); color: var(--cyan); background: rgba(0, 242, 254, 0.1);">
+            <div id="rpeSfrBadge" style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; padding: 4px 12px; border-radius: 6px; border: 1.5px solid var(--cyan); color: var(--cyan); background: rgba(95, 168, 211, 0.1);">
               GOLD STANDARD (Max Stimulus / Low Joint Strain)
             </div>
           </div>
@@ -16473,7 +16658,7 @@
       <div class="modal-body">
         
         <!-- ACTIVE TRACK HERO BANNER -->
-        <div style="background: linear-gradient(145deg, rgba(20, 31, 58, 0.9) 0%, rgba(13, 21, 40, 0.95) 100%); border: 1.5px solid rgba(0, 242, 254, 0.4); border-radius: var(--radius-md); padding: 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); margin-bottom: 18px;">
+        <div style="background: linear-gradient(145deg, rgba(20, 31, 58, 0.9) 0%, rgba(13, 21, 40, 0.95) 100%); border: 1.5px solid rgba(95, 168, 211, 0.4); border-radius: var(--radius-md); padding: 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); margin-bottom: 18px;">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
             <div>
               <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
@@ -16490,7 +16675,7 @@
               <button onclick="GymMusic.prevTrack()" style="background: rgba(255,255,255,0.08); border: 1px solid var(--border); color: #fff; width: 36px; height: 36px; border-radius: 50%; cursor: pointer;" title="Previous Track">
                 ⏮
               </button>
-              <button onclick="GymMusic.togglePlay()" id="btnMusicModalPlay" style="background: var(--cyan); color: #000; font-weight: 800; border: none; padding: 10px 20px; border-radius: 99px; cursor: pointer; font-size: 0.88rem; box-shadow: 0 0 20px rgba(0,242,254,0.35);">
+              <button onclick="GymMusic.togglePlay()" id="btnMusicModalPlay" style="background: var(--cyan); color: #000; font-weight: 800; border: none; padding: 10px 20px; border-radius: 99px; cursor: pointer; font-size: 0.88rem; box-shadow: 0 0 20px rgba(95,168,211,0.35);">
                 ▶ Play Workout Beats
               </button>
               <button onclick="GymMusic.nextTrack()" style="background: rgba(255,255,255,0.08); border: 1px solid var(--border); color: #fff; width: 36px; height: 36px; border-radius: 50%; cursor: pointer;" title="Next Track">
@@ -16782,7 +16967,7 @@
         </div>
 
         <!-- SMART SYNERGY EXPLANATION -->
-        <div style="background: rgba(0, 242, 254, 0.05); border-left: 3px solid var(--cyan); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 14px; font-size: 0.78rem; color: #cbd5e1; line-height: 1.45;">
+        <div style="background: rgba(95, 168, 211, 0.05); border-left: 3px solid var(--cyan); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 14px; font-size: 0.78rem; color: #cbd5e1; line-height: 1.45;">
           <strong>⚡ Smart Voice Coach Priority:</strong> You never have to pause your music. When the Voice Coach speaks rep cues or rest timers finish, background beats automatically duck down to 18% and fade smoothly back up so instructions are 100% audible.
         </div>
 
@@ -16827,7 +17012,7 @@
           </div>
 
           <video id="webcamStreamVideo" autoplay playsinline muted style="display: none; width: 100%; height: 360px; min-height: 280px; max-height: 420px; object-fit: cover; transform: scaleX(-1); border-radius: var(--radius-lg);"></video>
-          <img id="webcamGhostOverlay" src="" alt="Ghost Silhouette Overlay" style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.35; pointer-events: none; z-index: 15; filter: contrast(1.5) brightness(1.2) drop-shadow(0 0 8px rgba(0,242,254,0.6)); border-radius: var(--radius-lg);">
+          <img id="webcamGhostOverlay" src="" alt="Ghost Silhouette Overlay" style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.35; pointer-events: none; z-index: 15; filter: contrast(1.5) brightness(1.2) drop-shadow(0 0 8px rgba(95,168,211,0.6)); border-radius: var(--radius-lg);">
           <canvas id="webcamSnapCanvas" style="display: none;"></canvas>
           <img id="photoModalImgPreview" src="" alt="Workout Preview" style="width: 100%; height: 100%; max-height: 420px; object-fit: contain; display: none;">
 
@@ -16950,7 +17135,7 @@
 
   <!-- FULLSCREEN PHOTO LIGHTBOX / ZOOM MODAL -->
   <div id="photoZoomModal" class="app-modal" onclick="closeModalOnBackdrop(event, 'photoZoomModal')">
-    <div class="modal-box" style="max-width: 820px; background: rgba(11, 17, 32, 0.95); border: 1.5px solid var(--cyan); box-shadow: 0 0 40px rgba(0,242,254,0.3); padding: 24px;">
+    <div class="modal-box" style="max-width: 820px; background: rgba(11, 17, 32, 0.95); border: 1.5px solid var(--cyan); box-shadow: 0 0 40px rgba(95,168,211,0.3); padding: 24px;">
       <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 12px; margin-bottom: 16px;">
         <div>
           <div class="modal-title" id="photoZoomTitle" style="font-size: 1.2rem; color: #fff;">Day 1 Workout Photo</div>
@@ -17138,7 +17323,7 @@
 
   <!-- MODAL: PRINTABLE WORKOUT CHEAT SHEET HUB -->
   <div id="printSheetModal" class="app-modal" onclick="closeModalOnBackdrop(event, 'printSheetModal')">
-    <div class="modal-box" style="max-width: 820px; background: linear-gradient(150deg, rgba(20, 31, 58, 0.98) 0%, rgba(13, 21, 40, 0.98) 100%); border: 1.5px solid rgba(0, 242, 254, 0.4); box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 50px rgba(0, 242, 254, 0.25);">
+    <div class="modal-box" style="max-width: 820px; background: linear-gradient(150deg, rgba(20, 31, 58, 0.98) 0%, rgba(13, 21, 40, 0.98) 100%); border: 1.5px solid rgba(95, 168, 211, 0.4); box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 50px rgba(95, 168, 211, 0.25);">
       <div class="modal-header" style="background: linear-gradient(135deg, rgba(28, 42, 78, 0.95) 0%, rgba(18, 28, 52, 0.95) 100%); border-bottom: 1px solid rgba(56, 189, 248, 0.3);">
         <div>
           <div style="font-size: 0.72rem; color: var(--cyan); font-weight: 800; text-transform: uppercase;">Aethos 365 Daily Training Codex</div>
@@ -17162,7 +17347,7 @@
           </div>
           
           <div style="text-align: right;">
-            <span style="font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 4px; background: rgba(0, 242, 254, 0.15); border: 1px solid var(--cyan); color: var(--cyan);">
+            <span style="font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 4px; background: rgba(95, 168, 211, 0.15); border: 1px solid var(--cyan); color: var(--cyan);">
               📄 A4 Portrait • Zero Ink Waste
             </span>
           </div>
@@ -17201,7 +17386,7 @@
 
   <!-- MODAL: PERSONAL RECORD (PR) LOGGER & VAULT EDITOR -->
   <div id="prEditModal" class="app-modal" onclick="closeModalOnBackdrop(event, 'prEditModal')">
-    <div class="modal-box" style="max-width: 540px; background: linear-gradient(150deg, rgba(20, 31, 58, 0.98) 0%, rgba(13, 21, 40, 0.98) 100%); border: 1.5px solid rgba(0, 242, 254, 0.4); box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 50px rgba(0, 242, 254, 0.25);">
+    <div class="modal-box" style="max-width: 540px; background: linear-gradient(150deg, rgba(20, 31, 58, 0.98) 0%, rgba(13, 21, 40, 0.98) 100%); border: 1.5px solid rgba(95, 168, 211, 0.4); box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 50px rgba(95, 168, 211, 0.25);">
       <div class="modal-header" style="background: linear-gradient(135deg, rgba(28, 42, 78, 0.95) 0%, rgba(18, 28, 52, 0.95) 100%); border-bottom: 1px solid rgba(56, 189, 248, 0.3);">
         <div>
           <div style="font-size: 0.72rem; color: var(--amber); font-weight: 800; text-transform: uppercase;">Aethos Strength Intelligence</div>
@@ -17275,7 +17460,7 @@
 
   <!-- MODAL: BIOMECHANICS & TARGETED MUSCLE INTELLIGENCE LAB -->
   <div id="muscleIntelModal" class="app-modal" onclick="closeModalOnBackdrop(event, 'muscleIntelModal')">
-    <div class="modal-box" style="max-width: 860px; background: linear-gradient(150deg, rgba(15, 23, 42, 0.98) 0%, rgba(10, 15, 30, 0.98) 100%); border: 1.5px solid rgba(0, 242, 254, 0.4); box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 50px rgba(0, 242, 254, 0.2);">
+    <div class="modal-box" style="max-width: 860px; background: linear-gradient(150deg, rgba(15, 23, 42, 0.98) 0%, rgba(10, 15, 30, 0.98) 100%); border: 1.5px solid rgba(95, 168, 211, 0.4); box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 50px rgba(95, 168, 211, 0.2);">
       <div class="modal-header" style="background: linear-gradient(135deg, rgba(20, 31, 58, 0.95) 0%, rgba(15, 23, 42, 0.95) 100%); border-bottom: 1px solid rgba(56, 189, 248, 0.3);">
         <div>
           <span style="font-size: 0.72rem; color: var(--cyan); font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px;">● 3D BIOMECHANICAL STIMULUS MATRIX</span>
@@ -17301,9 +17486,9 @@
               </div>
             </div>
             <div style="display: flex; justify-content: center; gap: 14px; margin-top: 14px; font-size: 0.72rem; color: #94a3b8;">
-              <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 9px; height: 9px; background: #00f2fe; border-radius: 2px; box-shadow: 0 0 6px #00f2fe;"></span> Primary</span>
-              <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 9px; height: 9px; background: #c084fc; border-radius: 2px;"></span> Synergist</span>
-              <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 9px; height: 9px; background: #10b981; border-radius: 2px;"></span> Core</span>
+              <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 9px; height: 9px; background: #5fa8d3; border-radius: 2px;"></span> Primary</span>
+              <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 9px; height: 9px; background: #7c859e; border-radius: 2px;"></span> Synergist</span>
+              <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 9px; height: 9px; background: #2e9e6b; border-radius: 2px;"></span> Core</span>
               <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 9px; height: 9px; background: #1e293b; border-radius: 2px;"></span> Inactive</span>
             </div>
           </div>
@@ -17525,7 +17710,7 @@
 
   <!-- MODAL: ACTIVE LIVE WORKOUT SESSION HUD PLAYER -->
   <div id="liveSessionModal" class="app-modal" onclick="closeModalOnBackdrop(event, 'liveSessionModal')">
-    <div class="modal-box" style="max-width: 840px; background: linear-gradient(150deg, rgba(20, 31, 58, 0.98) 0%, rgba(13, 21, 40, 0.98) 100%); border: 1.5px solid rgba(0, 242, 254, 0.4); box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 50px rgba(0, 242, 254, 0.25);">
+    <div class="modal-box" style="max-width: 840px; background: linear-gradient(150deg, rgba(20, 31, 58, 0.98) 0%, rgba(13, 21, 40, 0.98) 100%); border: 1.5px solid rgba(95, 168, 211, 0.4); box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 50px rgba(95, 168, 211, 0.25);">
       <div class="modal-header" style="background: linear-gradient(135deg, rgba(28, 42, 78, 0.95) 0%, rgba(18, 28, 52, 0.95) 100%); border-bottom: 1px solid rgba(56, 189, 248, 0.3);">
         <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
           <div>
@@ -17555,7 +17740,7 @@
         </div>
 
         <!-- LIVE CLOCK & BURN COUNTER -->
-        <div class="hud-timer-bar" style="background: linear-gradient(135deg, rgba(0, 242, 254, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%); border: 1px solid rgba(56, 189, 248, 0.35); box-shadow: 0 8px 25px rgba(0,0,0,0.35);">
+        <div class="hud-timer-bar" style="background: linear-gradient(135deg, rgba(95, 168, 211, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%); border: 1px solid rgba(56, 189, 248, 0.35); box-shadow: 0 8px 25px rgba(0,0,0,0.35);">
           <div>
             <div style="font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase;">Workout Duration</div>
             <div class="hud-clock" id="liveSessionClock">00:00</div>
@@ -17573,7 +17758,7 @@
         </div>
 
         <!-- HUD WORKOUT MUSIC CONTROLLER -->
-        <div style="background: rgba(13, 21, 40, 0.8); border: 1px solid rgba(0, 242, 254, 0.28); border-radius: 8px; padding: 7px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <div style="background: rgba(13, 21, 40, 0.8); border: 1px solid rgba(95, 168, 211, 0.28); border-radius: 8px; padding: 7px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
           <div style="display: flex; align-items: center; gap: 8px;">
             <span style="font-size: 0.9rem;">🎵</span>
             <span style="font-size: 0.8rem; font-weight: 800; color: #fff;" id="hudMusicTitle">⚡ Cyber Heavy Pump</span>
@@ -17593,7 +17778,7 @@
         </div>
 
         <!-- ACTIVE EXERCISE CARD -->
-        <div class="hud-exercise-active" id="liveExerciseCard" style="background: linear-gradient(145deg, rgba(26, 40, 74, 0.9) 0%, rgba(16, 25, 48, 0.9) 100%); border: 1.5px solid rgba(0, 242, 254, 0.4); box-shadow: 0 10px 35px rgba(0, 242, 254, 0.18);">
+        <div class="hud-exercise-active" id="liveExerciseCard" style="background: linear-gradient(145deg, rgba(26, 40, 74, 0.9) 0%, rgba(16, 25, 48, 0.9) 100%); border: 1.5px solid rgba(95, 168, 211, 0.4); box-shadow: 0 10px 35px rgba(95, 168, 211, 0.18);">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
             <h2 style="font-size: 1.35rem; color: #fff;" id="liveExName">Incline Push-Ups (Hands on Table/Desk)</h2>
             <span style="font-size: 0.75rem; color: var(--cyan); background: rgba(56, 189, 248, 0.1); padding: 4px 10px; border-radius: 99px; font-weight: 700;" id="liveExTarget">3 Sets • 10–12 Reps • 60s Rest</span>
@@ -17654,7 +17839,7 @@
             <button onclick="prevLiveExercise()" id="btnPrevLiveEx" style="background: linear-gradient(135deg, rgba(28, 42, 75, 0.9) 0%, rgba(19, 28, 50, 0.9) 100%); border: 1px solid rgba(99, 133, 180, 0.4); color: #fff; padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: all 0.2s;">
               ◀ Previous Movement
             </button>
-            <button onclick="nextLiveExercise()" id="btnNextLiveEx" style="background: linear-gradient(135deg, #00f2fe, #38bdf8); color: #000; border: none; padding: 10px 24px; border-radius: 8px; font-weight: 800; font-size: 0.9rem; cursor: pointer; box-shadow: 0 0 22px rgba(0, 242, 254, 0.45); transition: all 0.2s;">
+            <button onclick="nextLiveExercise()" id="btnNextLiveEx" style="background: #265c8f; color: #fff; border: 1px solid rgba(95, 168, 211, 0.45); padding: 10px 24px; border-radius: 8px; font-weight: 800; font-size: 0.9rem; cursor: pointer; transition: all 0.2s;">
               Next Movement ▶
             </button>
           </div>
@@ -17713,7 +17898,7 @@
 
       <!-- Live Cadence Metronome Tempo Callout -->
       <div class="set-hud-tempo-callout" id="setHudTempoCue">
-        ⚡ <span style="color:#00f2fe;">EXPLOSIVE DRIVE (UP)</span>
+        ⚡ <span style="color:#5fa8d3;">EXPLOSIVE DRIVE (UP)</span>
       </div>
     </div>
 
@@ -17721,7 +17906,7 @@
     <div class="set-hud-telemetry">
       <div class="set-hud-telemetry-card">
         <span class="set-hud-telemetry-label">⏱ Under Tension</span>
-        <span class="set-hud-telemetry-val" id="setHudTimerVal" style="color: #00f2fe;">00:00</span>
+        <span class="set-hud-telemetry-val" id="setHudTimerVal" style="color: #5fa8d3;">00:00</span>
       </div>
       <div class="set-hud-telemetry-card">
         <span class="set-hud-telemetry-label">Target Reps</span>
@@ -17743,7 +17928,7 @@
         <span class="set-hud-telemetry-label">Workout Beats</span>
         <div style="display: flex; align-items: center; gap: 3px; margin-top: 2px;">
           <button type="button" class="btn-micro-step" onclick="GymMusic.prevTrack()" title="Previous Track" style="padding: 2px 6px; font-size: 0.65rem; border-radius: 5px;">⏮</button>
-          <button type="button" class="btn-micro-step" id="btnSetHudMusicToggle" onclick="GymMusic.togglePlay()" title="Play / Pause Workout Beats" style="padding: 2px 7px; border-radius: 5px; background: rgba(0,242,254,0.18); border-color: var(--cyan); color: #38bdf8; font-weight: 800; font-size: 0.65rem;">⏸ Pause</button>
+          <button type="button" class="btn-micro-step" id="btnSetHudMusicToggle" onclick="GymMusic.togglePlay()" title="Play / Pause Workout Beats" style="padding: 2px 7px; border-radius: 5px; background: rgba(95,168,211,0.18); border-color: var(--cyan); color: #38bdf8; font-weight: 800; font-size: 0.65rem;">⏸ Pause</button>
           <button type="button" class="btn-micro-step" onclick="GymMusic.nextTrack()" title="Next Track" style="padding: 2px 6px; font-size: 0.65rem; border-radius: 5px;">⏭</button>
         </div>
       </div>
@@ -17792,7 +17977,7 @@
 
   <!-- MODAL: DAILY MYSTERY LOOT CRATE (REWARD DROP) -->
   <div id="lootCrateModal" class="app-modal" onclick="closeModalOnBackdrop(event, 'lootCrateModal')">
-    <div class="modal-box" style="max-width: 480px; text-align: center; border-color: var(--amber); box-shadow: 0 0 50px rgba(245, 158, 11, 0.4);">
+    <div class="modal-box" style="max-width: 480px; text-align: center; border-color: var(--amber); ">
       <div class="modal-header" style="justify-content: center; position: relative;">
         <div class="modal-title" style="color: #fbbf24; font-size: 1.25rem;">🎁 DAILY ATHLETE SUPPLY CRATE</div>
         <button class="modal-close" onclick="closeModal('lootCrateModal')" style="position: absolute; right: 14px; top: 14px;">&times;</button>
@@ -17816,7 +18001,7 @@
         </div>
 
         <div style="display: flex; gap: 8px; justify-content: center; margin-top: 14px;">
-          <button type="button" class="btn-live-session" id="btnOpenCrateAction" onclick="openDailyLootCrate()" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #000; font-weight: 900; font-size: 0.95rem; padding: 12px 28px; box-shadow: 0 0 25px rgba(245, 158, 11, 0.4);">
+          <button type="button" class="btn-live-session" id="btnOpenCrateAction" onclick="openDailyLootCrate()" style="background: #d99b26; color: #0b0d11; font-weight: 900; font-size: 0.95rem; padding: 12px 28px; ">
             🔓 Crack Open Today's Crate
           </button>
         </div>
@@ -17826,7 +18011,7 @@
 
   <!-- MODAL: COACH HYPE SOUNDBOARD & MOTIVATION DECK -->
   <div id="hypeDeckModal" class="app-modal" onclick="closeModalOnBackdrop(event, 'hypeDeckModal')">
-    <div class="modal-box" style="max-width: 560px; border-color: rgba(244, 63, 94, 0.6); box-shadow: 0 0 50px rgba(244, 63, 94, 0.35);">
+    <div class="modal-box" style="max-width: 560px; border-color: rgba(244, 63, 94, 0.6); ">
       <div class="modal-header">
         <div style="display: flex; align-items: center; gap: 10px;">
           <span style="font-size: 1.3rem;">🔥</span>
@@ -17884,7 +18069,7 @@
 
   <!-- MODAL: 🔥 NEUROMUSCULAR WARM-UP RAMP & PYRAMIDAL PRIMER -->
   <div id="warmupRampModal" class="app-modal" onclick="closeModalOnBackdrop(event, 'warmupRampModal')">
-    <div class="modal-box" style="max-width: 640px; border-color: rgba(245, 158, 11, 0.45); box-shadow: 0 0 50px rgba(245, 158, 11, 0.25);">
+    <div class="modal-box" style="max-width: 640px; border-color: rgba(245, 158, 11, 0.45); ">
       <div class="modal-header">
         <div style="display: flex; align-items: center; gap: 10px;">
           <span style="font-size: 1.4rem;">🔥</span>
@@ -17938,7 +18123,7 @@
 
   <!-- MODAL: 📈 MULTI-FORMULA 1RM & % TRAINING MATRIX -->
   <div id="oneRmMatrixModal" class="app-modal" onclick="closeModalOnBackdrop(event, 'oneRmMatrixModal')">
-    <div class="modal-box" style="max-width: 680px; border-color: rgba(56, 189, 248, 0.45); box-shadow: 0 0 50px rgba(56, 189, 248, 0.25);">
+    <div class="modal-box" style="max-width: 680px; border-color: rgba(56, 189, 248, 0.45); ">
       <div class="modal-header">
         <div style="display: flex; align-items: center; gap: 10px;">
           <span style="font-size: 1.4rem;">📈</span>
@@ -17986,7 +18171,7 @@
 
   <!-- MODAL: ⚖️ WEEKLY VOLUME LANDMARKS & PUSH:PULL SYMMETRY -->
   <div id="volumeLandmarksModal" class="app-modal" onclick="closeModalOnBackdrop(event, 'volumeLandmarksModal')">
-    <div class="modal-box" style="max-width: 680px; border-color: rgba(168, 85, 247, 0.45); box-shadow: 0 0 50px rgba(168, 85, 247, 0.25);">
+    <div class="modal-box" style="max-width: 680px; border-color: rgba(168, 85, 247, 0.45); ">
       <div class="modal-header">
         <div style="display: flex; align-items: center; gap: 10px;">
           <span style="font-size: 1.4rem;">⚖️</span>
@@ -20275,7 +20460,7 @@
           } else if (stats.ageDelta < 0) {
             bBadge.innerText = "⚡ Prime Longevity";
             bBadge.style.color = "#38bdf8";
-            bBadge.style.borderColor = "rgba(0, 242, 254, 0.4)";
+            bBadge.style.borderColor = "rgba(95, 168, 211, 0.4)";
           } else {
             bBadge.innerText = "⚠️ Neuromuscular Deficit";
             bBadge.style.color = "#f87171";
@@ -20381,16 +20566,15 @@
         // Biological Inner Arc (Emerald Gradient)
         const bioRatio = Math.min(1.0, stats.biologicalAge / 85);
         const grad = ctx.createLinearGradient(0, 0, w, h);
-        grad.addColorStop(0, '#10b981');
-        grad.addColorStop(1, '#00f2fe');
+        grad.addColorStop(0, '#2e9e6b');
+        grad.addColorStop(1, '#5fa8d3');
 
         ctx.beginPath();
         ctx.arc(cx, cy, r2, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * bioRatio));
         ctx.strokeStyle = grad;
-        ctx.lineWidth = 8;
+        ctx.lineWidth = 7;
         ctx.lineCap = 'round';
-        ctx.shadowColor = '#10b981';
-        ctx.shadowBlur = 12;
+        ctx.shadowBlur = 0;
         ctx.stroke();
 
         ctx.restore();
@@ -20553,7 +20737,7 @@
         el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         el.style.transition = 'box-shadow 0.3s ease, border-color 0.3s ease';
         el.style.borderColor = 'var(--cyan)';
-        el.style.boxShadow = '0 0 25px rgba(0, 242, 254, 0.4)';
+        el.style.boxShadow = '0 0 25px rgba(95, 168, 211, 0.4)';
         setTimeout(() => {
           el.style.borderColor = '';
           el.style.boxShadow = '';
@@ -20572,7 +20756,7 @@
         if (parent) {
           parent.style.transition = 'box-shadow 0.3s ease, border-color 0.3s ease';
           parent.style.borderColor = 'var(--cyan)';
-          parent.style.boxShadow = '0 0 25px rgba(0, 242, 254, 0.4)';
+          parent.style.boxShadow = '0 0 25px rgba(95, 168, 211, 0.4)';
           setTimeout(() => {
             parent.style.borderColor = '';
             parent.style.boxShadow = '';
@@ -23321,7 +23505,7 @@
           if (floatMarkIcon) floatMarkIcon.innerText = '★';
           if (floatMarkText) floatMarkText.innerText = 'Completed!';
         } else {
-          floatBtnMark.style.background = 'linear-gradient(135deg, #00f2fe, #0077ff)';
+          floatBtnMark.style.background = '#265c8f';
           if (floatMarkIcon) floatMarkIcon.innerText = '✓';
           if (floatMarkText) floatMarkText.innerText = 'Complete Day';
         }
@@ -23477,7 +23661,7 @@
 
             <div class="cns-actions-bar">
               ${isDayDone ? `
-              <button class="cns-btn-action primary" onclick="renderActiveDay(${currentDay + 1}, true); window.scrollTo({ top: 120, behavior: 'smooth' });" style="background: linear-gradient(135deg, #00f2fe, #10b981); color: #000; font-weight: 800; border: none; box-shadow: 0 0 15px rgba(0,242,254,0.4);">
+              <button class="cns-btn-action primary" onclick="renderActiveDay(${currentDay + 1}, true); window.scrollTo({ top: 120, behavior: 'smooth' });" style="background: #1f7a53; color: #fff; font-weight: 800; border: 1px solid #2e9e6b;">
                 🚀 Start Day ${currentDay + 1} Workout →
               </button>
               ` : ''}
@@ -23560,7 +23744,7 @@
 
             <div class="cns-actions-bar">
               ${isDayDone ? `
-              <button class="cns-btn-action primary" onclick="renderActiveDay(${currentDay + 1}, true); window.scrollTo({ top: 120, behavior: 'smooth' });" style="background: linear-gradient(135deg, #00f2fe, #10b981); color: #000; font-weight: 800; border: none; box-shadow: 0 0 15px rgba(0,242,254,0.4);">
+              <button class="cns-btn-action primary" onclick="renderActiveDay(${currentDay + 1}, true); window.scrollTo({ top: 120, behavior: 'smooth' });" style="background: #1f7a53; color: #fff; font-weight: 800; border: 1px solid #2e9e6b;">
                 🚀 Start Day ${currentDay + 1} Workout →
               </button>
               ` : ''}
@@ -23779,7 +23963,6 @@
             <div class="ex-title-wrap">
               <span class="ex-title-text">${idx + 1}. ${activeName}</span>
               <span class="ex-target-pill">${activeTarget}</span>
-              <span class="genz-hype-badge">${['🔥 BUSSIN\'', '⚡ GOAT SET', '👑 PEAK FORM', '✨ MAIN CHARACTER', '💎 SHEESH'][(idx || 0) % 5]}</span>
             </div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <button type="button" class="btn-warmup-trigger" onclick="openWarmupRampForExercise('${item.key}', '${activeName.replace(/'/g, "\\'")}', '${activeWorkingWeight}')" title="Generate 4-tier neuromuscular warm-up ladder & plate loadout">
@@ -25677,18 +25860,18 @@ function stopGuidedCooldown() {
     // 🧬 1000X TARGETED MUSCLE HEATMAP & BIOMECHANICAL INTEL ENGINE
     // ==========================================
     const MUSCLE_METADATA = {
-      chest: { label: 'Pectoralis Major', region: 'upper', color: '#00f2fe', glow: 'rgba(0, 242, 254, 0.6)', recovery: '48h', role: 'Horizontal adduction & pressing', frontIds: ['heat-front-chest-l', 'heat-front-chest-r'], backIds: [] },
-      delts: { label: 'Deltoids (Shoulders)', region: 'upper', color: '#38bdf8', glow: 'rgba(56, 189, 248, 0.6)', recovery: '48h', role: 'Overhead abduction & stabilization', frontIds: ['heat-front-delts-l', 'heat-front-delts-r'], backIds: ['heat-back-delts-l', 'heat-back-delts-r'] },
-      biceps: { label: 'Biceps Brachii', region: 'upper', color: '#818cf8', glow: 'rgba(129, 140, 248, 0.6)', recovery: '36h', role: 'Elbow flexion & supination', frontIds: ['heat-front-biceps-l', 'heat-front-biceps-r'], backIds: [] },
-      triceps: { label: 'Triceps Brachii', region: 'upper', color: '#a78bfa', glow: 'rgba(167, 139, 250, 0.6)', recovery: '48h', role: 'Elbow extension & lockout lock', frontIds: [], backIds: ['heat-back-triceps-l', 'heat-back-triceps-r'] },
-      lats: { label: 'Latissimus Dorsi', region: 'upper', color: '#c084fc', glow: 'rgba(192, 132, 252, 0.6)', recovery: '48h - 72h', role: 'Vertical pulling & shoulder adduction', frontIds: [], backIds: ['heat-back-lats-l', 'heat-back-lats-r'] },
-      rhomboids: { label: 'Traps & Rhomboids', region: 'upper', color: '#e879f9', glow: 'rgba(232, 121, 249, 0.6)', recovery: '48h', role: 'Scapular retraction & posture lock', frontIds: [], backIds: ['heat-back-traps'] },
-      abs: { label: 'Rectus Abdominis & Core', region: 'core', color: '#10b981', glow: 'rgba(16, 185, 129, 0.6)', recovery: '24h - 36h', role: 'Spinal flexion & intra-abdominal pressure', frontIds: ['heat-front-abs-1', 'heat-front-abs-2', 'heat-front-abs-3', 'heat-front-abs-4', 'heat-front-abs-5', 'heat-front-abs-6'], backIds: ['heat-back-lowerback'] },
-      obliques: { label: 'External Obliques', region: 'core', color: '#34d399', glow: 'rgba(52, 211, 153, 0.6)', recovery: '24h - 36h', role: 'Rotational power & lateral stability', frontIds: ['heat-front-obliques-l', 'heat-front-obliques-r'], backIds: [] },
-      quads: { label: 'Quadriceps Femoris', region: 'lower', color: '#00f2fe', glow: 'rgba(0, 242, 254, 0.6)', recovery: '48h - 72h', role: 'Knee extension & squat locomotion', frontIds: ['heat-front-quads-l', 'heat-front-quads-r'], backIds: [] },
-      glutes: { label: 'Gluteus Maximus', region: 'lower', color: '#f59e0b', glow: 'rgba(245, 158, 11, 0.6)', recovery: '48h - 72h', role: 'Hip extension & pelvic drive', frontIds: [], backIds: ['heat-back-glutes-l', 'heat-back-glutes-r'] },
-      hamstrings: { label: 'Hamstrings Biceps Fem.', region: 'lower', color: '#fb923c', glow: 'rgba(251, 146, 60, 0.6)', recovery: '48h - 72h', role: 'Hip hinge & knee flexion', frontIds: [], backIds: ['heat-back-hams-l', 'heat-back-hams-r'] },
-      calves: { label: 'Gastrocnemius & Soleus', region: 'lower', color: '#fbbf24', glow: 'rgba(251, 191, 36, 0.6)', recovery: '24h - 48h', role: 'Plantarflexion & ankle stability', frontIds: ['heat-front-calves-l', 'heat-front-calves-r'], backIds: ['heat-back-calves-l', 'heat-back-calves-r'] }
+      chest: { label: 'Pectoralis Major', region: 'upper', color: '#5fa8d3', glow: 'rgba(95, 168, 211, 0.25)', recovery: '48h', role: 'Horizontal adduction & pressing', frontIds: ['heat-front-chest-l', 'heat-front-chest-r'], backIds: [] },
+      delts: { label: 'Deltoids (Shoulders)', region: 'upper', color: '#4a7ebb', glow: 'rgba(74, 126, 187, 0.25)', recovery: '48h', role: 'Overhead abduction & stabilization', frontIds: ['heat-front-delts-l', 'heat-front-delts-r'], backIds: ['heat-back-delts-l', 'heat-back-delts-r'] },
+      biceps: { label: 'Biceps Brachii', region: 'upper', color: '#7c859e', glow: 'rgba(124, 133, 158, 0.25)', recovery: '36h', role: 'Elbow flexion & supination', frontIds: ['heat-front-biceps-l', 'heat-front-biceps-r'], backIds: [] },
+      triceps: { label: 'Triceps Brachii', region: 'upper', color: '#8b9dc3', glow: 'rgba(139, 157, 195, 0.25)', recovery: '48h', role: 'Elbow extension & lockout lock', frontIds: [], backIds: ['heat-back-triceps-l', 'heat-back-triceps-r'] },
+      lats: { label: 'Latissimus Dorsi', region: 'upper', color: '#5fa8d3', glow: 'rgba(95, 168, 211, 0.25)', recovery: '48h - 72h', role: 'Vertical pulling & shoulder adduction', frontIds: [], backIds: ['heat-back-lats-l', 'heat-back-lats-r'] },
+      rhomboids: { label: 'Traps & Rhomboids', region: 'upper', color: '#94a3b8', glow: 'rgba(148, 163, 184, 0.25)', recovery: '48h', role: 'Scapular retraction & posture lock', frontIds: [], backIds: ['heat-back-traps'] },
+      abs: { label: 'Rectus Abdominis & Core', region: 'core', color: '#2e9e6b', glow: 'rgba(46, 158, 107, 0.25)', recovery: '24h - 36h', role: 'Spinal flexion & intra-abdominal pressure', frontIds: ['heat-front-abs-1', 'heat-front-abs-2', 'heat-front-abs-3', 'heat-front-abs-4', 'heat-front-abs-5', 'heat-front-abs-6'], backIds: ['heat-back-lowerback'] },
+      obliques: { label: 'External Obliques', region: 'core', color: '#3db880', glow: 'rgba(61, 184, 128, 0.25)', recovery: '24h - 36h', role: 'Rotational power & lateral stability', frontIds: ['heat-front-obliques-l', 'heat-front-obliques-r'], backIds: [] },
+      quads: { label: 'Quadriceps Femoris', region: 'lower', color: '#5fa8d3', glow: 'rgba(95, 168, 211, 0.25)', recovery: '48h - 72h', role: 'Knee extension & squat locomotion', frontIds: ['heat-front-quads-l', 'heat-front-quads-r'], backIds: [] },
+      glutes: { label: 'Gluteus Maximus', region: 'lower', color: '#d99b26', glow: 'rgba(217, 155, 38, 0.25)', recovery: '48h - 72h', role: 'Hip extension & pelvic drive', frontIds: [], backIds: ['heat-back-glutes-l', 'heat-back-glutes-r'] },
+      hamstrings: { label: 'Hamstrings Biceps Fem.', region: 'lower', color: '#c98838', glow: 'rgba(201, 136, 56, 0.25)', recovery: '48h - 72h', role: 'Hip hinge & knee flexion', frontIds: [], backIds: ['heat-back-hams-l', 'heat-back-hams-r'] },
+      calves: { label: 'Gastrocnemius & Soleus', region: 'lower', color: '#a89f91', glow: 'rgba(168, 159, 145, 0.25)', recovery: '24h - 48h', role: 'Plantarflexion & ankle stability', frontIds: ['heat-front-calves-l', 'heat-front-calves-r'], backIds: ['heat-back-calves-l', 'heat-back-calves-r'] }
     };
 
     let currentHeatmapPerspective = 'front';
@@ -25741,7 +25924,7 @@ function stopGuidedCooldown() {
         els.forEach(el => {
           el.style.transform = 'scale(1.08)';
           el.style.transformOrigin = 'center';
-          el.style.filter = 'brightness(1.6) drop-shadow(0 0 14px #00f2fe)';
+          el.style.filter = 'brightness(1.25) drop-shadow(0 0 4px rgba(95, 168, 211, 0.6))';
           setTimeout(() => {
             el.style.transform = '';
             el.style.filter = '';
@@ -25753,8 +25936,8 @@ function stopGuidedCooldown() {
       const card = document.getElementById(`mic-card-${muscleKey}`);
       if (card) {
         card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        card.style.borderColor = '#00f2fe';
-        card.style.background = 'rgba(0, 242, 254, 0.15)';
+        card.style.borderColor = '#5fa8d3';
+        card.style.background = 'rgba(95, 168, 211, 0.12)';
         setTimeout(() => {
           card.style.borderColor = '';
           card.style.background = '';
@@ -26030,7 +26213,7 @@ function stopGuidedCooldown() {
             const meta = MUSCLE_METADATA[key] || { label: key, recovery: '48h', role: 'Support' };
             const isMav = mData.sets >= 4;
             const volumeTierBadge = isMav 
-              ? '<span style="font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 4px; background: rgba(0, 242, 254, 0.15); color: var(--cyan); border: 1px solid rgba(0, 242, 254, 0.35);">⚡ MAV OPTIMAL</span>'
+              ? '<span style="font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 4px; background: rgba(95, 168, 211, 0.15); color: var(--cyan); border: 1px solid rgba(95, 168, 211, 0.35);">⚡ MAV OPTIMAL</span>'
               : '<span style="font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 4px; background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35);">🟢 MEV STIMULUS</span>';
 
             return `
@@ -26163,35 +26346,32 @@ function stopGuidedCooldown() {
 
     
     // ==========================================================
-    // GEN-Z 1000X GRAPHICS & DOPAMINE ENGINE (GenzDopamineEngine)
+    // SOBER GYM ENVIRONMENT THEMES & DISCIPLINED PERFORMANCE FEEDBACK
     // ==========================================================
     const GENZ_THEMES = {
-      'cyber-dopamine': {
-        name: 'Cyber Dopamine',
-        blobs: ['#ff007f', '#00f2fe', '#7928ca', '#00ffa3', '#ffe600']
+      'iron-charcoal': {
+        name: 'Iron & Charcoal',
+        blobs: ['#5fa8d3', '#d99b26', '#2e9e6b', '#94a3b8']
       },
-      'sunset-hype': {
-        name: 'Sunset Hype',
-        blobs: ['#ff416c', '#ff4b2b', '#fee140', '#8a2387', '#ff7e40']
+      'raw-concrete': {
+        name: 'Raw Concrete',
+        blobs: ['#b8c2cc', '#c94a58', '#d4892a', '#6b7280']
       },
-      'toxic-acid': {
-        name: 'Toxic Acid',
-        blobs: ['#ccff00', '#00ffaa', '#00f2fe', '#b026ff', '#ffff00']
+      'tactical-olive': {
+        name: 'Tactical Olive',
+        blobs: ['#4d9a6a', '#c99e38', '#97a399', '#5e9e7e']
       },
-      'kawaii-vapor': {
-        name: 'Kawaii Vapor',
-        blobs: ['#ff758c', '#b176fa', '#69ffeb', '#ffd194', '#a7f3d0']
-      },
-      'arcade-nitro': {
-        name: 'Arcade Nitro',
-        blobs: ['#0055ff', '#ff0055', '#ffe600', '#00f2fe', '#00ff88']
+      'midnight-carbon': {
+        name: 'Midnight Carbon',
+        blobs: ['#6495c9', '#2c9466', '#cc952b', '#8b949e']
       }
     };
 
-    let activeGenzThemeKey = localStorage.getItem('gym_genz_theme') || 'cyber-dopamine';
+    const savedGymTheme = localStorage.getItem('gym_genz_theme');
+    let activeGenzThemeKey = (savedGymTheme && GENZ_THEMES[savedGymTheme]) ? savedGymTheme : 'iron-charcoal';
 
     function setGenzTheme(themeKey) {
-      if (!GENZ_THEMES[themeKey]) return;
+      if (!GENZ_THEMES[themeKey]) themeKey = 'iron-charcoal';
       activeGenzThemeKey = themeKey;
       try {
         localStorage.setItem('gym_genz_theme', themeKey);
@@ -26211,12 +26391,8 @@ function stopGuidedCooldown() {
         window.GenzAuroraEngine.updateColors(GENZ_THEMES[themeKey].blobs);
       }
 
-      if (typeof CanvasFX !== 'undefined' && CanvasFX.confetti) {
-        CanvasFX.confetti({ count: 60, colors: GENZ_THEMES[themeKey].blobs });
-      }
-
-      if (typeof showToast === 'function') {
-        showToast('🌈 Aesthetic unlocked: ' + GENZ_THEMES[themeKey].name + ' (1000x Colorful)');
+      if (typeof showToast === 'function' && document.readyState === 'complete') {
+        showToast('Theme updated: ' + GENZ_THEMES[themeKey].name);
       }
       closeGenzThemeModal();
     }
@@ -26245,15 +26421,11 @@ function stopGuidedCooldown() {
       }
     });
 
-    // 1000X LIQUID AURORA PLASMA ENGINE
+    // CLEAN ARCHITECTURAL MATTE VIGNETTE (ZERO DISTRACTING DISCO BLOBS)
     const GenzAuroraEngine = {
       canvas: null,
       ctx: null,
-      blobs: [],
-      stars: [],
-      mouse: { x: window.innerWidth / 2, y: window.innerHeight / 2 },
-      animId: null,
-      colors: ['#ff007f', '#00f2fe', '#7928ca', '#00ffa3', '#ffe600'],
+      colors: ['#5fa8d3', '#d99b26', '#2e9e6b', '#94a3b8'],
 
       init() {
         this.canvas = document.getElementById('genzAuroraCanvas');
@@ -26261,41 +26433,13 @@ function stopGuidedCooldown() {
         this.ctx = this.canvas.getContext('2d');
         this.resize();
         window.addEventListener('resize', () => this.resize());
-        window.addEventListener('mousemove', (e) => {
-          this.mouse.x = e.clientX;
-          this.mouse.y = e.clientY;
-        });
-
-        // Initialize 5 drifting orbital blobs
-        this.blobs = [
-          { x: 0.2, y: 0.2, r: 350, vx: 0.0008, vy: 0.0011, phase: 0 },
-          { x: 0.8, y: 0.25, r: 380, vx: 0.0012, vy: 0.0009, phase: 1.5 },
-          { x: 0.5, y: 0.8, r: 420, vx: 0.0009, vy: 0.0013, phase: 3.1 },
-          { x: 0.15, y: 0.75, r: 320, vx: 0.0014, vy: 0.0007, phase: 4.5 },
-          { x: 0.85, y: 0.8, r: 360, vx: 0.0007, vy: 0.0015, phase: 5.8 }
-        ];
-
-        // 80 Sub-pixel twinkling stars
-        this.stars = [];
-        for (let i = 0; i < 80; i++) {
-          this.stars.push({
-            x: Math.random(),
-            y: Math.random(),
-            r: Math.random() * 1.5 + 0.5,
-            alpha: Math.random() * 0.8 + 0.2,
-            speed: Math.random() * 0.02 + 0.01
-          });
-        }
-
-        const initialTheme = GENZ_THEMES[activeGenzThemeKey] || GENZ_THEMES['cyber-dopamine'];
-        this.colors = initialTheme.blobs;
-
-        this.loop();
+        this.drawStaticMatteBackdrop();
       },
 
       updateColors(newColors) {
         if (newColors && newColors.length > 0) {
           this.colors = newColors;
+          this.drawStaticMatteBackdrop();
         }
       },
 
@@ -26305,117 +26449,62 @@ function stopGuidedCooldown() {
         this.canvas.width = window.innerWidth * dpr;
         this.canvas.height = window.innerHeight * dpr;
         if (this.ctx) this.ctx.scale(dpr, dpr);
+        this.drawStaticMatteBackdrop();
       },
 
-      loop() {
+      drawStaticMatteBackdrop() {
         if (!this.ctx || !this.canvas) return;
         const w = window.innerWidth;
         const h = window.innerHeight;
-        const t = performance.now();
-
         this.ctx.clearRect(0, 0, w, h);
 
-        // Music bass reactivity boost
-        let bassRatio = 0;
-        if (typeof GymMusic !== 'undefined' && GymMusic.isPlaying && GymMusic.analyser) {
-          const freqData = new Uint8Array(GymMusic.analyser.frequencyBinCount);
-          GymMusic.analyser.getByteFrequencyData(freqData);
-          let sum = 0;
-          for (let i = 0; i < 8; i++) sum += freqData[i];
-          bassRatio = sum / (8 * 255);
-        }
-
-        // Render glowing Aurora Blobs with radial gradients
-        this.ctx.globalCompositeOperation = 'screen';
-        for (let i = 0; i < this.blobs.length; i++) {
-          const b = this.blobs[i];
-          const color = this.colors[i % this.colors.length];
-          const curX = (b.x + Math.sin(t * b.vx + b.phase) * 0.18) * w;
-          const curY = (b.y + Math.cos(t * b.vy + b.phase) * 0.18) * h;
-          const dynamicR = b.r * (1 + bassRatio * 0.45);
-
-          const grad = this.ctx.createRadialGradient(curX, curY, 0, curX, curY, dynamicR);
-          grad.addColorStop(0, color);
-          grad.addColorStop(0.4, color);
-          grad.addColorStop(1, 'transparent');
-
-          this.ctx.fillStyle = grad;
-          this.ctx.beginPath();
-          this.ctx.arc(curX, curY, dynamicR, 0, Math.PI * 2);
-          this.ctx.fill();
-        }
-
-        // Render twinkling micro-stars
-        this.ctx.globalCompositeOperation = 'lighter';
-        for (let s of this.stars) {
-          s.alpha += Math.sin(t * s.speed) * 0.015;
-          const a = Math.max(0.1, Math.min(0.9, s.alpha));
-          this.ctx.fillStyle = `rgba(255, 255, 255, ${a})`;
-          this.ctx.beginPath();
-          this.ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
-          this.ctx.fill();
-        }
-
-        this.animId = requestAnimationFrame(() => this.loop());
+        // Subtle overhead gym floodlight ambient fade (non-animated, zero eye fatigue)
+        const grad = this.ctx.createRadialGradient(w * 0.5, 0, 0, w * 0.5, 0, Math.max(w, h) * 0.65);
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0.04)');
+        grad.addColorStop(1, 'transparent');
+        this.ctx.fillStyle = grad;
+        this.ctx.fillRect(0, 0, w, h);
       }
     };
     window.GenzAuroraEngine = GenzAuroraEngine;
 
-    // HIGH-DOPAMINE CELEBRATION & FEEDBACK ENGINE
+    // DISCIPLINED PERFORMANCE FEEDBACK ENGINE (SOBER STRENGTH TELEMETRY)
     const GenzDopamineEngine = {
       hypeWords: [
-        'SHEESH! 🔥', 'W SET! ⚡', 'LOCKED IN! 👑', 'NO CAP! 🚀',
-        'MAIN CHARACTER! ✨', 'BEAST MODE! 💥', 'GAINS ACQUIRED! 💯',
-        'BUILT DIFFERENT! 🦾', 'UNSTOPPABLE! 🏆', 'SUPER SAIYAN! ⚡'
+        'SET LOGGED ✓', 'TARGET HIT', 'SOLID WORK', 'VOLUME LOCKED',
+        'EXECUTION CLEAN', 'REPS VERIFIED', 'DISCIPLINE +1'
       ],
-      emojiSet: ['🔥', '⚡', '💯', '✨', '👑', '🚀', '💎', '🦾'],
 
       triggerSetCelebration(btn) {
         if (!btn) return;
         const rect = (btn && btn.getBoundingClientRect) ? btn.getBoundingClientRect() : {
           left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0
         };
-        const originX = (rect.left + rect.width / 2) / window.innerWidth;
-        const originY = (rect.top + rect.height / 2) / window.innerHeight;
         const posX = rect.left + rect.width / 2;
         const posY = rect.top;
 
-        // 1. Confetti burst
-        if (typeof CanvasFX !== 'undefined' && CanvasFX.confetti) {
-          CanvasFX.confetti({
-            count: 45,
-            origin: { x: originX, y: originY },
-            colors: (GENZ_THEMES[activeGenzThemeKey] || GENZ_THEMES['cyber-dopamine']).blobs
-          });
-        }
-
-        // 2. Floating Gen-Z Hype Word
         const word = this.hypeWords[Math.floor(Math.random() * this.hypeWords.length)];
-        const colors = ['#00ffa3', '#00f2fe', '#ff007f', '#ffe600', '#b026ff'];
-        const chosenColor = colors[Math.floor(Math.random() * colors.length)];
         if (typeof CanvasFX !== 'undefined' && CanvasFX.floatingText) {
-          CanvasFX.floatingText(word, posX, posY - 25, chosenColor);
+          CanvasFX.floatingText(word, posX, posY - 18, '#2e9e6b');
         }
 
-        // 3. Dopamine Arpeggiated Chime
         this.playDopamineChime();
 
-        // 4. Update Dynamic Island with instant hype
         const islandTitle = document.getElementById('islandExTitle');
         if (islandTitle) {
-          islandTitle.innerHTML = `<span style="color: #00ffa3; font-weight: 800;">${word}</span> • +50 XP`;
+          islandTitle.innerHTML = `<span style="color: #2e9e6b; font-weight: 800;">${word}</span> • +50 XP`;
           setTimeout(() => {
             if (typeof updateDynamicIslandStatus === 'function') updateDynamicIslandStatus();
-          }, 3000);
+          }, 2600);
         }
       },
 
       triggerDayCelebration() {
         if (typeof CanvasFX !== 'undefined' && CanvasFX.confetti) {
-          CanvasFX.confetti({ count: 160, colors: ['#ff007f', '#00f2fe', '#00ffa3', '#ffe600', '#b026ff', '#ffffff'] });
+          CanvasFX.confetti({ count: 55, colors: ['#5fa8d3', '#d99b26', '#2e9e6b', '#f1f5f9'] });
         }
         if (typeof CanvasFX !== 'undefined' && CanvasFX.floatingText) {
-          CanvasFX.floatingText('🔥 W DAY! MAXIMUM GAINS 👑', window.innerWidth / 2, window.innerHeight / 2, '#00ffa3');
+          CanvasFX.floatingText('✓ SESSION COMPLETE', window.innerWidth / 2, window.innerHeight / 2, '#2e9e6b');
         }
         this.playVictoryFanfare();
       },
@@ -26424,18 +26513,18 @@ function stopGuidedCooldown() {
         try {
           const ctx = (typeof SoundFX !== 'undefined' && SoundFX.ctx) ? SoundFX.ctx : new (window.AudioContext || window.webkitAudioContext)();
           if (ctx.state === 'suspended') ctx.resume();
-          const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6 arpeggio
+          const notes = [523.25, 659.25];
           notes.forEach((freq, idx) => {
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
             osc.type = 'triangle';
-            osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.05);
-            gain.gain.setValueAtTime(0.2, ctx.currentTime + idx * 0.05);
-            gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.05 + 0.35);
+            osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.055);
+            gain.gain.setValueAtTime(0.16, ctx.currentTime + idx * 0.055);
+            gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.055 + 0.25);
             osc.connect(gain);
             gain.connect(ctx.destination);
-            osc.start(ctx.currentTime + idx * 0.05);
-            osc.stop(ctx.currentTime + idx * 0.05 + 0.35);
+            osc.start(ctx.currentTime + idx * 0.055);
+            osc.stop(ctx.currentTime + idx * 0.055 + 0.25);
           });
         } catch(e) {}
       },
@@ -26444,32 +26533,25 @@ function stopGuidedCooldown() {
         try {
           const ctx = (typeof SoundFX !== 'undefined' && SoundFX.ctx) ? SoundFX.ctx : new (window.AudioContext || window.webkitAudioContext)();
           if (ctx.state === 'suspended') ctx.resume();
-          const chords = [
-            { f: [523.25, 659.25, 783.99], t: 0, d: 0.25 },
-            { f: [587.33, 739.99, 880.00], t: 0.2, d: 0.25 },
-            { f: [659.25, 830.61, 987.77], t: 0.4, d: 0.25 },
-            { f: [783.99, 1046.50, 1318.51], t: 0.65, d: 0.6 }
-          ];
-          chords.forEach(c => {
-            c.f.forEach(freq => {
-              const osc = ctx.createOscillator();
-              const gain = ctx.createGain();
-              osc.type = 'sawtooth';
-              osc.frequency.setValueAtTime(freq, ctx.currentTime + c.t);
-              gain.gain.setValueAtTime(0.12, ctx.currentTime + c.t);
-              gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + c.t + c.d);
-              osc.connect(gain);
-              gain.connect(ctx.destination);
-              osc.start(ctx.currentTime + c.t);
-              osc.stop(ctx.currentTime + c.t + c.d);
-            });
+          const notes = [440, 554.37, 659.25, 880];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.08);
+            gain.gain.setValueAtTime(0.18, ctx.currentTime + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.08 + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + idx * 0.08);
+            osc.stop(ctx.currentTime + idx * 0.08 + 0.35);
           });
         } catch(e) {}
       }
     };
     window.GenzDopamineEngine = GenzDopamineEngine;
 
-    // Initialize Gen-Z theme and Aurora Canvas on DOM ready
+    // Initialize Sober Gym Theme & Architectural Canvas on DOM ready
     document.addEventListener('DOMContentLoaded', () => {
       setGenzTheme(activeGenzThemeKey);
       if (window.GenzAuroraEngine) {
@@ -26921,7 +27003,7 @@ function stopGuidedCooldown() {
           playAudioTone(783.99, 'triangle', 0.25);
           showToast('🛡️ Biomechanical Pre-Flight Stability Verified: Safe for loaded reps!');
         } else if (count > 0) {
-          statusEl.style.background = 'rgba(0, 242, 254, 0.15)';
+          statusEl.style.background = 'rgba(95, 168, 211, 0.15)';
           statusEl.style.borderColor = 'var(--cyan)';
           statusEl.style.color = 'var(--cyan)';
           statusEl.innerHTML = `⚡ ${count} / 5 Safety Locks Engaged`;
@@ -27444,7 +27526,7 @@ function stopGuidedCooldown() {
         ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = '#00f2fe';
+        ctx.fillStyle = '#5fa8d3';
         ctx.fillText(topTitle, padX + (12 * scale), padY + (topH / 2) + (5 * scale));
         ctx.restore();
 
@@ -27453,7 +27535,7 @@ function stopGuidedCooldown() {
         const botH = 48 * scale;
         const botPad = 14 * scale;
         ctx.fillStyle = 'rgba(11, 17, 32, 0.92)';
-        ctx.strokeStyle = '#00f2fe';
+        ctx.strokeStyle = '#5fa8d3';
         ctx.lineWidth = Math.max(1.5, 2.2 * scale);
 
         const botLine1 = `⚡ AETHOS 365 PRO • ${prof.name.toUpperCase()} • DAY ${numDay} [${angleLabel}]`;
@@ -27823,7 +27905,7 @@ function stopGuidedCooldown() {
         e.preventDefault();
         e.stopPropagation();
         container.style.borderColor = 'var(--cyan)';
-        container.style.backgroundColor = 'rgba(0, 242, 254, 0.12)';
+        container.style.backgroundColor = 'rgba(95, 168, 211, 0.12)';
       });
 
       container.addEventListener('dragleave', (e) => {
@@ -29324,7 +29406,7 @@ function stopGuidedCooldown() {
 
       // Cyan / Gold subtle ambient glow
       const radialGlow = ctx.createRadialGradient(w/2, 200, 50, w/2, 200, 600);
-      radialGlow.addColorStop(0, 'rgba(0, 242, 254, 0.12)');
+      radialGlow.addColorStop(0, 'rgba(95, 168, 211, 0.12)');
       radialGlow.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = radialGlow;
       ctx.fillRect(0, 0, w, h);
@@ -29336,7 +29418,7 @@ function stopGuidedCooldown() {
 
       // 2. Header Brand
       const prof = (typeof PROFILES !== 'undefined' && PROFILES[currentProfileId]) ? PROFILES[currentProfileId] : { name: 'Trainee' };
-      ctx.fillStyle = '#00f2fe';
+      ctx.fillStyle = '#5fa8d3';
       ctx.font = '800 24px "JetBrains Mono", monospace';
       ctx.fillText('A E T H O S   3 6 5   P R O', 60, 80);
 
@@ -29409,7 +29491,7 @@ function stopGuidedCooldown() {
       const metricBoxH = 140;
 
       const metrics = [
-        { title: 'TOTAL TONNAGE', val: `${Math.round(stats.totalVolume).toLocaleString()} kg`, color: '#00f2fe' },
+        { title: 'TOTAL TONNAGE', val: `${Math.round(stats.totalVolume).toLocaleString()} kg`, color: '#5fa8d3' },
         { title: 'SESSIONS COMPLETED', val: `${stats.completedCount} Days`, color: '#10b981' },
         { title: 'CURRENT STREAK', val: `${stats.currentStreak || stats.completedCount} Days`, color: '#f59e0b' },
         { title: 'LONGEVITY TIER', val: 'Hero Mastery', color: '#a855f7' }
@@ -29880,7 +29962,7 @@ function stopGuidedCooldown() {
       }
       if (tempoCue) {
         tempoCue.style.display = 'block';
-        tempoCue.innerHTML = '⚡ <span style="color:#00f2fe;">EXPLOSIVE DRIVE (UP)</span>';
+        tempoCue.innerHTML = '⚡ <span style="color:#5fa8d3;">EXPLOSIVE DRIVE (UP)</span>';
       }
       if (setHudTempoSoundEnabled && typeof SoundFX !== 'undefined') {
         SoundFX.playTempoTick('up');
@@ -29891,13 +29973,13 @@ function stopGuidedCooldown() {
         if (pacerBar) pacerBar.style.width = `${((setHudCadenceStep + 1) / cfg.totalSteps) * 100}%`;
         if (tempoCue) {
           if (setHudCadenceStep <= 1) {
-            tempoCue.innerHTML = '⚡ <span style="color:#00f2fe;">EXPLOSIVE DRIVE (UP)</span>';
+            tempoCue.innerHTML = '⚡ <span style="color:#5fa8d3;">EXPLOSIVE DRIVE (UP)</span>';
             if (setHudTempoSoundEnabled && typeof SoundFX !== 'undefined') SoundFX.playTempoTick('up');
           } else if (setHudCadenceStep === 2) {
-            tempoCue.innerHTML = '💥 <span style="color:#f43f5e;">PEAK CONTRACTION</span>';
+            tempoCue.innerHTML = '● <span style="color:#d99b26;">PEAK CONTRACTION</span>';
             if (setHudTempoSoundEnabled && typeof SoundFX !== 'undefined') SoundFX.playTempoTick('peak');
           } else {
-            tempoCue.innerHTML = '🌊 <span style="color:#a855f7;">CONTROLLED NEGATIVE (DOWN)</span>';
+            tempoCue.innerHTML = '▾ <span style="color:#9aa3b2;">CONTROLLED NEGATIVE (DOWN)</span>';
             if (setHudTempoSoundEnabled && typeof SoundFX !== 'undefined') SoundFX.playTempoTick('down');
           }
         }
@@ -29923,8 +30005,8 @@ function stopGuidedCooldown() {
       if (toggleBtn) {
         toggleBtn.innerText = '▶ TEMPO & TICKS';
         toggleBtn.style.color = 'var(--cyan)';
-        toggleBtn.style.borderColor = 'rgba(0, 242, 254, 0.35)';
-        toggleBtn.style.background = 'rgba(0, 242, 254, 0.08)';
+        toggleBtn.style.borderColor = 'rgba(95, 168, 211, 0.35)';
+        toggleBtn.style.background = 'rgba(95, 168, 211, 0.08)';
       }
     }
 
@@ -29969,8 +30051,8 @@ function stopGuidedCooldown() {
         const isRunning = !!activeWorkingCadenceInterval;
         toggleBtn.innerText = isRunning ? '⏹ TEMPO & TICKS' : '▶ TEMPO & TICKS';
         toggleBtn.style.color = isRunning ? '#f43f5e' : 'var(--cyan)';
-        toggleBtn.style.borderColor = isRunning ? 'rgba(244, 63, 94, 0.4)' : 'rgba(0, 242, 254, 0.35)';
-        toggleBtn.style.background = isRunning ? 'rgba(244, 63, 94, 0.12)' : 'rgba(0, 242, 254, 0.08)';
+        toggleBtn.style.borderColor = isRunning ? 'rgba(244, 63, 94, 0.4)' : 'rgba(95, 168, 211, 0.35)';
+        toggleBtn.style.background = isRunning ? 'rgba(244, 63, 94, 0.12)' : 'rgba(95, 168, 211, 0.08)';
       }
     }
 
@@ -30028,7 +30110,7 @@ function stopGuidedCooldown() {
         if (toggleBtn) toggleBtn.innerText = GymMusic.isPlaying ? '⏸ Pause' : '▶ Play';
         const bassBtn = document.getElementById('btnSetHudBass');
         if (bassBtn) {
-          bassBtn.style.background = GymMusic.bassBoostActive ? 'linear-gradient(135deg, #ec4899, #8b5cf6)' : '';
+          bassBtn.style.background = GymMusic.bassBoostActive ? 'rgba(217, 155, 38, 0.25)' : '';
           bassBtn.style.color = GymMusic.bassBoostActive ? '#fff' : '';
           bassBtn.innerText = GymMusic.bassBoostActive ? '⚡ BASS: ON' : '⚡ BASS';
         }
@@ -30196,7 +30278,7 @@ function stopGuidedCooldown() {
       triggerHaptic([100, 50, 100]);
 
       if (typeof CanvasFX !== 'undefined' && typeof CanvasFX.confetti === 'function') {
-        CanvasFX.confetti({ count: 35 });
+        // Quiet clean set log without confetti storm
       }
 
       // Boss damage integration: each completed set deals damage to current Titan
@@ -32686,7 +32768,7 @@ const GymMusic = {
       vx: (Math.random() - 0.5) * 2.2,
       vy: (Math.random() - 0.5) * 2.2,
       r: Math.random() * 2.8 + 0.8,
-      col: ['#00f2fe', '#a855f7', '#ff007f', '#00ffa3', '#ffe600'][Math.floor(Math.random() * 5)]
+      col: ['#5fa8d3', '#d99b26', '#2e9e6b', '#cbd5e1', '#7c859e'][Math.floor(Math.random() * 5)]
     }));
 
     // God-Level Visualizer 60FPS Render Loop
@@ -32825,8 +32907,8 @@ const GymMusic = {
             const by = (h - barH) / 2;
 
             const grad = ctx.createLinearGradient(0, by, 0, by + barH);
-            grad.addColorStop(0, '#00f2fe');
-            grad.addColorStop(1, '#ff007f');
+            grad.addColorStop(0, '#5fa8d3');
+            grad.addColorStop(1, '#d99b26');
             ctx.fillStyle = grad;
             ctx.beginPath();
             if (ctx.roundRect) ctx.roundRect(bx, by, barW, barH, 2);
@@ -32857,9 +32939,9 @@ const GymMusic = {
 
             // Multi-Chroma Gradient
             const grad = ctx.createLinearGradient(0, h, 0, by);
-            grad.addColorStop(0, '#ff007f');
-            grad.addColorStop(0.5, '#7928ca');
-            grad.addColorStop(1, '#00f2fe');
+            grad.addColorStop(0, '#4a7ebb');
+            grad.addColorStop(0.5, '#5fa8d3');
+            grad.addColorStop(1, '#d99b26');
             ctx.fillStyle = grad;
             ctx.beginPath();
             if (ctx.roundRect) ctx.roundRect(bx, by, barW, barH, [1.5, 1.5, 0, 0]);
@@ -32922,11 +33004,10 @@ const GymMusic = {
 
             // God-Level Multi-Stop Chroma Gradient
             const grad = ctx.createLinearGradient(0, h, 0, h - barHeight);
-            grad.addColorStop(0, 'rgba(255, 0, 128, 0.3)');
-            grad.addColorStop(0.3, '#ff007f');
-            grad.addColorStop(0.6, '#7928ca');
-            grad.addColorStop(0.85, '#00f2fe');
-            grad.addColorStop(1, '#00ffa3');
+            grad.addColorStop(0, 'rgba(74, 126, 187, 0.25)');
+            grad.addColorStop(0.35, '#4a7ebb');
+            grad.addColorStop(0.7, '#5fa8d3');
+            grad.addColorStop(1, '#d99b26');
 
             ctx.fillStyle = grad;
             const radius = Math.min(3, barWidth / 2);
@@ -32938,9 +33019,8 @@ const GymMusic = {
 
             // Floating VU Peak Cap with Luminescent Glow
             const capY = Math.max(2, h - this.peakCaps[i] - 2);
-            ctx.fillStyle = '#ffffff';
-            ctx.shadowColor = '#00f2fe';
-            ctx.shadowBlur = 8;
+            ctx.fillStyle = '#e2e8f0';
+            ctx.shadowBlur = 0;
             ctx.fillRect(x, capY, barWidth, 2.5);
             ctx.shadowBlur = 0;
 
@@ -32954,7 +33034,7 @@ const GymMusic = {
 
           // Layer 1: Ambient Reflected Inverted Sub-Wave
           ctx.lineWidth = isFullScreenHud ? 5 : 3;
-          ctx.strokeStyle = 'rgba(255, 0, 128, 0.25)';
+          ctx.strokeStyle = 'rgba(217, 155, 38, 0.22)';
           ctx.beginPath();
           let xInv = 0;
           for (let i = 0; i < timeData.length; i++) {
@@ -32968,14 +33048,12 @@ const GymMusic = {
           // Layer 2: Main Vivid Neon Wave
           ctx.lineWidth = isFullScreenHud ? 3.5 : 2.5;
           const grad = ctx.createLinearGradient(0, 0, w, 0);
-          grad.addColorStop(0, '#00f2fe');
-          grad.addColorStop(0.3, '#00ffa3');
-          grad.addColorStop(0.65, '#ffe600');
-          grad.addColorStop(0.85, '#ff007f');
-          grad.addColorStop(1, '#7928ca');
+          grad.addColorStop(0, '#5fa8d3');
+          grad.addColorStop(0.5, '#cbd5e1');
+          grad.addColorStop(1, '#d99b26');
           ctx.strokeStyle = grad;
-          ctx.shadowColor = '#00f2fe';
-          ctx.shadowBlur = isFullScreenHud ? 18 : 8;
+          ctx.shadowColor = 'rgba(95, 168, 211, 0.4)';
+          ctx.shadowBlur = 4;
 
           ctx.beginPath();
           let x = 0;
@@ -32997,8 +33075,8 @@ const GymMusic = {
 
           // Radial Acoustic Aura
           const aura = ctx.createRadialGradient(cx, cy, radius * 0.2, cx, cy, radius * 1.6);
-          aura.addColorStop(0, 'rgba(0, 242, 254, 0.35)');
-          aura.addColorStop(0.5, 'rgba(121, 40, 202, 0.2)');
+          aura.addColorStop(0, 'rgba(95, 168, 211, 0.2)');
+          aura.addColorStop(0.5, 'rgba(217, 155, 38, 0.1)');
           aura.addColorStop(1, 'transparent');
           ctx.fillStyle = aura;
           ctx.beginPath();
@@ -33017,10 +33095,9 @@ const GymMusic = {
             if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
           }
           ctx.closePath();
-          ctx.strokeStyle = '#00f2fe';
-          ctx.lineWidth = 2.5;
-          ctx.shadowColor = '#00f2fe';
-          ctx.shadowBlur = 12;
+          ctx.strokeStyle = '#5fa8d3';
+          ctx.lineWidth = 2;
+          ctx.shadowBlur = 0;
           ctx.stroke();
           ctx.shadowBlur = 0;
         }
@@ -33037,9 +33114,9 @@ const GymMusic = {
             const cx = i * colWidth;
 
             const grad = ctx.createLinearGradient(0, midY - colHeight, 0, midY + colHeight);
-            grad.addColorStop(0, '#00ffa3');
-            grad.addColorStop(0.5, '#00f2fe');
-            grad.addColorStop(1, '#ff007f');
+            grad.addColorStop(0, '#2e9e6b');
+            grad.addColorStop(0.5, '#5fa8d3');
+            grad.addColorStop(1, '#d99b26');
             ctx.fillStyle = grad;
             ctx.fillRect(cx + 1, midY - colHeight, colWidth - 2, colHeight * 2);
 
@@ -33069,10 +33146,9 @@ const GymMusic = {
               if (side === 0) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
             }
             ctx.closePath();
-            ctx.strokeStyle = r === ringCount ? '#00f2fe' : (r % 2 === 0 ? '#ff007f' : '#a855f7');
-            ctx.lineWidth = isFullScreenHud ? (r === ringCount ? 3 : 2) : 1.5;
-            ctx.shadowColor = '#00f2fe';
-            ctx.shadowBlur = bassRatio * 16;
+            ctx.strokeStyle = r === ringCount ? '#5fa8d3' : (r % 2 === 0 ? '#d99b26' : '#7c859e');
+            ctx.lineWidth = isFullScreenHud ? (r === ringCount ? 2.5 : 1.8) : 1.4;
+            ctx.shadowBlur = 0;
             ctx.stroke();
             ctx.shadowBlur = 0;
           }
@@ -33083,7 +33159,7 @@ const GymMusic = {
           const cy = h / 2;
 
           if (bassAvg > 130) {
-            ctx.strokeStyle = 'rgba(0, 242, 254, ' + (bassRatio * 0.6) + ')';
+            ctx.strokeStyle = 'rgba(95, 168, 211, ' + (bassRatio * 0.45) + ')';
             ctx.lineWidth = 2.5;
             ctx.beginPath();
             ctx.arc(cx, cy, bassRatio * Math.min(w, h) * 0.5, 0, Math.PI * 2);
@@ -33101,8 +33177,7 @@ const GymMusic = {
 
             const radius = p.r * (1 + energy * 1.8);
             ctx.fillStyle = p.col;
-            ctx.shadowColor = p.col;
-            ctx.shadowBlur = 8;
+            ctx.shadowBlur = 0;
             ctx.beginPath();
             ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
             ctx.fill();
@@ -33129,10 +33204,9 @@ const GymMusic = {
               const py = cy + Math.sin(ang) * ringRadius;
               if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
             }
-            ctx.strokeStyle = ringPhase > 0.65 ? '#00f2fe' : (ringPhase > 0.35 ? '#7928ca' : '#ff007f');
-            ctx.lineWidth = Math.max(1, scale * 3.5);
-            ctx.shadowColor = '#00f2fe';
-            ctx.shadowBlur = scale * 14;
+            ctx.strokeStyle = ringPhase > 0.65 ? '#5fa8d3' : (ringPhase > 0.35 ? '#d99b26' : '#64748b');
+            ctx.lineWidth = Math.max(1, scale * 2.5);
+            ctx.shadowBlur = 0;
             ctx.stroke();
             ctx.shadowBlur = 0;
           }
@@ -33154,13 +33228,12 @@ const GymMusic = {
             if (p === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
           }
           const vortexGrad = ctx.createLinearGradient(0, 0, w, h);
-          vortexGrad.addColorStop(0, '#ff007f');
-          vortexGrad.addColorStop(0.5, '#00f2fe');
-          vortexGrad.addColorStop(1, '#00ffa3');
+          vortexGrad.addColorStop(0, '#d99b26');
+          vortexGrad.addColorStop(0.5, '#5fa8d3');
+          vortexGrad.addColorStop(1, '#2e9e6b');
           ctx.strokeStyle = vortexGrad;
-          ctx.lineWidth = isFullScreenHud ? 3 : 2;
-          ctx.shadowColor = '#00f2fe';
-          ctx.shadowBlur = 12;
+          ctx.lineWidth = isFullScreenHud ? 2.5 : 1.8;
+          ctx.shadowBlur = 0;
           ctx.stroke();
           ctx.shadowBlur = 0;
         }
@@ -33179,14 +33252,13 @@ const GymMusic = {
             const targetY = 0;
 
             const grad = ctx.createLinearGradient(cx, cy, targetX, targetY);
-            grad.addColorStop(0, '#00f2fe');
-            grad.addColorStop(0.7, '#ff007f');
+            grad.addColorStop(0, '#5fa8d3');
+            grad.addColorStop(0.7, '#d99b26');
             grad.addColorStop(1, 'transparent');
 
             ctx.strokeStyle = grad;
-            ctx.lineWidth = Math.max(1, energy * (isFullScreenHud ? 4.5 : 2.5));
-            ctx.shadowColor = '#00f2fe';
-            ctx.shadowBlur = energy * 16;
+            ctx.lineWidth = Math.max(1, energy * (isFullScreenHud ? 3 : 2));
+            ctx.shadowBlur = 0;
             ctx.beginPath();
             ctx.moveTo(cx, cy);
             ctx.lineTo(targetX, targetY);
@@ -34091,7 +34163,7 @@ const GymMusic = {
     if (btnSetHudMusicToggle) btnSetHudMusicToggle.innerText = this.isPlaying ? '⏸ Pause' : '▶ Play';
     const btnSetHudBass = document.getElementById('btnSetHudBass');
     if (btnSetHudBass) {
-      btnSetHudBass.style.background = this.bassBoostActive ? 'linear-gradient(135deg, #ec4899, #8b5cf6)' : '';
+      btnSetHudBass.style.background = this.bassBoostActive ? 'rgba(217, 155, 38, 0.25)' : '';
       btnSetHudBass.style.color = this.bassBoostActive ? '#fff' : '';
       btnSetHudBass.innerText = this.bassBoostActive ? '⚡ BASS: ON' : '⚡ BASS';
     }
@@ -34112,7 +34184,7 @@ const GymMusic = {
     }
     const btnWarmupBass = document.getElementById('btnWarmupBassToggle');
     if (btnWarmupBass) {
-      btnWarmupBass.style.background = this.bassBoostActive ? 'linear-gradient(135deg, #ec4899, #8b5cf6)' : '';
+      btnWarmupBass.style.background = this.bassBoostActive ? 'rgba(217, 155, 38, 0.25)' : '';
       btnWarmupBass.style.color = this.bassBoostActive ? '#fff' : '';
       btnWarmupBass.innerText = this.bassBoostActive ? '⚡ BASS: ON' : '⚡ BASS';
     }
@@ -34636,7 +34708,7 @@ if (typeof window !== 'undefined') {
         const count = options.count || 90;
         const originX = (options.origin && options.origin.x !== undefined) ? options.origin.x * this.width : this.width * 0.5;
         const originY = (options.origin && options.origin.y !== undefined) ? options.origin.y * this.height : this.height * 0.35;
-        const colors = options.colors || ['#38bdf8', '#10b981', '#fbbf24', '#f43f5e', '#a855f7', '#00f2fe', '#ffffff'];
+        const colors = options.colors || ['#5fa8d3', '#2e9e6b', '#d99b26', '#cbd5e1'];
 
         for (let i = 0; i < count; i++) {
           const angle = (Math.PI * 2 * Math.random());
@@ -36836,7 +36908,7 @@ if (typeof window !== 'undefined') {
             <span><strong>Running from local file (file://):</strong> Browsers block YouTube referrer headers on local disk files, which triggers <em>Error 153</em> on embedded videos. For 100% working inline embeds, use your active server:</span>
           </div>
           <div style="display: flex; gap: 8px; align-items: center;">
-            <a href="home_gym_zero_to_hero.html" style="background: var(--cyan); color: #000; padding: 5px 14px; border-radius: 6px; font-weight: 800; text-decoration: none; font-size: 0.78rem; box-shadow: 0 0 12px rgba(0,242,254,0.4);">
+            <a href="home_gym_zero_to_hero.html" style="background: var(--cyan); color: #000; padding: 5px 14px; border-radius: 6px; font-weight: 800; text-decoration: none; font-size: 0.78rem; box-shadow: 0 0 12px rgba(95,168,211,0.4);">
               🚀 Open 
             </a>
             <button onclick="this.parentElement.parentElement.remove()" style="background: transparent; border: none; color: #94a3b8; font-size: 1.15rem; cursor: pointer; padding: 0 4px;" title="Dismiss">✕</button>
