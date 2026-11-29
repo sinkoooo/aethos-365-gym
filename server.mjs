@@ -80,6 +80,24 @@ async function authenticateUser(req, res, next) {
 }
 app.use(authenticateUser);
 
+// Security guard: block private backend files, data/user_states, dotfiles, and raw state JSONs from static serving
+app.use((req, res, next) => {
+  const reqPath = decodeURIComponent(req.path || '/').toLowerCase();
+  const blockedPrefixes = ['/data', '/server', '/scratch', '/scripts', '/extension', '/__pycache__', '/node_modules', '/.'];
+  if (blockedPrefixes.some(prefix => reqPath === prefix || reqPath.startsWith(prefix + '/'))) {
+    return res.status(403).json({ error: 'Forbidden' });
+  }
+  const allowedStaticJs = ['/sw.js', '/script.js', '/recipes_script.js'];
+  if (reqPath.endsWith('.json') && reqPath !== '/manifest.json') {
+    return res.status(403).json({ error: 'Forbidden' });
+  }
+  if ((reqPath.endsWith('.js') && !allowedStaticJs.includes(reqPath)) ||
+      /\.(mjs|cjs|py|pyc|bat|md|bak|tex|yaml|yml|log|txt)$/i.test(reqPath)) {
+    return res.status(403).json({ error: 'Forbidden' });
+  }
+  next();
+});
+
 // Quick alias routes for home gym app with conditional 304 revalidation
 app.get(['/', '/gym', '/homegym', '/aethos', '/index.html'], (req, res) => {
   res.setHeader('Cache-Control', 'no-cache, must-revalidate');
@@ -91,6 +109,7 @@ app.use(express.static(__dirname, {
   etag: true,
   lastModified: true,
   maxAge: '7d',
+  dotfiles: 'deny',
   setHeaders: (res, filePath) => {
     if (filePath.endsWith('.html') || filePath.endsWith('.htm')) {
       res.setHeader('Cache-Control', 'no-cache, must-revalidate');
@@ -404,13 +423,17 @@ app.post('/api/gym/state', async (req, res) => {
     if (payload.data && typeof payload.data === 'object') {
       payload = payload.data;
     }
+    const cleanPayload = { ...payload };
+    delete cleanPayload.aethos_auth_token;
 
-    const saved = await saveUserGymState(req.user.id, payload);
+    const saved = await saveUserGymState(req.user.id, cleanPayload);
 
-    // Mirror to legacy gym_state.json ONLY if admin
+    // Mirror to legacy gym_state.json ONLY if admin (atomic write)
     if (req.user.role === 'admin') {
       try {
-        await fs.writeFile(GYM_STATE_FILE, JSON.stringify(saved, null, 2), 'utf-8');
+        const tmpGymFile = `${GYM_STATE_FILE}.${process.pid}.${Date.now()}.tmp`;
+        await fs.writeFile(tmpGymFile, JSON.stringify(saved, null, 2), 'utf-8');
+        await fs.rename(tmpGymFile, GYM_STATE_FILE);
       } catch {}
     }
 

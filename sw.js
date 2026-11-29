@@ -1,19 +1,17 @@
-const CACHE_NAME = 'aethos-365-ultra-v200x';
+const CACHE_NAME = 'aethos-365-ironworks-v300';
 const ASSETS_TO_CACHE = [
-  './',
   './home_gym_zero_to_hero.html',
-  './home_workout_guide.jpg',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './home_workout_guide.jpg'
 ];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      console.log('[Service Worker] Pre-caching ultra-performance assets for', CACHE_NAME);
-      return cache.addAll(ASSETS_TO_CACHE);
+      return Promise.allSettled(ASSETS_TO_CACHE.map((url) => cache.add(url)));
     })
   );
 });
@@ -24,7 +22,6 @@ self.addEventListener('activate', (event) => {
       return Promise.all(
         keys.map((key) => {
           if (key !== CACHE_NAME) {
-            console.log('[Service Worker] Removing obsolete cache', key);
             return caches.delete(key);
           }
         })
@@ -33,33 +30,53 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Ultra-Fast Stale-While-Revalidate Strategy with Background Sync & Cache Race
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-
   const request = event.request;
-  const url = new URL(request.url);
+  if (request.method !== 'GET') return;
 
-  // Skip caching API mutations or auth endpoints
-  if (url.pathname.startsWith('/api/')) {
+  let url;
+  try {
+    url = new URL(request.url);
+  } catch {
     return;
   }
 
-  // Stale-While-Revalidate: Return cached response in ~2ms while updating cache in background
+  // Only handle same-origin HTTP(S) non-API requests
+  if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) {
+    return;
+  }
+
+  const isDocument = request.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('.html');
+
+  // Network-First for HTML documents so fresh fixes arrive immediately while staying offline-capable
+  if (isDocument) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        try {
+          const networkResponse = await fetch(request);
+          if (networkResponse && networkResponse.ok && networkResponse.type === 'basic') {
+            cache.put(request, networkResponse.clone()).catch(() => {});
+          }
+          return networkResponse;
+        } catch {
+          return (await cache.match(request)) || (await cache.match('./home_gym_zero_to_hero.html'));
+        }
+      })
+    );
+    return;
+  }
+
+  // Stale-While-Revalidate for static assets
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
       const cachedResponse = await cache.match(request);
-
       const fetchPromise = fetch(request).then((networkResponse) => {
-        if (networkResponse && networkResponse.status === 200) {
-          cache.put(request, networkResponse.clone());
+        if (networkResponse && networkResponse.ok && networkResponse.type === 'basic') {
+          cache.put(request, networkResponse.clone()).catch(() => {});
         }
         return networkResponse;
-      }).catch((err) => {
-        return cachedResponse;
-      });
+      }).catch(() => cachedResponse);
 
-      // If cached, return immediately; otherwise wait for network
       return cachedResponse || fetchPromise;
     })
   );

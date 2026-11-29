@@ -5,8 +5,8 @@
   "start_url": "./home_gym_zero_to_hero.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1120",
-  "theme_color": "#0b1120",
+  "background_color": "#0c0e12",
+  "theme_color": "#0c0e12",
   "orientation": "portrait-primary",
   "icons": [
     {

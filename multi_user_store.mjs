@@ -24,9 +24,36 @@ function hashPassword(password, salt = null) {
   return { salt: generatedSalt, hash };
 }
 
+// Per-file serialized atomic JSON writer to prevent torn/corrupt writes under concurrent load
+const fileWriteQueues = new Map();
+function atomicWriteJson(filePath, data) {
+  const prev = fileWriteQueues.get(filePath) || Promise.resolve();
+  const next = prev.catch(() => {}).then(async () => {
+    const tmpPath = `${filePath}.${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2, 7)}.tmp`;
+    await fs.writeFile(tmpPath, JSON.stringify(data, null, 2), 'utf-8');
+    await fs.rename(tmpPath, filePath);
+  });
+  fileWriteQueues.set(filePath, next);
+  return next;
+}
+
+function assertSafeUserId(userId) {
+  if (!userId || typeof userId !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(userId)) {
+    throw new Error('Invalid user identifier');
+  }
+}
+
 function verifyPassword(password, salt, originalHash) {
-  const hash = crypto.pbkdf2Sync(password, salt, 10000, 64, 'sha512').toString('hex');
-  return crypto.timingSafeEqual(Buffer.from(hash, 'hex'), Buffer.from(originalHash, 'hex'));
+  try {
+    if (!password || !salt || !originalHash) return false;
+    const hash = crypto.pbkdf2Sync(password, salt, 10000, 64, 'sha512').toString('hex');
+    const a = Buffer.from(hash, 'hex');
+    const b = Buffer.from(originalHash, 'hex');
+    if (a.length !== b.length) return false;
+    return crypto.timingSafeEqual(a, b);
+  } catch {
+    return false;
+  }
 }
 
 // In-Memory cache with atomic file persistence
@@ -46,7 +73,7 @@ async function loadUsers() {
 }
 
 async function saveUsers() {
-  await fs.writeFile(USERS_FILE, JSON.stringify(usersCache || [], null, 2), 'utf-8');
+  await atomicWriteJson(USERS_FILE, usersCache || []);
 }
 
 async function loadSessions() {
@@ -54,6 +81,15 @@ async function loadSessions() {
   try {
     const raw = await fs.readFile(SESSIONS_FILE, 'utf-8');
     sessionsCache = JSON.parse(raw);
+    const now = Date.now();
+    let pruned = false;
+    for (const [tok, sess] of Object.entries(sessionsCache)) {
+      if (!sess || !sess.expiresAt || new Date(sess.expiresAt).getTime() < now) {
+        delete sessionsCache[tok];
+        pruned = true;
+      }
+    }
+    if (pruned) await saveSessions();
   } catch {
     sessionsCache = {};
     await saveSessions();
@@ -62,7 +98,7 @@ async function loadSessions() {
 }
 
 async function saveSessions() {
-  await fs.writeFile(SESSIONS_FILE, JSON.stringify(sessionsCache || {}, null, 2), 'utf-8');
+  await atomicWriteJson(SESSIONS_FILE, sessionsCache || {});
 }
 
 // Sanitize user for public/client delivery (strips password & salt)
@@ -290,6 +326,7 @@ export async function getPublicProfilesList() {
 
 // User-Isolated Gym State Management
 export async function getUserGymState(userId) {
+  assertSafeUserId(userId);
   const filePath = path.join(STATES_DIR, `${userId}.json`);
   try {
     const raw = await fs.readFile(filePath, 'utf-8');
@@ -297,22 +334,25 @@ export async function getUserGymState(userId) {
   } catch {
     // If not found, create empty state
     const cleanState = { gym_active_day: 1, _serverTimestamp: new Date().toISOString() };
-    await fs.writeFile(filePath, JSON.stringify(cleanState, null, 2), 'utf-8');
+    await atomicWriteJson(filePath, cleanState);
     return cleanState;
   }
 }
 
 export async function saveUserGymState(userId, payload) {
+  assertSafeUserId(userId);
   const filePath = path.join(STATES_DIR, `${userId}.json`);
   let state = payload;
   if (state && typeof state === 'object' && state.data && typeof state.data === 'object') {
     state = state.data;
   }
+  const cleanState = { ...state };
+  delete cleanState.aethos_auth_token;
   const stateWithMeta = {
-    ...state,
+    ...cleanState,
     _serverTimestamp: new Date().toISOString()
   };
-  await fs.writeFile(filePath, JSON.stringify(stateWithMeta, null, 2), 'utf-8');
+  await atomicWriteJson(filePath, stateWithMeta);
   return stateWithMeta;
 }
 

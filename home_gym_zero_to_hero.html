@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>AETHOS 365 | Precision Human Performance & Longevity OS</title>
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0b1120">
+  <meta name="theme-color" content="#0c0e12">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13031,7 +13031,7 @@
                     <button type="button" class="btn-card-min-toggle" id="btnWarmupBassToggle" onclick="GymMusic.toggleBassBoost()" title="Toggle Bass Boost">
                       ⚡ BASS
                     </button>
-                    <button type="button" class="btn-card-min-toggle" onclick="openModal('musicStudioModal')" title="Open Full Soundtrack Studio (YouTube Music, MP3, 10 Channels)">
+                    <button type="button" class="btn-card-min-toggle" onclick="openModal('musicModal')" title="Open Full Soundtrack Studio (YouTube Music, MP3, 10 Channels)">
                       🎛️ Studio
                     </button>
                   </div>
@@ -13777,6 +13777,7 @@
                 <span class="boss-difficulty-badge">WEEKLY RAID</span>
               </div>
               <h3 class="boss-title" id="bossTitle">Goliathon the Iron Sentinel</h3>
+              <p id="bossFlavorText" style="margin: 3px 0 0; font-size: 0.76rem; color: var(--text-muted); font-style: italic;"></p>
             </div>
           </div>
           <div class="boss-rewards-cluster">
@@ -18262,29 +18263,59 @@
     // CORE APPLICATION ENGINE & DATA STATE
     // ==========================================
 
+    function safeParseNumSet(key) {
+      try {
+        const raw = JSON.parse(localStorage.getItem(key) || '[]');
+        if (Array.isArray(raw)) return new Set(raw.map(Number).filter(n => !isNaN(n)));
+        if (raw && typeof raw === 'object') return new Set(Object.keys(raw).map(Number).filter(n => !isNaN(n)));
+      } catch(e) {}
+      return new Set();
+    }
+
+    function safeParseStrSet(key) {
+      try {
+        const raw = JSON.parse(localStorage.getItem(key) || '[]');
+        if (Array.isArray(raw)) return new Set(raw);
+        if (raw && typeof raw === 'object') return new Set(Object.keys(raw));
+      } catch(e) {}
+      return new Set();
+    }
+
+    function safeParseJsonStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return (parsed !== null && parsed !== undefined) ? parsed : fallback;
+      } catch(e) {
+        return fallback;
+      }
+    }
+
     let currentDay = parseInt(localStorage.getItem('gym_active_day') || '1', 10);
     if (isNaN(currentDay) || currentDay < 1) currentDay = 1;
-    let completedDays = new Set((JSON.parse(localStorage.getItem('gym_365_completed') || '[]') || []).map(Number));
-    let loggedSetData = JSON.parse(localStorage.getItem('gym_set_logs') || '{}');
-    let loggedMetrics = JSON.parse(localStorage.getItem('gym_metrics_logs') || '[]');
-    let waterLog = JSON.parse(localStorage.getItem('gym_water_log') || '{}');
-    let dailyReadiness = JSON.parse(localStorage.getItem('gym_readiness_log') || '{}');
-    let userProgressions = JSON.parse(localStorage.getItem('gym_progressions') || '{}');
-    let voiceSettings = JSON.parse(localStorage.getItem('gym_voice_settings') || '{"rate":1.05,"pitch":1.0,"voiceURI":""}');
-    let photosLoggedDays = new Set((JSON.parse(localStorage.getItem('gym_photos_logged_days') || '[]') || []).map(Number));
-    let warmupDoneDays = new Set((JSON.parse(localStorage.getItem('gym_warmup_done') || '[]') || []).map(Number));
-    let cooldownDoneDays = new Set((JSON.parse(localStorage.getItem('gym_cooldown_done') || '[]') || []).map(Number));
-    let unlockedMilestones = new Set(JSON.parse(localStorage.getItem('gym_unlocked_milestones') || '[]'));
-    let nutritionDoneDays = new Set((JSON.parse(localStorage.getItem('gym_nutrition_done') || '[]') || []).map(Number));
+    let completedDays = safeParseNumSet('gym_365_completed');
+    let loggedSetData = safeParseJsonStorage('gym_set_logs', {});
+    let loggedMetrics = safeParseJsonStorage('gym_metrics_logs', []);
+    if (!Array.isArray(loggedMetrics)) loggedMetrics = [];
+    let waterLog = safeParseJsonStorage('gym_water_log', {});
+    let dailyReadiness = safeParseJsonStorage('gym_readiness_log', {});
+    let userProgressions = safeParseJsonStorage('gym_progressions', {});
+    let voiceSettings = safeParseJsonStorage('gym_voice_settings', { rate: 1.05, pitch: 1.0, voiceURI: '' });
+    let photosLoggedDays = safeParseNumSet('gym_photos_logged_days');
+    let warmupDoneDays = safeParseNumSet('gym_warmup_done');
+    let cooldownDoneDays = safeParseNumSet('gym_cooldown_done');
+    let unlockedMilestones = safeParseStrSet('gym_unlocked_milestones');
+    let nutritionDoneDays = safeParseNumSet('gym_nutrition_done');
 
-    let userProfile = JSON.parse(localStorage.getItem('gym_user_profile') || JSON.stringify({
+    let userProfile = safeParseJsonStorage('gym_user_profile', {
       name: "",
       age: 35,
       height: 183,
       weight: 74.0,
       goal: "recomp",
       isPro: true
-    }));
+    });
 
     function saveCurrentProfileState() {
       localStorage.setItem('gym_active_day', String(currentDay));
@@ -18303,21 +18334,22 @@
     }
 
     function loadProfileState() {
-      completedDays = new Set((JSON.parse(localStorage.getItem('gym_365_completed') || '[]') || []).map(Number));
-      loggedSetData = JSON.parse(localStorage.getItem('gym_set_logs') || '{}');
-      loggedMetrics = JSON.parse(localStorage.getItem('gym_metrics_logs') || '[]');
-      waterLog = JSON.parse(localStorage.getItem('gym_water_log') || '{}');
-      dailyReadiness = JSON.parse(localStorage.getItem('gym_readiness_log') || '{}');
-      userProgressions = JSON.parse(localStorage.getItem('gym_progressions') || '{}');
-      photosLoggedDays = new Set((JSON.parse(localStorage.getItem('gym_photos_logged_days') || '[]') || []).map(Number));
-      warmupDoneDays = new Set((JSON.parse(localStorage.getItem('gym_warmup_done') || '[]') || []).map(Number));
-      cooldownDoneDays = new Set((JSON.parse(localStorage.getItem('gym_cooldown_done') || '[]') || []).map(Number));
-      unlockedMilestones = new Set(JSON.parse(localStorage.getItem('gym_unlocked_milestones') || '[]'));
-      nutritionDoneDays = new Set((JSON.parse(localStorage.getItem('gym_nutrition_done') || '[]') || []).map(Number));
+      completedDays = safeParseNumSet('gym_365_completed');
+      loggedSetData = safeParseJsonStorage('gym_set_logs', {});
+      loggedMetrics = safeParseJsonStorage('gym_metrics_logs', []);
+      if (!Array.isArray(loggedMetrics)) loggedMetrics = [];
+      waterLog = safeParseJsonStorage('gym_water_log', {});
+      dailyReadiness = safeParseJsonStorage('gym_readiness_log', {});
+      userProgressions = safeParseJsonStorage('gym_progressions', {});
+      photosLoggedDays = safeParseNumSet('gym_photos_logged_days');
+      warmupDoneDays = safeParseNumSet('gym_warmup_done');
+      cooldownDoneDays = safeParseNumSet('gym_cooldown_done');
+      unlockedMilestones = safeParseStrSet('gym_unlocked_milestones');
+      nutritionDoneDays = safeParseNumSet('gym_nutrition_done');
 
       const savedProf = localStorage.getItem('gym_user_profile');
       if (savedProf) {
-        userProfile = JSON.parse(savedProf);
+        userProfile = safeParseJsonStorage('gym_user_profile', userProfile);
       } else {
         userProfile = {
           name: "",
@@ -18405,7 +18437,7 @@
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
         if (key && (key.startsWith('gym_') || key.startsWith('aethos_'))) {
-          if (!key.includes('garima') && key !== 'gym_active_profile') {
+          if (!key.includes('garima') && key !== 'gym_active_profile' && key !== 'aethos_auth_token') {
             payload[key] = localStorage.getItem(key);
           }
         }
@@ -19670,20 +19702,23 @@
     }
 
     function updateSyncBadge(status, text) {
-      const pill = document.getElementById('syncStatusPill');
-      const dot = document.getElementById('syncStatusDot');
-      const txt = document.getElementById('syncStatusText');
+      const pill = document.getElementById('headerSyncPill') || document.getElementById('syncStatusPill');
+      const dot = document.getElementById('headerSyncDot') || document.getElementById('syncStatusDot');
+      const txt = document.getElementById('headerSyncText') || document.getElementById('syncStatusText');
       if (!pill || !txt) return;
 
       pill.classList.remove('syncing', 'offline');
       if (status === 'syncing') {
         pill.classList.add('syncing');
-        txt.textContent = text || 'Syncing...';
+        if (dot) dot.style.background = 'var(--amber)';
+        txt.textContent = text ? `🟡 ${text}` : '🟡 Syncing...';
       } else if (status === 'offline') {
         pill.classList.add('offline');
-        txt.textContent = text || 'Local';
+        if (dot) dot.style.background = 'var(--text-dim)';
+        txt.textContent = text ? `⚪ ${text}` : '⚪ Local';
       } else {
-        txt.textContent = text || 'Synced';
+        if (dot) dot.style.background = 'var(--emerald)';
+        txt.textContent = text ? `🟢 ${text}` : '🟢 Synced';
       }
     }
 
@@ -19833,6 +19868,7 @@
       if (typeof updateRoadmapProfileUI === 'function') updateRoadmapProfileUI();
       if (typeof updatePhotoUIForDay === 'function') updatePhotoUIForDay(currentDay);
       if (typeof updateRPGSkillRadar === 'function') updateRPGSkillRadar();
+      if (typeof LongevityEngine !== 'undefined' && LongevityEngine.init) LongevityEngine.init();
       if (typeof generateGroceryList === 'function') generateGroceryList();
     }
 
@@ -19894,7 +19930,7 @@
           // 1. Process keys from serverData
           for (const [k, v] of Object.entries(serverData)) {
             if (k === '_serverTimestamp') continue;
-            if (k.includes('garima') || k === 'gym_active_profile') continue;
+            if (k.includes('garima') || k === 'gym_active_profile' || k === 'aethos_auth_token') continue;
             const curVal = localStorage.getItem(k);
 
             if (curVal === null || curVal === undefined) {
@@ -19973,7 +20009,11 @@
                 let compSet = new Set();
                 try {
                   const compStr = serverData[getProfileKey('gym_365_completed')] || serverData['gym_365_completed'] || localStorage.getItem(getProfileKey('gym_365_completed'));
-                  if (compStr) compSet = new Set(JSON.parse(compStr).map(Number));
+                  if (compStr) {
+                    const pComp = JSON.parse(compStr);
+                    const arrComp = Array.isArray(pComp) ? pComp : (pComp && typeof pComp === 'object' ? Object.keys(pComp) : []);
+                    compSet = new Set(arrComp.map(Number).filter(n => !isNaN(n)));
+                  }
                 } catch (e) {}
                 while (compSet.has(targetDay) && targetDay < 365) {
                   targetDay++;
@@ -19998,7 +20038,7 @@
           // 2. Check if local storage has keys not yet present in serverData
           for (let i = 0; i < localStorage.length; i++) {
             const locKey = localStorage.key(i);
-            if (locKey && (locKey.startsWith('gym_') || locKey.startsWith('aethos_'))) {
+            if (locKey && (locKey.startsWith('gym_') || locKey.startsWith('aethos_')) && locKey !== 'aethos_auth_token' && locKey !== 'gym_active_profile' && !locKey.includes('garima')) {
               if (!(locKey in serverData)) {
                 hasLocalChanges = true;
               }
@@ -20321,8 +20361,10 @@
       currentAngle: 0,
 
       init() {
+        this.data = { chronAge: (userProfile && userProfile.age) ? Number(userProfile.age) : 35, rhr: 54, hang: 85, vo2: 48, squat: 8, srt: 9 };
         try {
-          const saved = localStorage.getItem('aethos_longevity_data');
+          const profKey = (typeof getProfileKey === 'function') ? getProfileKey('aethos_longevity_data') : 'aethos_longevity_data';
+          const saved = localStorage.getItem(profKey) || localStorage.getItem('aethos_longevity_data');
           if (saved) {
             this.data = Object.assign({}, this.data, JSON.parse(saved));
           }
@@ -20362,9 +20404,12 @@
       },
 
       onBiomarkerChange(field, val) {
-        this.data[field] = parseFloat(val);
+        const parsed = parseFloat(val);
+        if (isNaN(parsed)) return;
+        this.data[field] = parsed;
         try {
-          localStorage.setItem('aethos_longevity_data', JSON.stringify(this.data));
+          const profKey = (typeof getProfileKey === 'function') ? getProfileKey('aethos_longevity_data') : 'aethos_longevity_data';
+          localStorage.setItem(profKey, JSON.stringify(this.data));
         } catch(e) {}
         this.syncInputs();
         this.updateUI();
@@ -20374,9 +20419,10 @@
       },
 
       resetToDefaults() {
-        this.data = { chronAge: 30, rhr: 54, hang: 85, vo2: 48, squat: 8, srt: 9 };
+        this.data = { chronAge: (userProfile && userProfile.age) ? Number(userProfile.age) : 35, rhr: 54, hang: 85, vo2: 48, squat: 8, srt: 9 };
         try {
-          localStorage.setItem('aethos_longevity_data', JSON.stringify(this.data));
+          const profKey = (typeof getProfileKey === 'function') ? getProfileKey('aethos_longevity_data') : 'aethos_longevity_data';
+          localStorage.setItem(profKey, JSON.stringify(this.data));
         } catch(e) {}
         this.syncInputs();
         this.updateUI();
@@ -23470,15 +23516,22 @@
       matrixViewMonth = Math.min(12, Math.max(1, Math.floor(Math.max(0, currentDay - 1) / 30) + 1));
       const plan = getDayPlan(currentDay);
 
-      document.getElementById('dayInput').value = currentDay;
-      document.getElementById('daySlider').value = currentDay;
-      document.getElementById('dayTitlePrefix').innerText = `Day ${currentDay}`;
-      document.getElementById('workoutTitle').innerText = plan.workoutName;
-      document.getElementById('workoutMeta').innerText = plan.subtitle;
+      const dayInputEl = document.getElementById('dayInput');
+      const daySliderEl = document.getElementById('daySlider');
+      const dayTitleEl = document.getElementById('dayTitlePrefix');
+      const workoutTitleEl = document.getElementById('workoutTitle');
+      const workoutMetaEl = document.getElementById('workoutMeta');
+      if (dayInputEl) dayInputEl.value = currentDay;
+      if (daySliderEl) daySliderEl.value = currentDay;
+      if (dayTitleEl) dayTitleEl.innerText = `Day ${currentDay}`;
+      if (workoutTitleEl) workoutTitleEl.innerText = plan.workoutName;
+      if (workoutMetaEl) workoutMetaEl.innerText = plan.subtitle;
 
       const pTag = document.getElementById('phaseTag');
-      pTag.className = `badge-phase ${plan.bpClass}`;
-      pTag.innerText = plan.phaseName;
+      if (pTag) {
+        pTag.className = `badge-phase ${plan.bpClass}`;
+        pTag.innerText = plan.phaseName;
+      }
 
       const isDone = completedDays.has(Number(currentDay));
       const btnMark = document.getElementById('btnMarkDay');
@@ -23501,7 +23554,7 @@
       const floatMarkText = document.getElementById('floatMarkText');
       if (floatBtnMark) {
         if (isDone) {
-          floatBtnMark.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+          floatBtnMark.style.background = '#1f7a53';
           if (floatMarkIcon) floatMarkIcon.innerText = '★';
           if (floatMarkText) floatMarkText.innerText = 'Completed!';
         } else {
@@ -26597,32 +26650,38 @@ function stopGuidedCooldown() {
     window.clearMuscleHighlightsOnModel = clearMuscleHighlightsOnModel;
 
     function speakAnnouncement(text) {
+      if (!text) return;
       const toggle = document.getElementById('voiceCoachSoundLabToggle') || document.getElementById('voiceCoachToggle');
       if (toggle && !toggle.checked) return;
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        const coach = getActiveCoach();
-        utter.rate = coach.rate || voiceSettings.rate || 1.05;
-        utter.pitch = coach.pitch || voiceSettings.pitch || 1.0;
-        if (availableVoices && availableVoices.length > 0) {
-          if (coach.gender === 'female') {
-            const femVoice = availableVoices.find(v => v.name.includes('Female') || v.name.includes('Zira') || v.name.includes('Samantha') || v.name.includes('Victoria'));
-            if (femVoice) utter.voice = femVoice;
-          } else {
-            const maleVoice = availableVoices.find(v => v.name.includes('Male') || v.name.includes('David') || v.name.includes('Daniel') || v.name.includes('Alex'));
-            if (maleVoice) utter.voice = maleVoice;
+      if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          const coach = getActiveCoach();
+          utter.rate = coach.rate || voiceSettings.rate || 1.05;
+          utter.pitch = coach.pitch || voiceSettings.pitch || 1.0;
+          if (availableVoices && availableVoices.length > 0) {
+            if (coach.gender === 'female') {
+              const femVoice = availableVoices.find(v => v.name.includes('Female') || v.name.includes('Zira') || v.name.includes('Samantha') || v.name.includes('Victoria'));
+              if (femVoice) utter.voice = femVoice;
+            } else {
+              const maleVoice = availableVoices.find(v => v.name.includes('Male') || v.name.includes('David') || v.name.includes('Daniel') || v.name.includes('Alex'));
+              if (maleVoice) utter.voice = maleVoice;
+            }
           }
-        }
 
-        // Auto-duck gym music beats during coach instruction
-        if (typeof GymMusic !== 'undefined' && GymMusic.isPlaying) {
-          GymMusic.duckVolume();
-          utter.onend = () => { GymMusic.restoreVolume(); };
-          utter.onerror = () => { GymMusic.restoreVolume(); };
-        }
+          // Auto-duck gym music beats during coach instruction with stuck-mute failsafe
+          if (typeof GymMusic !== 'undefined' && GymMusic.isPlaying) {
+            GymMusic.duckVolume();
+            const restoreSafe = () => { GymMusic.restoreVolume(); };
+            utter.onend = restoreSafe;
+            utter.onerror = restoreSafe;
+          }
 
-        window.speechSynthesis.speak(utter);
+          window.speechSynthesis.speak(utter);
+        } catch(e) {
+          if (typeof GymMusic !== 'undefined' && GymMusic.isDucked) GymMusic.restoreVolume();
+        }
       }
     }
 
@@ -29926,6 +29985,7 @@ function stopGuidedCooldown() {
     let activeWorkingSetInterval = null;
     let activeWorkingSetSecs = 0;
     let activeWorkingCadenceInterval = null;
+    let setHudAutoCloseTimeout = null;
     const SET_HUD_TEMPOS = [
       { id: 'brisk', label: '⚡ 2.4s TEMPO', stepMs: 400, totalSteps: 6, desc: 'Brisk Athletic (0.8s Up / 0.4s Hold / 1.2s Down)' },
       { id: 'dynamic', label: '⏱️ 3.0s TEMPO', stepMs: 500, totalSteps: 6, desc: 'Hypertrophy Dynamic (1.0s Up / 0.5s Hold / 1.5s Down)' },
@@ -30063,14 +30123,15 @@ function stopGuidedCooldown() {
       // Automatically stop and reset rest timer when lifting set begins
       resetTimer();
 
-      if (activeWorkingSetInterval) clearInterval(activeWorkingSetInterval);
-      if (activeWorkingCadenceInterval) clearInterval(activeWorkingCadenceInterval);
+      if (setHudAutoCloseTimeout) { clearTimeout(setHudAutoCloseTimeout); setHudAutoCloseTimeout = null; }
+      if (activeWorkingSetInterval) { clearInterval(activeWorkingSetInterval); activeWorkingSetInterval = null; }
+      if (activeWorkingCadenceInterval) { clearInterval(activeWorkingCadenceInterval); activeWorkingCadenceInterval = null; }
 
-      // Clean up previous set rows
+      // Clean up previous set rows without clobbering card header button label
       document.querySelectorAll('.active-working-set-row').forEach(r => r.classList.remove('active-working-set-row'));
       document.querySelectorAll('.btn-start-set').forEach(b => {
         b.classList.remove('active-set');
-        b.innerHTML = '⚡ Start Set';
+        b.innerHTML = b.hasAttribute('data-card-prefix') ? '⚡ Lift Move &bull; Music Beats' : '⚡ Start Set';
       });
 
       if (btnEl) {
@@ -30246,29 +30307,41 @@ function stopGuidedCooldown() {
       const key = activeWorkingSetKey;
       const btn = document.querySelector(`button[onclick*="'${key}'"].btn-check-set`);
 
+      if (setHudAutoCloseTimeout) { clearTimeout(setHudAutoCloseTimeout); setHudAutoCloseTimeout = null; }
       if (activeWorkingSetInterval) { clearInterval(activeWorkingSetInterval); activeWorkingSetInterval = null; }
       if (activeWorkingCadenceInterval) { clearInterval(activeWorkingCadenceInterval); activeWorkingCadenceInterval = null; }
 
       document.querySelectorAll('.active-working-set-row').forEach(r => r.classList.remove('active-working-set-row'));
       document.querySelectorAll('.btn-start-set').forEach(b => {
         b.classList.remove('active-set');
-        b.innerHTML = '⚡ Start Set';
+        b.innerHTML = b.hasAttribute('data-card-prefix') ? '⚡ Lift Move &bull; Music Beats' : '⚡ Start Set';
       });
 
-      if (!loggedSetData[key] || !loggedSetData[key].done) {
+      const wasAlreadyDone = !!(loggedSetData[key] && loggedSetData[key].done);
+      let handledByToggleSetDone = false;
+
+      if (!wasAlreadyDone) {
         if (btn) {
+          handledByToggleSetDone = true;
           toggleSetDone(btn, key);
         } else {
           if (!loggedSetData[key]) loggedSetData[key] = { wt: '0', reps: '10', done: false };
           loggedSetData[key].done = true;
           localStorage.setItem(getProfileKey('gym_set_logs'), JSON.stringify(loggedSetData));
+          if (typeof BossBattleEngine !== 'undefined' && typeof BossBattleEngine.dealDamage === 'function') {
+            const estWeight = parseFloat(loggedSetData[key]?.wt || 0);
+            const estReps = parseInt(loggedSetData[key]?.reps || 10, 10);
+            const setDmg = Math.max(150, Math.round((estWeight * estReps * 1.5) + (estReps * 25)));
+            BossBattleEngine.dealDamage(setDmg, 'Completed Set');
+          }
           startTimer(60);
         }
       }
 
       const hud = document.getElementById('setMusicGraphicsHUD');
       const hypeEl = document.getElementById('setHudHypeBadge');
-      if (hypeEl) hypeEl.innerText = "🏆 SET CONQUERED • REST 60S";
+      const isFinalComplete = completedDays.has(Number(currentDay));
+      if (hypeEl) hypeEl.innerText = isFinalComplete ? "🏆 WORKOUT CONQUERED" : "✓ SET LOGGED • REST ACTIVE";
 
       if (typeof SoundFX !== 'undefined' && typeof SoundFX.playLevelUpChime === 'function') {
         SoundFX.playLevelUpChime();
@@ -30277,36 +30350,28 @@ function stopGuidedCooldown() {
       }
       triggerHaptic([100, 50, 100]);
 
-      if (typeof CanvasFX !== 'undefined' && typeof CanvasFX.confetti === 'function') {
-        // Quiet clean set log without confetti storm
+      if (!isFinalComplete) {
+        const activeCoach = (typeof getActiveCoach === 'function') ? getActiveCoach() : null;
+        speakAnnouncement(activeCoach?.phrases?.setDone || "Set logged. Rest interval active. Hydrate and breathe.");
       }
-
-      // Boss damage integration: each completed set deals damage to current Titan
-      if (typeof BossBattleEngine !== 'undefined' && typeof BossBattleEngine.dealDamage === 'function') {
-        const estWeight = parseFloat(loggedSetData[key]?.wt || 0);
-        const estReps = parseInt(loggedSetData[key]?.reps || 10, 10);
-        const setDmg = Math.max(150, Math.round((estWeight * estReps * 1.5) + (estReps * 25)));
-        BossBattleEngine.dealDamage(setDmg, 'Completed Set');
-      }
-
-      const activeCoach = (typeof getActiveCoach === 'function') ? getActiveCoach() : null;
-      speakAnnouncement(activeCoach?.phrases?.setDone || "Set conquered! 60 seconds rest active. Hydrate and breathe.");
 
       if (hud) {
-        setTimeout(() => {
+        setHudAutoCloseTimeout = setTimeout(() => {
           hud.classList.remove('active', 'docked');
+          setHudAutoCloseTimeout = null;
         }, 1600);
       }
       activeWorkingSetKey = null;
     }
 
     function closeSetMusicGraphicsHUD() {
+      if (setHudAutoCloseTimeout) { clearTimeout(setHudAutoCloseTimeout); setHudAutoCloseTimeout = null; }
       if (activeWorkingSetInterval) { clearInterval(activeWorkingSetInterval); activeWorkingSetInterval = null; }
       if (activeWorkingCadenceInterval) { clearInterval(activeWorkingCadenceInterval); activeWorkingCadenceInterval = null; }
       document.querySelectorAll('.active-working-set-row').forEach(r => r.classList.remove('active-working-set-row'));
       document.querySelectorAll('.btn-start-set').forEach(b => {
         b.classList.remove('active-set');
-        b.innerHTML = '⚡ Start Set';
+        b.innerHTML = b.hasAttribute('data-card-prefix') ? '⚡ Lift Move &bull; Music Beats' : '⚡ Start Set';
       });
       const hud = document.getElementById('setMusicGraphicsHUD');
       if (hud) hud.classList.remove('active', 'docked', 'minimized');
@@ -30539,12 +30604,7 @@ function stopGuidedCooldown() {
       }
     }
 
-    function updateTimerUI() {
-      const m = Math.floor(secLeft / 60).toString().padStart(2, '0');
-      const s = (secLeft % 60).toString().padStart(2, '0');
-      const td = document.getElementById('timerDigits');
-      if (td) td.innerText = `${m}:${s}`;
-    }
+    // Duplicate stub removed; complete updateTimerUI() handles ring, Dynamic Island, & inline rest bar above.
 
     let calSelectedDay = 1;
 
@@ -33381,6 +33441,12 @@ const GymMusic = {
   },
 
   duckVolume() {
+    if (this._duckFailsafeTimer) {
+      clearTimeout(this._duckFailsafeTimer);
+    }
+    this._duckFailsafeTimer = setTimeout(() => {
+      if (this.isDucked) this.restoreVolume();
+    }, 6500);
     if (this.ctx && this.duckGain) {
       this.isDucked = true;
       if (this.duckGain.gain.cancelScheduledValues) {
@@ -33400,6 +33466,10 @@ const GymMusic = {
   },
 
   restoreVolume() {
+    if (this._duckFailsafeTimer) {
+      clearTimeout(this._duckFailsafeTimer);
+      this._duckFailsafeTimer = null;
+    }
     if (this.ctx && this.duckGain) {
       this.isDucked = false;
       if (this.duckGain.gain.cancelScheduledValues) {
@@ -33444,6 +33514,7 @@ const GymMusic = {
         this.timerId = null;
       }
       this.postMessageToYtPlayer('playVideo');
+      this.startVisualizer();
       return;
     }
 
@@ -33451,15 +33522,21 @@ const GymMusic = {
       if (this.localAudio && this.localFiles.length > 0) {
         this.localAudio.play().catch(() => {});
       }
+      this.startVisualizer();
       return;
     }
 
+    if (this.timerId) {
+      clearTimeout(this.timerId);
+      this.timerId = null;
+    }
     const tObj = this.tracks.find(t => t.id === this.currentTrackId);
     if (tObj && tObj.bpm) this.tempoBpm = tObj.bpm;
 
     this.current16thNote = 0;
     this.nextNoteTime = (this.ctx ? this.ctx.currentTime : 0) + 0.05;
     this.scheduler();
+    this.startVisualizer();
   },
 
   pause() {
@@ -33531,16 +33608,21 @@ const GymMusic = {
   },
 
   scheduler() {
-    if (!this.isPlaying) return;
-    while (this.nextNoteTime < this.ctx.currentTime + this.scheduleAheadTime) {
+    if (!this.isPlaying || !this.ctx) return;
+    let safetySteps = 0;
+    while (this.nextNoteTime < this.ctx.currentTime + this.scheduleAheadTime && safetySteps++ < 32) {
       this.scheduleNote(this.current16thNote, this.nextNoteTime);
       this.advanceNote();
+    }
+    if (safetySteps >= 32) {
+      this.nextNoteTime = this.ctx.currentTime + 0.05;
     }
     this.timerId = setTimeout(() => this.scheduler(), this.lookahead);
   },
 
   advanceNote() {
-    const secondsPerBeat = 60.0 / this.tempoBpm;
+    const safeBpm = Math.max(40, Math.min(240, Number(this.tempoBpm) || 128));
+    const secondsPerBeat = 60.0 / safeBpm;
     this.nextNoteTime += 0.25 * secondsPerBeat; // 16th note
     this.current16thNote = (this.current16thNote + 1) % 16;
   },
@@ -34949,15 +35031,31 @@ if (typeof window !== 'undefined') {
         return this.BOSSES[phase - 1] || this.BOSSES[0];
       },
 
+      getBossPhaseForDay(d) {
+        const day = Number(d || 1);
+        if (day >= 301) return 9;
+        if (day >= 241) return 8;
+        if (day >= 181) return 7;
+        if (day >= 151) return 6;
+        if (day >= 121) return 5;
+        if (day >= 91) return 4;
+        if (day >= 61) return 3;
+        if (day >= 31) return 2;
+        return 1;
+      },
+
       getDamageDealt(bossId) {
         try {
           const raw = localStorage.getItem(getProfileKey(`gym_boss_dmg_${bossId}`));
-          if (raw !== null) return parseInt(raw, 10);
+          if (raw !== null) return Math.max(0, parseInt(raw, 10) || 0);
         } catch(e) {}
-        // Fallback: estimate from total volume & completed days
+        // Fallback: only estimate from completed days belonging to this specific boss phase
+        const match = String(bossId || '').match(/boss_phase_(\d+)/);
+        const bossPhase = match ? parseInt(match[1], 10) : 1;
         let vol = 0;
         if (typeof completedDays !== 'undefined' && completedDays) {
           completedDays.forEach(d => {
+            if (this.getBossPhaseForDay(d) !== bossPhase) return;
             if (typeof getDailyTonnage === 'function') {
               const t = getDailyTonnage(d);
               vol += (t.tonnage || 0) + 150;
@@ -35296,11 +35394,11 @@ if (typeof window !== 'undefined') {
     // TRAINEE PROFILE & PERSONALIZATION ENGINE
     // ==========================================
     function saveUserProfile() {
-      const name = document.getElementById('profNameInput')?.value || userProfile.name;
-      const age = parseInt(document.getElementById('profAgeInput')?.value) || userProfile.age;
-      const height = parseInt(document.getElementById('profHeightInput')?.value) || userProfile.height;
-      const weight = parseFloat(document.getElementById('profWeightInput')?.value) || userProfile.weight;
-      const goal = document.getElementById('profGoalSelect')?.value || userProfile.goal;
+      const name = document.getElementById('settingsDisplayNameInput')?.value || document.getElementById('editDisplayNameInput')?.value || userProfile.name;
+      const age = parseInt(document.getElementById('sliderChronAge')?.value, 10) || userProfile.age;
+      const height = userProfile.height;
+      const weight = parseFloat(document.getElementById('settingsCurrentWeightInput')?.value || document.getElementById('calcWeight')?.value) || userProfile.weight;
+      const goal = document.getElementById('settingsGoalInput')?.value || document.getElementById('editGoalInput')?.value || document.getElementById('calcGoal')?.value || userProfile.goal;
 
       userProfile.name = name;
       userProfile.age = age;
@@ -37157,14 +37255,38 @@ if (typeof window !== 'undefined') {
         BossBattleEngine.updateUI();
       }
 
-      
-    // GLOBAL ONCLICK FIXES & BRIDGE HELPERS
-    function triggerManualSync() {
-      if (typeof manualTriggerServerSync === 'function') {
-        manualTriggerServerSync();
-      } else if (typeof updateSyncBadge === 'function') {
-        updateSyncBadge('syncing');
-        setTimeout(() => updateSyncBadge('connected'), 600);
+      // Guarantee pill click responsiveness
+      const userPillEl = document.getElementById('headerUserPill');
+      if (userPillEl) {
+        userPillEl.onclick = function(e) {
+          if (e) e.preventDefault();
+          handleUserPillClick();
+        };
+      }
+
+      // Initialize Cockpit Segmented Tab
+      try {
+        const savedTab = localStorage.getItem('aethos_cockpit_tab') || 'tabWorkout';
+        switchWorkoutCockpitTab(savedTab);
+      } catch(e) {}
+
+      window.__appReady = true;
+    }
+
+    // GLOBAL ONCLICK FIXES & BRIDGE HELPERS (TOP-LEVEL HOISTED)
+    async function triggerManualSync() {
+      if (!window.location.protocol.startsWith('http')) {
+        if (typeof updateSyncBadge === 'function') updateSyncBadge('offline', 'Local');
+        if (typeof showToast === 'function') showToast('Saved locally in browser storage');
+        return;
+      }
+      if (!currentUser) {
+        if (typeof updateSyncBadge === 'function') updateSyncBadge('offline', 'Guest (Log In)');
+        if (typeof handleUserPillClick === 'function') handleUserPillClick();
+        return;
+      }
+      if (typeof pushGymStateToServer === 'function') {
+        await pushGymStateToServer();
       }
       if (typeof showToast === 'function') {
         showToast('🟢 Cloud Telemetry Synced & Verified!');
@@ -37662,23 +37784,6 @@ if (typeof window !== 'undefined') {
       }
       window.applyOverloadToUpcomingDay = applyOverloadToUpcomingDay;
 
-      // Guarantee pill click responsiveness
-      const userPillEl = document.getElementById('headerUserPill');
-      if (userPillEl) {
-        userPillEl.onclick = function(e) {
-          if (e) e.preventDefault();
-          handleUserPillClick();
-        };
-      }
-
-      // Initialize Cockpit Segmented Tab
-      try {
-        const savedTab = localStorage.getItem('aethos_cockpit_tab') || 'tabWorkout';
-        switchWorkoutCockpitTab(savedTab);
-      } catch(e) {}
-
-      window.__appReady = true;
-    }
     initGymZeroToHeroApp();
   </script>
 </body>
