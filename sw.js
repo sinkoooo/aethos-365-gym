@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aethos-365-ironworks-v300';
+const CACHE_NAME = 'aethos-365-ironworks-v301';
 const ASSETS_TO_CACHE = [
   './home_gym_zero_to_hero.html',
   './manifest.json',

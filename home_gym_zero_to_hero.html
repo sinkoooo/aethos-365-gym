@@ -2331,7 +2331,7 @@
       backdrop-filter: blur(28px) ;
       -webkit-backdrop-filter: blur(28px) ;
       border: 2px solid rgba(95, 168, 211, 0.35);
-      z-index: 100000;
+      z-index: 10500;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -2386,7 +2386,7 @@
       backdrop-filter: blur(24px) ;
       -webkit-backdrop-filter: blur(24px) ;
       border: 1.5px solid rgba(95, 168, 211, 0.45);
-      z-index: 100000;
+      z-index: 10500;
     }
     .set-music-graphics-hud.docked .set-hud-hero-ex {
       font-size: clamp(1.2rem, 2.4vw, 1.6rem);
@@ -2754,7 +2754,7 @@
     .cmd-palette-modal {
       position: fixed;
       inset: 0;
-      z-index: 100000;
+      z-index: 25000;
       background: rgba(4, 7, 18, 0.85);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
@@ -4398,7 +4398,7 @@
     .fullscreen-focus-hud {
       position: fixed;
       inset: 0;
-      z-index: 999999;
+      z-index: 10500;
       background: radial-gradient(circle at 50% 20%, rgba(20, 32, 60, 0.98) 0%, rgba(6, 10, 20, 0.99) 100%);
       display: none;
       flex-direction: column;
@@ -5276,7 +5276,7 @@
       background: rgba(4, 7, 15, 0.85);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      z-index: 9999999;
+      z-index: 11000;
       align-items: center;
       justify-content: center;
       padding: 20px;
@@ -6033,7 +6033,7 @@
       padding: 12px 20px;
       border-radius: var(--radius-md);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(95, 168, 211, 0.25);
-      z-index: 99999;
+      z-index: 30000;
       pointer-events: none;
       opacity: 0;
       transform: translateY(20px) scale(0.95);
@@ -6751,7 +6751,7 @@
       padding: 16px 26px;
       border-radius: 14px;
       box-shadow: 0 12px 45px rgba(0, 0, 0, 0.8), 0 0 30px rgba(52, 211, 153, 0.5);
-      z-index: 100000;
+      z-index: 30000;
       display: flex;
       align-items: center;
       gap: 16px;
@@ -9647,7 +9647,7 @@
       width: 100vw;
       height: 100vh;
       pointer-events: none;
-      z-index: 999999;
+      z-index: 35000;
     }
 
     /* 2. Header Interactive Triggers */
@@ -12322,6 +12322,54 @@
     .badge-trainee.trainee-garima {
       box-shadow: none !important;
     }
+
+    /* SOBER IRON TELEMETRY STRIP, PLATE PILLS & ACWR ANALYTICS */
+    .session-telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+    .sess-tel-card {
+      background: #14171f;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .sess-tel-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-dim);
+      font-weight: 700;
+    }
+    .sess-tel-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #f1f5f9;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .biomech-tag.plate-tag {
+      border-color: rgba(95, 168, 211, 0.25);
+      background: rgba(95, 168, 211, 0.07);
+    }
+    .acwr-bar-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .acwr-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--emerald);
+      transition: width 0.3s ease, background 0.3s ease;
+    }
 </style>
 </head>
 <body>
@@ -13114,6 +13162,26 @@
                 <button type="button" class="wf-pill-btn" data-filter="shoulders" onclick="setWorkoutMuscleFilter('shoulders', this)">⚡ Shoulders</button>
                 <button type="button" class="wf-pill-btn" data-filter="arms" onclick="setWorkoutMuscleFilter('arms', this)">💪 Arms</button>
                 <button type="button" class="wf-pill-btn" data-filter="core" onclick="setWorkoutMuscleFilter('core', this)">🧱 Core / Anti-Flexion</button>
+              </div>
+            </div>
+
+            <!-- LIVE SESSION STRENGTH TELEMETRY STRIP -->
+            <div class="session-telemetry-strip print-btn-no-print" id="sessionTelemetryStrip">
+              <div class="sess-tel-card">
+                <span class="sess-tel-label">Sets Completed</span>
+                <span class="sess-tel-val" id="sessStatSets">0 / 0</span>
+              </div>
+              <div class="sess-tel-card">
+                <span class="sess-tel-label">Session Tonnage</span>
+                <span class="sess-tel-val" id="sessStatTonnage" style="color: var(--cyan);">0 kg</span>
+              </div>
+              <div class="sess-tel-card">
+                <span class="sess-tel-label">Peak Session e1RM</span>
+                <span class="sess-tel-val" id="sessStatE1rm" style="color: var(--amber);">0 kg</span>
+              </div>
+              <div class="sess-tel-card">
+                <span class="sess-tel-label">Est. Session Output</span>
+                <span class="sess-tel-val" id="sessStatKcal" style="color: var(--emerald);">0 kcal</span>
               </div>
             </div>
 
@@ -14529,6 +14597,41 @@
         <!-- Dynamic PR Grid Container -->
         <div class="pr-vault-grid" id="prVaultGridContainer">
           <!-- Rendered dynamically by renderPrVault() -->
+        </div>
+      </div>
+
+      <!-- SPORTS SCIENCE ACWR WORKLOAD & READINESS CARD -->
+      <div class="pro-section-card" id="acwrReadinessCard" style="margin-top: 20px;">
+        <div class="pro-section-head">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <h2>📊 Sports Science Workload Ratio (ACWR)</h2>
+              <p>Acute (7-Day) vs. Chronic (28-Day Weekly Avg) Tonnage Ratio. Keeps progressive overload inside the injury-resilient <code>0.80–1.30x</code> sweet spot.</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span id="acwrRatioValue" style="font-size: 1.35rem; font-weight: 900; font-family: 'JetBrains Mono', monospace; color: var(--cyan);">0.00x</span>
+              <span id="acwrStatusPill" style="font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 6px; background: rgba(95, 168, 211, 0.12); border: 1px solid rgba(95, 168, 211, 0.3); color: var(--cyan);">CALIBRATING</span>
+            </div>
+          </div>
+        </div>
+        <div style="background: var(--bg-card); padding: 16px 20px; border-radius: var(--radius-md); border: 1px solid var(--border);">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
+            <div>
+              <div class="sess-tel-label">7-Day Acute Tonnage</div>
+              <div id="acwrAcuteLoad" class="sess-tel-val">0 kg</div>
+            </div>
+            <div>
+              <div class="sess-tel-label">28-Day Chronic Weekly Avg</div>
+              <div id="acwrChronicLoad" class="sess-tel-val">0 kg</div>
+            </div>
+            <div>
+              <div class="sess-tel-label">Clinical Guidance</div>
+              <div id="acwrRecommendation" style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.4;">Log workouts across multiple weeks to activate workload monitoring.</div>
+            </div>
+          </div>
+          <div class="acwr-bar-track" title="Optimal ACWR Sweet Spot: 0.80x – 1.30x">
+            <div class="acwr-bar-fill" id="acwrGaugeFill"></div>
+          </div>
         </div>
       </div>
 
@@ -17924,6 +18027,7 @@
           <span class="set-hud-telemetry-val" id="setHudWeightVal">24 kg</span>
           <button type="button" class="set-hud-stepper-btn" onclick="adjustActiveSetStat('wt', 2.5)" title="+2.5 kg">+</button>
         </div>
+        <span id="setHudPlateHint" style="display: none; font-size: 0.65rem; color: var(--cyan); margin-top: 4px; font-family: 'JetBrains Mono', monospace;"></span>
       </div>
       <div class="set-hud-telemetry-card" style="min-width: 120px; padding: 5px 10px;">
         <span class="set-hud-telemetry-label">Workout Beats</span>
@@ -18209,7 +18313,7 @@
   </div>
 
   <!-- GLOBAL FULLSCREEN CANVAS PARTICLE & CONFETTI ENGINE -->
-  <canvas id="globalFxCanvas" style="pointer-events: none !important; z-index: 999999 !important; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;"></canvas>
+  <canvas id="globalFxCanvas" style="pointer-events: none !important; z-index: 35000 !important; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;"></canvas>
 
   <script>
     // ==========================================
@@ -20083,7 +20187,9 @@
 
     // Auto-sync on window focus (seamless switching between Edge and Chrome)
     window.addEventListener('focus', () => {
-      loadGymStateFromServer(false);
+      if (window.location && window.location.protocol.startsWith('http') && currentUser) {
+        loadGymStateFromServer(false);
+      }
     });
 
     // Auto-sync across tabs in the same browser
@@ -20095,7 +20201,7 @@
 
     // Background interval check every 12 seconds when active
     setInterval(() => {
-      if (!document.hidden && window.__appReady) {
+      if (!document.hidden && window.__appReady && window.location && window.location.protocol.startsWith('http') && currentUser) {
         loadGymStateFromServer(false);
       }
     }, 12000);
@@ -23576,6 +23682,7 @@
       updateMissionChecklist();
       applyStageMinimization();
       updateRPGSkillRadar();
+      if (typeof updateSessionTelemetryBanner === 'function') updateSessionTelemetryBanner(currentDay);
     }
 
     const DIY_EQUIPMENT_HACKS = {
@@ -24002,6 +24109,7 @@
         const cardPrefix = `d${currentDay}_ex${item.key}`;
         const firstSetKey = `d${currentDay}_ex${item.key}_s1`;
         const activeWorkingWeight = (loggedSetData[firstSetKey] && loggedSetData[firstSetKey].wt) ? loggedSetData[firstSetKey].wt : (item.targetWeight || item.defWt || 0);
+        const initialPlateHint = typeof formatPerSidePlatesText === 'function' ? formatPerSidePlatesText(activeWorkingWeight, 20) : '';
         let allSetsInCardDone = true;
         for (let cs = 1; cs <= item.sets; cs++) {
           const cKey = `${cardPrefix}_s${cs}`;
@@ -24040,6 +24148,10 @@
             <div class="biomech-tag tempo">
               <span class="biomech-tag-label">Cadence:</span>
               <span class="biomech-tag-val">⏱️ ${cadenceText}</span>
+            </div>
+            <div class="biomech-tag plate-tag" id="cardPlatePill_${cardPrefix}" style="${initialPlateHint ? '' : 'display: none;'}">
+              <span class="biomech-tag-label">20kg Bar/Side:</span>
+              <span class="biomech-tag-val" id="cardPlateVal_${cardPrefix}">${initialPlateHint}</span>
             </div>
           </div>
 
@@ -24101,6 +24213,9 @@
 
       if (typeof applyWorkoutCardFilter === 'function') {
         applyWorkoutCardFilter();
+      }
+      if (typeof updateSessionTelemetryBanner === 'function') {
+        updateSessionTelemetryBanner(currentDay);
       }
     }
 
@@ -24241,6 +24356,12 @@
           if (input) input.value = updatedStr;
         }
       }
+      if (field === 'wt' && typeof updateExerciseCardPlatePill === 'function') {
+        updateExerciseCardPlatePill(key, updatedStr);
+      }
+      if (typeof updateSessionTelemetryBanner === 'function') {
+        updateSessionTelemetryBanner(currentDay);
+      }
     }
 
     function saveSetLog(key, field, val, defaultReps, defaultWt) {
@@ -24248,6 +24369,12 @@
       loggedSetData[key][field] = val;
       loggedSetData[key].userCustom = true;
       scheduleSetLogsPersist();
+      if (field === 'wt' && typeof updateExerciseCardPlatePill === 'function') {
+        updateExerciseCardPlatePill(key, val);
+      }
+      if (typeof updateSessionTelemetryBanner === 'function') {
+        updateSessionTelemetryBanner(currentDay);
+      }
     }
 
     function checkAllWorkoutSetsDone(day) {
@@ -24297,6 +24424,7 @@
       renderVolumeChart();
       checkAchievements();
       updateMissionChecklist();
+      if (typeof updateSessionTelemetryBanner === 'function') updateSessionTelemetryBanner(currentDay);
 
       if (targetState) {
         if (!completedDays.has(currentDay)) {
@@ -24341,6 +24469,12 @@
           const repVal = parseInt(loggedSetData[key].reps, 10) || 10;
           const hitDamage = Math.max(50, Math.round(wtVal * repVal));
           BossBattleEngine.dealDamage(hitDamage, 'Set Conquered');
+        }
+
+        // Real-Time Personal Record Detection
+        const exKeyMatch = key.match(/^d\d+_ex(.+)_s\d+$/);
+        if (exKeyMatch && typeof checkAndCelebrateSetPR === 'function') {
+          checkAndCelebrateSetPR(exKeyMatch[1], setDay, loggedSetData[key].wt, loggedSetData[key].reps);
         }
 
         // Robust multi-criterion final set detection
@@ -24410,6 +24544,7 @@
       checkAchievements();
       updateMissionChecklist();
       updateRPGSkillRadar();
+      if (typeof updateSessionTelemetryBanner === 'function') updateSessionTelemetryBanner(setDay);
     }
 
     function updateExerciseCardHeaderStartButton(setKey) {
@@ -26483,9 +26618,12 @@ function stopGuidedCooldown() {
       init() {
         this.canvas = document.getElementById('genzAuroraCanvas');
         if (!this.canvas) return;
-        this.ctx = this.canvas.getContext('2d');
+        if (!this.ctx) this.ctx = this.canvas.getContext('2d');
         this.resize();
-        window.addEventListener('resize', () => this.resize());
+        if (!this._initialized) {
+          this._initialized = true;
+          window.addEventListener('resize', () => this.resize());
+        }
         this.drawStaticMatteBackdrop();
       },
 
@@ -26499,9 +26637,16 @@ function stopGuidedCooldown() {
       resize() {
         if (!this.canvas) return;
         const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        this.canvas.width = window.innerWidth * dpr;
-        this.canvas.height = window.innerHeight * dpr;
-        if (this.ctx) this.ctx.scale(dpr, dpr);
+        const targetW = Math.round(window.innerWidth * dpr);
+        const targetH = Math.round(window.innerHeight * dpr);
+        if (this.canvas.width !== targetW || this.canvas.height !== targetH) {
+          this.canvas.width = targetW;
+          this.canvas.height = targetH;
+        }
+        if (this.ctx) {
+          if (typeof this.ctx.setTransform === 'function') this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          else this.ctx.scale(dpr, dpr);
+        }
         this.drawStaticMatteBackdrop();
       },
 
@@ -29243,7 +29388,8 @@ function stopGuidedCooldown() {
       const viewport = document.getElementById('baViewportWrapper');
       const divider = document.getElementById('baSplitDivider');
       const handle = document.getElementById('baSplitHandle');
-      if (!viewport) return;
+      if (!viewport || window._baSliderInitialized) return;
+      window._baSliderInitialized = true;
 
       const onMoveSplit = (clientX) => {
         if (!isBaDragging) return;
@@ -29690,8 +29836,21 @@ function stopGuidedCooldown() {
       renderActiveDay(d, true);
     }
 
+    let _sliderRafId = null;
+    let _lastSliderRenderAt = 0;
     function onSliderChange(val) {
-      renderActiveDay(val, true);
+      const now = performance.now();
+      if (now - _lastSliderRenderAt >= 16) {
+        _lastSliderRenderAt = now;
+        renderActiveDay(val, false);
+        return;
+      }
+      if (_sliderRafId) cancelAnimationFrame(_sliderRafId);
+      _sliderRafId = requestAnimationFrame(() => {
+        _sliderRafId = null;
+        _lastSliderRenderAt = performance.now();
+        renderActiveDay(val, false);
+      });
     }
 
     // ==========================================
@@ -29902,6 +30061,7 @@ function stopGuidedCooldown() {
       const islandTimerPodOnComplete = document.getElementById('islandTimerPod');
       if (islandElOnComplete) islandElOnComplete.classList.remove('active-timer');
       if (islandTimerPodOnComplete) islandTimerPodOnComplete.style.display = 'none';
+      if (typeof updateMissionChecklist === 'function') updateMissionChecklist();
     }
 
     function updateTimerUI() {
@@ -29972,7 +30132,20 @@ function stopGuidedCooldown() {
             ft.className = 'floating-timer active-running';
             if (ringFill) ringFill.style.stroke = 'var(--cyan)';
             if (ringIcon) ringIcon.innerText = timerIsPaused ? '⏸' : '⏳';
-            if (sub) { sub.innerText = timerIsPaused ? 'Rest Paused' : 'ATP Recovery Active'; sub.style.color = 'var(--cyan)'; }
+            let breathText = 'ATP Recovery Active';
+            if (!timerIsPaused && timerInt) {
+              const breathPos = Math.max(0, (timerTotalSec - secLeft)) % 12;
+              if (breathPos < 4) breathText = '🫁 Inhale 4s (Nasal)';
+              else if (breathPos < 6) breathText = '🫁 Hold 2s (Brace)';
+              else breathText = '🫁 Exhale 6s (Downregulate)';
+            } else if (timerIsPaused) {
+              breathText = 'Rest Paused';
+            }
+            if (sub) { sub.innerText = breathText; sub.style.color = 'var(--cyan)'; }
+            const islandMetric = document.getElementById('islandMetricPill');
+            if (islandMetric && !timerIsPaused && timerInt) {
+              islandMetric.innerText = breathText;
+            }
           }
         }
       }
@@ -30161,6 +30334,12 @@ function stopGuidedCooldown() {
 
       if (repsValEl) repsValEl.innerText = currentReps;
       if (wtValEl) wtValEl.innerText = `${currentWt} kg`;
+      const plateHintEl = document.getElementById('setHudPlateHint');
+      if (plateHintEl && typeof formatPerSidePlatesText === 'function') {
+        const pTxt = formatPerSidePlatesText(currentWt, 20);
+        plateHintEl.innerText = pTxt ? `20kg Bar/Side: ${pTxt}` : '';
+        plateHintEl.style.display = pTxt ? 'block' : 'none';
+      }
       if (timerValEl) timerValEl.innerText = '00:00';
       if (dockBtn) dockBtn.innerText = '⤢ Dock';
 
@@ -30271,6 +30450,12 @@ function stopGuidedCooldown() {
         saveSetLog(key, 'wt', String(next));
         const wtEl = document.getElementById('setHudWeightVal');
         if (wtEl) wtEl.innerText = next + ' kg';
+        const plateHintEl = document.getElementById('setHudPlateHint');
+        if (plateHintEl && typeof formatPerSidePlatesText === 'function') {
+          const pTxt = formatPerSidePlatesText(next, 20);
+          plateHintEl.innerText = pTxt ? `20kg Bar/Side: ${pTxt}` : '';
+          plateHintEl.style.display = pTxt ? 'block' : 'none';
+        }
         const row = document.getElementById(`startBtn_${key}`)?.closest('tr');
         if (row) {
           const input = row.querySelector('.log-input-wt');
@@ -30828,7 +31013,11 @@ function stopGuidedCooldown() {
         }
       }
       const el = document.getElementById(id);
-      if (el) el.classList.add('active');
+      if (el) {
+        window._modalZCounter = Math.min(24000, (window._modalZCounter || 11000) + 2);
+        el.style.zIndex = String(window._modalZCounter);
+        el.classList.add('active');
+      }
     }
     window.openModal = openModal;
 
@@ -31783,18 +31972,45 @@ function stopGuidedCooldown() {
       SoundFX.playSetComplete();
       triggerHaptic(80);
 
+      if (typeof BossBattleEngine !== 'undefined' && BossBattleEngine.dealDamage) {
+        const wtVal = parseFloat(wt) || 20;
+        const repVal = parseInt(reps, 10) || 10;
+        BossBattleEngine.dealDamage(Math.max(50, Math.round(wtVal * repVal)), 'Focus HUD Set Conquered');
+      }
+      if (typeof checkAndCelebrateSetPR === 'function') {
+        checkAndCelebrateSetPR(ex.id || ex.key, currentDay, wt, reps);
+      }
+
+      const planAllDone = typeof checkAllWorkoutSetsDone === 'function' ? checkAllWorkoutSetsDone(currentDay) : false;
       const isLastEx = focusCurrentExIdx === exercises.length - 1;
       const isLastSet = focusCurrentSetNum === ex.sets;
 
-      if (isLastEx && isLastSet) {
+      if (planAllDone || (isLastEx && isLastSet)) {
+        if (!completedDays.has(currentDay)) {
+          completedDays.add(currentDay);
+          localStorage.setItem(getProfileKey('gym_365_completed'), JSON.stringify(Array.from(completedDays)));
+        }
+        if (typeof BossBattleEngine !== 'undefined' && BossBattleEngine.dealDamage) {
+          BossBattleEngine.dealDamage(2500, `Day ${currentDay} Final Conquest!`);
+        }
         showWorkoutCompleteTimerUI();
         if (typeof SoundFX !== 'undefined' && SoundFX.playFanfare) SoundFX.playFanfare();
+        if (typeof CanvasFX !== 'undefined' && CanvasFX.confetti) CanvasFX.confetti({ count: 160 });
         triggerHaptic([100, 50, 100, 50, 200]);
         speakAnnouncement("Workout complete!");
         showCelebrationBanner("🏆 WORKOUT CONQUERED!", `All target movements completed for Day ${currentDay}!`);
+        if (typeof checkAchievements === 'function') checkAchievements();
+        if (typeof updateMissionChecklist === 'function') updateMissionChecklist();
+        if (typeof updateRPGSkillRadar === 'function') updateRPGSkillRadar();
+        if (typeof renderHeatmapGrid === 'function') renderHeatmapGrid();
         closeFocusHUD();
         return;
       }
+
+      if (typeof checkAchievements === 'function') checkAchievements();
+      if (typeof updateMissionChecklist === 'function') updateMissionChecklist();
+      if (typeof updateRPGSkillRadar === 'function') updateRPGSkillRadar();
+      if (typeof updateSessionTelemetryBanner === 'function') updateSessionTelemetryBanner();
 
       startFocusRestTimer(60);
 
@@ -31832,9 +32048,16 @@ function stopGuidedCooldown() {
     }
 
     function adjustRestTimer(delta) {
-      focusRestSec = Math.max(0, (focusRestSec || 0) + delta);
-      const text = document.getElementById('focusRestSecText');
-      if (text) text.innerText = `${focusRestSec}s`;
+      const focusHUD = document.getElementById('fullscreenFocusHUD');
+      if (focusHUD && focusHUD.classList.contains('active')) {
+        focusRestSec = Math.max(0, (focusRestSec || 0) + delta);
+        const text = document.getElementById('focusRestSecText');
+        if (text) text.innerText = `${focusRestSec}s`;
+        playTimerAudio('click');
+        triggerHaptic([25]);
+        return;
+      }
+      adjustTimerTime(delta);
     }
     window.adjustRestTimer = adjustRestTimer;
 
@@ -31947,7 +32170,8 @@ function stopGuidedCooldown() {
     // PRO GYM KEYBOARD SHORTCUTS
     // ==========================================
     function initKeyboardShortcuts() {
-      if (typeof window === 'undefined' || !window.addEventListener) return;
+      if (typeof window === 'undefined' || !window.addEventListener || window._globalHotkeysInitialized) return;
+      window._globalHotkeysInitialized = true;
       window.addEventListener('keydown', (e) => {
         // Global Command Palette Shortcut: Ctrl+K or Cmd+K
         if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
@@ -31961,35 +32185,47 @@ function stopGuidedCooldown() {
           return;
         }
 
+        const closeAllActiveOverlays = () => {
+          closeCommandPalette();
+          if (typeof closeSetMusicGraphicsHUD === 'function') closeSetMusicGraphicsHUD();
+          document.querySelectorAll('.app-modal.active').forEach(m => {
+            if (m.id) closeModal(m.id);
+          });
+          closeHeaderToolsMenu();
+          closeFocusHUD();
+        };
+
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
         if (tag === 'input' || tag === 'textarea' || tag === 'select') {
-          if (e.key === 'Escape') {
-            closeCommandPalette();
-            closeModal('exerciseSwapModal');
-            closeModal('hotkeysModal');
-            closeModal('authModal');
-            closeModal('profilePassportModal');
-            closeModal('profileSettingsModal');
-            closeModal('adminModal');
-            closeModal('adminTraineeDetailModal');
-            closeHeaderToolsMenu();
-            closeFocusHUD();
+          if (e.key === 'Escape') closeAllActiveOverlays();
+          return;
+        }
+
+        const setHudActive = document.getElementById('setMusicGraphicsHUD')?.classList.contains('active');
+        if (setHudActive) {
+          if (e.key === 'm' || e.key === 'M') {
+            e.preventDefault();
+            if (typeof GymMusic !== 'undefined' && typeof GymMusic.togglePlay === 'function') {
+              GymMusic.togglePlay();
+            }
           }
           return;
         }
 
+        const hasActiveModal = Boolean(
+          document.querySelector('.app-modal.active') ||
+          document.getElementById('commandPaletteModal')?.classList.contains('active')
+        );
+
         if (e.key === 'Escape') {
-          closeCommandPalette();
-          closeModal('exerciseSwapModal');
-          closeModal('hotkeysModal');
-          closeModal('authModal');
-          closeModal('profilePassportModal');
-          closeModal('profileSettingsModal');
-          closeModal('adminModal');
-          closeModal('adminTraineeDetailModal');
-          closeHeaderToolsMenu();
-          closeFocusHUD();
-          closeModal('photoModal');
+          closeAllActiveOverlays();
+        } else if (e.key === 'm' || e.key === 'M') {
+          e.preventDefault();
+          if (typeof GymMusic !== 'undefined' && typeof GymMusic.togglePlay === 'function') {
+            GymMusic.togglePlay();
+          }
+        } else if (hasActiveModal) {
+          return;
         } else if (e.key === 'f' || e.key === 'F') {
           e.preventDefault();
           const focusHUD = document.getElementById('fullscreenFocusHUD');
@@ -31998,16 +32234,11 @@ function stopGuidedCooldown() {
           } else {
             openFocusHUD();
           }
-        } else if (e.key === 'm' || e.key === 'M') {
-          e.preventDefault();
-          if (typeof GymMusic !== 'undefined' && GymMusic.toggle) {
-            GymMusic.toggle();
-          }
         } else if (e.key === ' ') {
           e.preventDefault();
           if (focusRestInterval) {
             focusHudSkipRest();
-          } else if (typeof timerInterval !== 'undefined' && timerInterval) {
+          } else if (typeof timerInt !== 'undefined' && timerInt) {
             skipRestTimer();
           } else if (typeof toggleTempoPacer === 'function') {
             toggleTempoPacer();
@@ -32032,23 +32263,33 @@ function stopGuidedCooldown() {
     // ==========================================
     // 365-DAY CONSISTENCY MATRIX & TONNAGE HEATMAP (2F)
     // ==========================================
-    function getDailyTonnage(day) {
-      const d = Number(day);
-      let tonnage = 0;
-      let setsCount = 0;
+    function getAllDailyTonnageMap() {
+      const map = new Map();
       const userWt = userProfile?.weight || 74;
-      if (loggedSetData) {
-        for (const [k, v] of Object.entries(loggedSetData)) {
-          if (k.startsWith(`d${d}_`) && v && v.done) {
-            setsCount++;
-            const wtVal = parseFloat(v.wt) || 0;
-            const repsVal = parseInt(String(v.reps).replace(/\D/g, ''), 10) || 10;
-            const effectiveWt = wtVal > 0 ? wtVal : Math.round(userWt * 0.65);
-            tonnage += Math.round(effectiveWt * repsVal);
-          }
+      if (!loggedSetData) return map;
+      const defaultEffWt = Math.round(userWt * 0.65);
+      for (const [k, v] of Object.entries(loggedSetData)) {
+        if (!v || !v.done || !k.startsWith('d')) continue;
+        const usIdx = k.indexOf('_');
+        if (usIdx <= 1) continue;
+        const dayNum = parseInt(k.slice(1, usIdx), 10);
+        if (!dayNum) continue;
+        const wtVal = parseFloat(v.wt) || 0;
+        const repsVal = parseInt(String(v.reps).replace(/\D/g, ''), 10) || 10;
+        const effectiveWt = wtVal > 0 ? wtVal : defaultEffWt;
+        let entry = map.get(dayNum);
+        if (!entry) {
+          entry = { tonnage: 0, setsCount: 0 };
+          map.set(dayNum, entry);
         }
+        entry.setsCount++;
+        entry.tonnage += Math.round(effectiveWt * repsVal);
       }
-      return { tonnage, setsCount };
+      return map;
+    }
+
+    function getDailyTonnage(day) {
+      return getAllDailyTonnageMap().get(Number(day)) || { tonnage: 0, setsCount: 0 };
     }
 
     function renderHeatmapGrid() {
@@ -32061,56 +32302,74 @@ function stopGuidedCooldown() {
         streakSummary.innerText = `${doneCount} / 365 Days Logged (${((doneCount / 365) * 100).toFixed(1)}%)`;
       }
 
+      const activeDayNum = Number(currentDay || 1);
+      const tonnageMap = getAllDailyTonnageMap();
+      let doneSig = 0;
+      completedDays.forEach(d => { doneSig = (doneSig * 31 + d) >>> 0; });
+      let volSig = 0;
+      tonnageMap.forEach((info, d) => { volSig = (volSig + d * 17 + info.tonnage + info.setsCount) >>> 0; });
+      const dataSignature = `${doneCount}:${doneSig}:${volSig}:${userProfile?.weight || 74}`;
+
       let activeCell = null;
-      const frag = document.createDocumentFragment();
 
-      for (let d = 1; d <= 365; d++) {
-        const numD = Number(d);
-        const dayOfWeek = ((numD - 1) % 7) + 1;
-        const isRecovery = (dayOfWeek === 2 || dayOfWeek === 4);
-        const isDone = completedDays.has(numD);
-        const isToday = (numD === Number(currentDay));
-
-        let hasAlert = false;
+      // O(1) Fast-Path when only currentDay highlight changes (avoids 365-node DOM rebuild on slider scrub)
+      if (fullGrid.children.length === 365 && window._heatmapRenderedSig === dataSignature) {
+        const prevActive = fullGrid.querySelector('.h-cell.active-day');
+        if (prevActive) prevActive.classList.remove('active-day');
+        if (activeDayNum >= 1 && activeDayNum <= 365) {
+          activeCell = fullGrid.children[activeDayNum - 1] || null;
+          if (activeCell) activeCell.classList.add('active-day');
+        }
+      } else {
+        window._heatmapRenderedSig = dataSignature;
+        const alertDays = new Set();
         for (const m of MILESTONES) {
-          if (numD >= (m.startDay - 5) && numD < m.startDay) {
-            hasAlert = true;
-            break;
+          for (let a = m.startDay - 5; a < m.startDay; a++) {
+            if (a >= 1 && a <= 365) alertDays.add(a);
           }
         }
 
-        const cell = document.createElement('div');
-        cell.className = 'h-cell';
-        if (isToday) {
-          cell.classList.add('active-day');
-          activeCell = cell;
+        const frag = document.createDocumentFragment();
+        for (let d = 1; d <= 365; d++) {
+          const dayOfWeek = ((d - 1) % 7) + 1;
+          const isRecovery = (dayOfWeek === 2 || dayOfWeek === 4);
+          const isDone = completedDays.has(d);
+          const isToday = (d === activeDayNum);
+          const hasAlert = alertDays.has(d);
+
+          const cell = document.createElement('div');
+          cell.className = 'h-cell';
+          if (isToday) {
+            cell.classList.add('active-day');
+            activeCell = cell;
+          }
+
+          let tonnageInfo = null;
+          if (isDone) {
+            cell.classList.add('done');
+            tonnageInfo = tonnageMap.get(d) || { tonnage: 0, setsCount: 0 };
+            if (tonnageInfo.tonnage >= 4500) cell.classList.add('tonnage-4');
+            else if (tonnageInfo.tonnage >= 2500) cell.classList.add('tonnage-3');
+            else if (tonnageInfo.tonnage >= 1000) cell.classList.add('tonnage-2');
+            else cell.classList.add('tonnage-1');
+          } else if (hasAlert) cell.classList.add('alert');
+          else if (isRecovery) cell.classList.add('rec');
+
+          const volText = (tonnageInfo && tonnageInfo.tonnage > 0) ? ` • ${tonnageInfo.tonnage.toLocaleString()} kg Volume (${tonnageInfo.setsCount} sets)` : '';
+          cell.title = `Day ${d}: ${isDone ? '✓ Completed' + volText : (isRecovery ? 'Active Recovery' : 'Workout Day')}`;
+          cell.onclick = () => {
+            if (!document.getElementById('workoutView')?.classList.contains('active')) {
+              switchView('workoutView');
+            }
+            renderActiveDay(d);
+          };
+
+          frag.appendChild(cell);
         }
 
-        let tonnageInfo = null;
-        if (isDone) {
-          cell.classList.add('done');
-          tonnageInfo = getDailyTonnage(numD);
-          if (tonnageInfo.tonnage >= 4500) cell.classList.add('tonnage-4');
-          else if (tonnageInfo.tonnage >= 2500) cell.classList.add('tonnage-3');
-          else if (tonnageInfo.tonnage >= 1000) cell.classList.add('tonnage-2');
-          else cell.classList.add('tonnage-1');
-        } else if (hasAlert) cell.classList.add('alert');
-        else if (isRecovery) cell.classList.add('rec');
-
-        const volText = (tonnageInfo && tonnageInfo.tonnage > 0) ? ` • ${tonnageInfo.tonnage.toLocaleString()} kg Volume (${tonnageInfo.setsCount} sets)` : '';
-        cell.title = `Day ${d}: ${isDone ? '✓ Completed' + volText : (isRecovery ? 'Active Recovery' : 'Workout Day')}`;
-        cell.onclick = () => {
-          if (!document.getElementById('workoutView')?.classList.contains('active')) {
-            switchView('workoutView');
-          }
-          renderActiveDay(d);
-        };
-
-        frag.appendChild(cell);
+        fullGrid.innerHTML = '';
+        fullGrid.appendChild(frag);
       }
-
-      fullGrid.innerHTML = '';
-      fullGrid.appendChild(frag);
 
       // Auto-scroll heatmap smoothly to center the active day on mobile or narrow viewports
       if (activeCell) {
@@ -32119,7 +32378,7 @@ function stopGuidedCooldown() {
           const cellLeft = activeCell.offsetLeft;
           scrollArea.scrollTo({
             left: Math.max(0, cellLeft - (scrollArea.clientWidth / 2) + 15),
-            behavior: 'smooth'
+            behavior: 'auto'
           });
         }
       }
@@ -32575,7 +32834,7 @@ function stopGuidedCooldown() {
       if (searchStr.includes('reload=') || searchStr.includes('fresh=') || searchStr.includes('v=')) {
         if ('caches' in window) {
           caches.keys().then(keys => {
-            keys.filter(k => k !== 'aethos-365-v100x').forEach(k => caches.delete(k));
+            keys.filter(k => k !== 'aethos-365-ironworks-v301').forEach(k => caches.delete(k));
           });
         }
       }
@@ -32818,53 +33077,72 @@ const GymMusic = {
     if (this.visualizerAnimId) return;
 
     // Studio VU Physics Engine (Gravity + Peak Cap Decay)
-    this.peakCaps = new Float32Array(256);
-    this.peakDrop = new Float32Array(256);
+    if (!this.peakCaps) this.peakCaps = new Float32Array(256);
+    if (!this.peakDrop) this.peakDrop = new Float32Array(256);
 
     // Quantum Cosmic Warp Field (96 Stellar Particle Filaments)
-    this.particles = Array.from({ length: 96 }, () => ({
-      x: Math.random() * 800,
-      y: Math.random() * 300,
-      vx: (Math.random() - 0.5) * 2.2,
-      vy: (Math.random() - 0.5) * 2.2,
-      r: Math.random() * 2.8 + 0.8,
-      col: ['#5fa8d3', '#d99b26', '#2e9e6b', '#cbd5e1', '#7c859e'][Math.floor(Math.random() * 5)]
-    }));
+    if (!this.particles) {
+      this.particles = Array.from({ length: 96 }, () => ({
+        x: Math.random() * 800,
+        y: Math.random() * 300,
+        vx: (Math.random() - 0.5) * 2.2,
+        vy: (Math.random() - 0.5) * 2.2,
+        r: Math.random() * 2.8 + 0.8,
+        col: ['#5fa8d3', '#d99b26', '#2e9e6b', '#cbd5e1', '#7c859e'][Math.floor(Math.random() * 5)]
+      }));
+    }
 
-    // God-Level Visualizer 60FPS Render Loop
+    const canvasIds = [
+      'dockMiniSpectrumCanvas',
+      'islandMiniSpectrumCanvas',
+      'onScreenSetCanvas',
+      'musicSpectrumCanvas',
+      'focusMusicSpectrumCanvas',
+      'liveMusicSpectrumCanvas',
+      'warmupMusicSpectrumCanvas',
+      'cooldownMusicSpectrumCanvas'
+    ];
+
     const render = () => {
-      this.visualizerAnimId = requestAnimationFrame(render);
+      // Stop spinning 60fps loop immediately when audio is paused after drawing idle state
+      const shouldKeepLooping = Boolean(this.isPlaying);
+      if (shouldKeepLooping) {
+        this.visualizerAnimId = requestAnimationFrame(render);
+      } else {
+        this.visualizerAnimId = null;
+      }
 
-      // Robust Canvas Discovery: Checks actual visibility via getBoundingClientRect (no offsetParent fixed bugs)
-      const canvasIds = [
-        'dockMiniSpectrumCanvas',
-        'islandMiniSpectrumCanvas',
-        'onScreenSetCanvas',
-        'musicSpectrumCanvas',
-        'focusMusicSpectrumCanvas',
-        'liveMusicSpectrumCanvas',
-        'warmupMusicSpectrumCanvas',
-        'cooldownMusicSpectrumCanvas'
-      ];
-
+      // Phase 1: Batch layout reads BEFORE any DOM/canvas writes to eliminate layout thrashing
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const activeCanvases = [];
-      for (const id of canvasIds) {
-        const c = document.getElementById(id);
-        if (!c) continue;
+      for (let i = 0; i < canvasIds.length; i++) {
+        const c = document.getElementById(canvasIds[i]);
+        if (!c || c.style.display === 'none') continue;
         const rect = c.getBoundingClientRect();
-        // Visible if element has physical rendered dimensions and parent is not hidden
-        if (rect.width > 0 && rect.height > 0 && c.style.display !== 'none') {
-          activeCanvases.push({ canvas: c, rect });
+        if (rect.width > 0 && rect.height > 0) {
+          const cssW = Math.max(10, Math.round(rect.width));
+          const cssH = Math.max(8, Math.round(rect.height));
+          activeCanvases.push({ canvas: c, cssW, cssH, targetW: Math.round(cssW * dpr), targetH: Math.round(cssH * dpr) });
         }
       }
 
-      if (activeCanvases.length === 0) return;
+      if (activeCanvases.length === 0) {
+        if (!shouldKeepLooping) this.visualizerAnimId = null;
+        return;
+      }
 
-      // Extract high-resolution audio data or synthesize energetic beat pulse
-      let hasRealAudio = false;
+      // Reuse pre-allocated typed arrays instead of allocating at 60fps
       const bufferLength = this.analyser ? this.analyser.frequencyBinCount : 256;
-      const freqData = new Uint8Array(bufferLength);
-      const timeData = new Uint8Array(this.analyser ? this.analyser.fftSize : 512);
+      const fftSize = this.analyser ? this.analyser.fftSize : 512;
+      if (!this._freqBuf || this._freqBuf.length !== bufferLength) {
+        this._freqBuf = new Uint8Array(bufferLength);
+      }
+      if (!this._timeBuf || this._timeBuf.length !== fftSize) {
+        this._timeBuf = new Uint8Array(fftSize);
+      }
+      const freqData = this._freqBuf;
+      const timeData = this._timeBuf;
+      let hasRealAudio = false;
 
       if (this.analyser && this.isPlaying) {
         this.analyser.getByteFrequencyData(freqData);
@@ -32891,51 +33169,53 @@ const GymMusic = {
         }
       }
 
-      // Sub-Bass energy computation for HUD reactivity & ambient lighting
       let bassSum = 0;
-      for (let i = 0; i < 10; i++) bassSum += freqData[i];
+      if (this.isPlaying) {
+        for (let i = 0; i < 10; i++) bassSum += freqData[i];
+      }
       const bassAvg = bassSum / 10;
       const bassRatio = Math.min(1.0, bassAvg / 255);
 
       // Modulate ambient mesh opacity to bass impact
       const ambientMesh = document.querySelector('.ambient-mesh-canvas');
-      if (ambientMesh && this.isPlaying) {
-        ambientMesh.style.opacity = String(Math.min(1.0, 0.45 + bassRatio * 0.55));
+      if (ambientMesh) {
+        ambientMesh.style.opacity = this.isPlaying ? String(Math.min(1.0, 0.45 + bassRatio * 0.55)) : '0.45';
       }
 
       // HUD Vibration & Bass Shockwave triggers
       const setHud = document.getElementById('setMusicGraphicsHUD');
       const focusHud = document.getElementById('fullscreenFocusHUD');
-      if (setHud && setHud.classList.contains('active') && !setHud.classList.contains('docked')) {
+      if (setHud && this.isPlaying && setHud.classList.contains('active') && !setHud.classList.contains('docked')) {
         setHud.classList.toggle('hud-heavy-bass', bassAvg > 125);
       } else if (setHud) {
         setHud.classList.remove('hud-heavy-bass');
       }
 
-      if (focusHud && focusHud.classList.contains('active')) {
+      if (focusHud && this.isPlaying && focusHud.classList.contains('active')) {
         focusHud.classList.toggle('hud-heavy-bass', bassAvg > 125);
       } else if (focusHud) {
         focusHud.classList.remove('hud-heavy-bass');
       }
 
-      // Telemetry updates
-      const bpmEl = document.getElementById('visBpmPill');
-      const energyEl = document.getElementById('visEnergyPill');
-      if (bpmEl) bpmEl.innerText = (this.tempoBpm || 128) + ' BPM';
-      if (energyEl) energyEl.innerText = 'ENERGY: ' + Math.min(100, Math.round(bassRatio * 135)) + '%';
+      // Telemetry updates (skip DOM write if text unchanged)
+      const bpmText = (this.tempoBpm || 128) + ' BPM';
+      const energyText = 'ENERGY: ' + (this.isPlaying ? Math.min(100, Math.round(bassRatio * 135)) : 0) + '%';
+      if (this._lastVisBpmText !== bpmText) {
+        this._lastVisBpmText = bpmText;
+        const bpmEl = document.getElementById('visBpmPill');
+        if (bpmEl) bpmEl.innerText = bpmText;
+      }
+      if (this._lastVisEnergyText !== energyText) {
+        this._lastVisEnergyText = energyText;
+        const energyEl = document.getElementById('visEnergyPill');
+        if (energyEl) energyEl.innerText = energyText;
+      }
 
-      // RENDER EACH ACTIVE CANVAS INDIVIDUALLY WITH TAILORED RESOLUTION & STYLING
-      activeCanvases.forEach(({ canvas, rect }) => {
+      // Phase 2: Render each active canvas
+      activeCanvases.forEach(({ canvas, cssW, cssH, targetW, targetH }) => {
         const isMiniIsland = (canvas.id === 'islandMiniSpectrumCanvas');
         const isMiniDock = (canvas.id === 'dockMiniSpectrumCanvas');
         const isFullScreenHud = (canvas.id === 'onScreenSetCanvas' && !canvas.closest('.docked'));
-
-        // Hi-DPI Crisp Retina Scaling: Only reallocate buffer when dimensions actually change
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const cssW = Math.max(10, Math.round(rect.width));
-        const cssH = Math.max(8, Math.round(rect.height));
-        const targetW = Math.round(cssW * dpr);
-        const targetH = Math.round(cssH * dpr);
 
         if (canvas.width !== targetW || canvas.height !== targetH) {
           canvas.width = targetW;
@@ -34769,19 +35049,28 @@ if (typeof window !== 'undefined') {
       init() {
         this.canvas = document.getElementById('globalFxCanvas');
         if (!this.canvas) return;
-        this.ctx = this.canvas.getContext('2d');
+        if (!this.ctx) this.ctx = this.canvas.getContext('2d');
         this.resize();
-        window.addEventListener('resize', () => this.resize());
+        if (!this._initialized) {
+          this._initialized = true;
+          window.addEventListener('resize', () => this.resize());
+        }
       },
 
       resize() {
         if (!this.canvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
         this.width = window.innerWidth;
         this.height = window.innerHeight;
-        this.canvas.width = this.width * (window.devicePixelRatio || 1);
-        this.canvas.height = this.height * (window.devicePixelRatio || 1);
+        const targetW = Math.round(this.width * dpr);
+        const targetH = Math.round(this.height * dpr);
+        if (this.canvas.width !== targetW || this.canvas.height !== targetH) {
+          this.canvas.width = targetW;
+          this.canvas.height = targetH;
+        }
         if (this.ctx) {
-          this.ctx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
+          if (typeof this.ctx.setTransform === 'function') this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          else this.ctx.scale(dpr, dpr);
         }
       },
 
@@ -35817,6 +36106,155 @@ if (typeof window !== 'undefined') {
     }
 
     // ==========================================
+    // ==========================================
+    // SHARED OLYMPIC PLATE MATH, TELEMETRY & PR ENGINE
+    // ==========================================
+    const OLYMPIC_PLATE_DENOMS = [
+      { wt: 25, cls: 'plate-25', name: '25kg (Red)' },
+      { wt: 20, cls: 'plate-20', name: '20kg (Blue)' },
+      { wt: 15, cls: 'plate-15', name: '15kg (Yellow)' },
+      { wt: 10, cls: 'plate-10', name: '10kg (Green)' },
+      { wt: 5,  cls: 'plate-5',  name: '5kg (White)' },
+      { wt: 2.5, cls: 'plate-2-5', name: '2.5kg (Black)' },
+      { wt: 1.25, cls: 'plate-1-25', name: '1.25kg (Chrome)' }
+    ];
+
+    function computePerSidePlateBreakdown(totalTarget, barWeight = 20) {
+      const target = Math.max(0, parseFloat(String(totalTarget).replace(/[^0-9.]/g, '')) || 0);
+      const bar = Math.max(0, parseFloat(barWeight) || 0);
+      if (target < bar) {
+        return { valid: false, totalTarget: target, barWeight: bar, perSide: 0, loadedPlates: [], plateCounts: {}, remaining: 0 };
+      }
+      const perSide = (target - bar) / 2;
+      let remaining = perSide;
+      const loadedPlates = [];
+      const plateCounts = {};
+      for (const p of OLYMPIC_PLATE_DENOMS) {
+        while (remaining >= p.wt - 0.001) {
+          loadedPlates.push(p);
+          plateCounts[p.wt] = (plateCounts[p.wt] || 0) + 1;
+          remaining = Math.round((remaining - p.wt) * 100) / 100;
+        }
+      }
+      return { valid: true, totalTarget: target, barWeight: bar, perSide, loadedPlates, plateCounts, remaining };
+    }
+
+    function formatPerSidePlatesText(targetWeight, barWeight = 20) {
+      const numWt = parseFloat(String(targetWeight).replace(/[^0-9.]/g, '')) || 0;
+      if (numWt < barWeight) return '';
+      if (numWt === barWeight) return 'Empty 20kg Bar';
+      const info = computePerSidePlateBreakdown(numWt, barWeight);
+      const parts = Object.entries(info.plateCounts)
+        .sort((a, b) => Number(b[0]) - Number(a[0]))
+        .map(([wt, count]) => (count > 1 ? `${count}×${wt}` : `${wt}`));
+      if (parts.length === 0) return info.remaining > 0 ? `+${info.remaining}kg/side` : '';
+      const remNote = info.remaining > 0.05 ? ` (+${info.remaining}kg)` : '';
+      return `${parts.join(' + ')} kg${remNote}`;
+    }
+
+    function updateExerciseCardPlatePill(setKey, newWt) {
+      const m = String(setKey || '').match(/^(d\d+_ex.+?)_s\d+$/);
+      if (!m) return;
+      const prefix = m[1];
+      const pill = document.getElementById(`cardPlatePill_${prefix}`);
+      const valEl = document.getElementById(`cardPlateVal_${prefix}`);
+      if (!pill || !valEl) return;
+      const txt = formatPerSidePlatesText(newWt, 20);
+      if (txt) {
+        valEl.innerText = txt;
+        pill.style.display = 'inline-flex';
+      } else {
+        pill.style.display = 'none';
+      }
+    }
+
+    function updateSessionTelemetryBanner(day = currentDay) {
+      const d = Number(day || currentDay || 1);
+      const plan = typeof getDayPlan === 'function' ? getDayPlan(d) : null;
+      const setsEl = document.getElementById('sessStatSets');
+      const tonEl = document.getElementById('sessStatTonnage');
+      const e1rmEl = document.getElementById('sessStatE1rm');
+      const kcalEl = document.getElementById('sessStatKcal');
+      if (!plan || !setsEl) return;
+
+      const userWt = (typeof userProfile !== 'undefined' && userProfile?.weight) ? userProfile.weight : 74;
+      const effBodyWt = Math.round(userWt * 0.65);
+      let totalPrescribed = 0;
+      let doneSets = 0;
+      let sessionTonnage = 0;
+      let peakExternalE1RM = 0;
+      let anyWeightedDone = false;
+
+      (plan.exercises || []).forEach(item => {
+        const setsCount = item.sets || 0;
+        totalPrescribed += setsCount;
+        for (let s = 1; s <= setsCount; s++) {
+          const logKey = `d${d}_ex${item.key}_s${s}`;
+          const entry = loggedSetData ? loggedSetData[logKey] : null;
+          if (entry && entry.done) {
+            doneSets++;
+            const wt = parseFloat(entry.wt) || 0;
+            const reps = parseInt(String(entry.reps).replace(/\D/g, ''), 10) || 10;
+            const effWt = wt > 0 ? wt : effBodyWt;
+            sessionTonnage += Math.round(effWt * reps);
+            if (wt > 0) {
+              anyWeightedDone = true;
+              const e1rm = Math.round(wt * (1 + Math.min(reps, 30) / 30) * 10) / 10;
+              if (e1rm > peakExternalE1RM) peakExternalE1RM = e1rm;
+            }
+          }
+        }
+      });
+
+      const estKcal = doneSets > 0 ? Math.round(doneSets * 8 + sessionTonnage * 0.012) : 0;
+      setsEl.innerText = `${doneSets} / ${totalPrescribed}`;
+      if (tonEl) tonEl.innerText = `${sessionTonnage.toLocaleString()} kg`;
+      if (e1rmEl) e1rmEl.innerText = doneSets === 0 ? '0 kg' : (anyWeightedDone ? `${peakExternalE1RM} kg` : 'Bodyweight');
+      if (kcalEl) kcalEl.innerText = `${estKcal} kcal`;
+    }
+
+    function computeHistoricalBestE1RM(exKey, excludeDay) {
+      let bestE1RM = 0;
+      let bestWeight = 0;
+      let bestReps = 0;
+      if (!loggedSetData || !exKey) return { bestE1RM, bestWeight, bestReps };
+      const needle = `_ex${exKey}_s`;
+      const excl = `d${excludeDay}_`;
+      for (const [k, v] of Object.entries(loggedSetData)) {
+        if (!v || !v.done || k.startsWith(excl) || !k.includes(needle)) continue;
+        const wt = parseFloat(v.wt) || 0;
+        const reps = parseInt(String(v.reps).replace(/\D/g, ''), 10) || 0;
+        if (wt <= 0 || reps <= 0) continue;
+        const e1rm = Math.round(wt * (1 + Math.min(reps, 30) / 30) * 10) / 10;
+        if (e1rm > bestE1RM) bestE1RM = e1rm;
+        if (wt > bestWeight) { bestWeight = wt; bestReps = reps; }
+      }
+      return { bestE1RM, bestWeight, bestReps };
+    }
+
+    function checkAndCelebrateSetPR(exKey, setDay, wtRaw, repsRaw) {
+      const wt = parseFloat(wtRaw) || 0;
+      const reps = parseInt(String(repsRaw).replace(/\D/g, ''), 10) || 0;
+      if (!exKey || wt <= 0 || reps <= 0) return false;
+      const hist = computeHistoricalBestE1RM(exKey, setDay);
+      if (hist.bestE1RM <= 0) return false;
+      const newE1RM = Math.round(wt * (1 + Math.min(reps, 30) / 30) * 10) / 10;
+      const isPR = newE1RM > hist.bestE1RM || (wt > hist.bestWeight && reps >= hist.bestReps);
+      if (!isPR) return false;
+
+      if (!window._sessionCelebratedPRs) window._sessionCelebratedPRs = new Set();
+      const dedupKey = `d${setDay}_ex${exKey}_${newE1RM}`;
+      if (window._sessionCelebratedPRs.has(dedupKey)) return false;
+      window._sessionCelebratedPRs.add(dedupKey);
+
+      const exName = (typeof CATALOG !== 'undefined' && CATALOG[exKey]?.name) ? CATALOG[exKey].name : exKey;
+      if (typeof SoundFX !== 'undefined' && SoundFX.playLevelUpChime) SoundFX.playLevelUpChime();
+      if (typeof showCelebrationBanner === 'function') {
+        showCelebrationBanner('🏆 NEW ALL-TIME PR!', `${exName}: ${wt}kg × ${reps} reps (${newE1RM} kg e1RM vs prev ${hist.bestE1RM} kg)`);
+      }
+      return true;
+    }
+
     // 100X BARBELL & DUMBBELL PLATE LOADING ENGINE
     // ==========================================
     function calculatePlateLoading() {
@@ -35828,56 +36266,25 @@ if (typeof window !== 'undefined') {
 
       if (!targetWeightInput || !barSelect || !visualizer) return;
 
-      const totalTarget = Math.max(0, parseFloat(targetWeightInput.value) || 0);
-      const barWeight = parseFloat(barSelect.value) || 0;
+      const breakdown = computePerSidePlateBreakdown(targetWeightInput.value, barSelect.value);
+      const { totalTarget, barWeight, perSide, loadedPlates, plateCounts, remaining } = breakdown;
 
-      if (totalTarget < barWeight) {
+      if (!breakdown.valid) {
         if (perSideLabel) perSideLabel.innerText = '0.0 kg / side';
         visualizer.innerHTML = `<div style="color: var(--rose); font-size: 0.85rem; font-weight:700;">⚠️ Target weight (${totalTarget}kg) is lighter than bar (${barWeight}kg).</div>`;
         if (summaryText) summaryText.innerText = 'Empty bar or decrease barbell baseline weight.';
         return;
       }
 
-      const netWeight = totalTarget - barWeight;
-      const perSide = netWeight / 2;
-
       if (perSideLabel) {
         perSideLabel.innerText = `${perSide.toFixed(2)} kg / side`;
       }
 
-      // Olympic standard denominations available per side (kg)
-      const plateDenoms = [
-        { wt: 25, cls: 'plate-25', name: '25kg (Red)' },
-        { wt: 20, cls: 'plate-20', name: '20kg (Blue)' },
-        { wt: 15, cls: 'plate-15', name: '15kg (Yellow)' },
-        { wt: 10, cls: 'plate-10', name: '10kg (Green)' },
-        { wt: 5,  cls: 'plate-5',  name: '5kg (White)' },
-        { wt: 2.5, cls: 'plate-2-5', name: '2.5kg (Black)' },
-        { wt: 1.25, cls: 'plate-1-25', name: '1.25kg (Chrome)' }
-      ];
-
-      let remaining = perSide;
-      const loadedPlates = [];
-      const plateCounts = {};
-
-      for (const p of plateDenoms) {
-        while (remaining >= p.wt - 0.001) {
-          loadedPlates.push(p);
-          plateCounts[p.wt] = (plateCounts[p.wt] || 0) + 1;
-          remaining = Math.round((remaining - p.wt) * 100) / 100;
-        }
-      }
-
-      // Render Barbell Visualizer (Left sleeve + Bar shaft + Right sleeve)
       let platesLeftHtml = '';
       let platesRightHtml = '';
-
-      // Outer to inner or inner to outer
-      // Left side: discs loaded from inside collar outward
       [...loadedPlates].reverse().forEach(p => {
         platesLeftHtml += `<div class="plate-disc ${p.cls}" title="${p.name}">${p.wt}</div>`;
       });
-
       loadedPlates.forEach(p => {
         platesRightHtml += `<div class="plate-disc ${p.cls}" title="${p.name}">${p.wt}</div>`;
       });
@@ -35896,9 +36303,8 @@ if (typeof window !== 'undefined') {
         </div>
       `;
 
-      // Summary string
       const breakdownItems = [];
-      for (const [wt, count] of Object.entries(plateCounts)) {
+      for (const [wt, count] of Object.entries(plateCounts).sort((a, b) => Number(b[0]) - Number(a[0]))) {
         breakdownItems.push(`${count}×${wt}kg`);
       }
 
@@ -36578,8 +36984,90 @@ if (typeof window !== 'undefined') {
       localStorage.setItem('gym_volume_logs', JSON.stringify(volumeLogs));
     }
 
+    function renderAcwrAnalyticsCard(tonnageMap) {
+      const ratioEl = document.getElementById('acwrRatioValue');
+      const statusEl = document.getElementById('acwrStatusPill');
+      const acuteEl = document.getElementById('acwrAcuteLoad');
+      const chronicEl = document.getElementById('acwrChronicLoad');
+      const recEl = document.getElementById('acwrRecommendation');
+      const fillEl = document.getElementById('acwrGaugeFill');
+      if (!ratioEl || !statusEl) return;
+
+      const map = tonnageMap || (typeof getAllDailyTonnageMap === 'function' ? getAllDailyTonnageMap() : new Map());
+      const anchor = Math.max(1, Number(typeof currentDay !== 'undefined' ? currentDay : 1));
+      const fallbackDayLoad = Math.round(((typeof userProfile !== 'undefined' && userProfile?.weight) ? userProfile.weight : 74) * 25);
+
+      const getDayVol = (d) => {
+        const entry = map.get(d);
+        if (entry && entry.tonnage > 0) return entry.tonnage;
+        return (typeof completedDays !== 'undefined' && completedDays.has(d)) ? fallbackDayLoad : 0;
+      };
+
+      const acuteStart = Math.max(1, anchor - 6);
+      let acute7d = 0;
+      for (let d = acuteStart; d <= anchor; d++) acute7d += getDayVol(d);
+
+      const chronicStart = Math.max(1, anchor - 27);
+      const chronicDays = Math.max(7, anchor - chronicStart + 1);
+      let chronicTotal = 0;
+      for (let d = chronicStart; d <= anchor; d++) chronicTotal += getDayVol(d);
+      const chronicWeeklyAvg = Math.round(chronicTotal / (chronicDays / 7));
+
+      if (acuteEl) acuteEl.innerText = `${acute7d.toLocaleString()} kg`;
+      if (chronicEl) chronicEl.innerText = `${chronicWeeklyAvg.toLocaleString()} kg`;
+
+      if (chronicWeeklyAvg <= 0) {
+        ratioEl.innerText = '0.00x';
+        ratioEl.style.color = 'var(--text-muted)';
+        statusEl.innerText = 'NO LOGGED LOAD';
+        statusEl.style.color = 'var(--text-muted)';
+        statusEl.style.borderColor = 'rgba(255,255,255,0.12)';
+        if (recEl) recEl.innerText = 'Complete sets or mark workout days complete to calibrate your Acute:Chronic Workload Ratio.';
+        if (fillEl) { fillEl.style.width = '0%'; fillEl.style.background = '#64748b'; }
+        return;
+      }
+
+      const ratio = Math.round((acute7d / chronicWeeklyAvg) * 100) / 100;
+      ratioEl.innerText = `${ratio.toFixed(2)}x`;
+      if (fillEl) fillEl.style.width = `${Math.min(100, Math.round((ratio / 2.0) * 100))}%`;
+
+      if (ratio < 0.80) {
+        ratioEl.style.color = '#d99b26';
+        statusEl.innerText = 'UNDER-STIMULATED';
+        statusEl.style.color = '#d99b26';
+        statusEl.style.borderColor = 'rgba(217, 155, 38, 0.4)';
+        if (fillEl) fillEl.style.background = '#d99b26';
+        if (recEl) recEl.innerText = 'Weekly volume dipped below your 28-day baseline. Add 1 working set per primary compound lift.';
+      } else if (ratio <= 1.30) {
+        ratioEl.style.color = '#2e9e6b';
+        statusEl.innerText = 'OPTIMAL SWEET SPOT';
+        statusEl.style.color = '#2e9e6b';
+        statusEl.style.borderColor = 'rgba(46, 158, 107, 0.4)';
+        if (fillEl) fillEl.style.background = '#2e9e6b';
+        if (recEl) recEl.innerText = 'Workload ramp is inside the 0.80–1.30x performance sweet spot. Maintain progression.';
+      } else if (ratio <= 1.50) {
+        ratioEl.style.color = '#5fa8d3';
+        statusEl.innerText = 'HIGH OVERLOAD RAMP';
+        statusEl.style.color = '#5fa8d3';
+        statusEl.style.borderColor = 'rgba(95, 168, 211, 0.4)';
+        if (fillEl) fillEl.style.background = '#5fa8d3';
+        if (recEl) recEl.innerText = 'Aggressive short-term volume spike. Prioritize sleep, hydration, and strict RIR 1–2 technique.';
+      } else {
+        ratioEl.style.color = '#f43f5e';
+        statusEl.innerText = 'DELOAD RECOMMENDED';
+        statusEl.style.color = '#f43f5e';
+        statusEl.style.borderColor = 'rgba(244, 63, 94, 0.4)';
+        if (fillEl) fillEl.style.background = '#f43f5e';
+        if (recEl) recEl.innerText = 'Acute tonnage exceeds 1.5x chronic capacity. Scale volume to 85% readiness or take active recovery.';
+      }
+    }
+
     function renderVolumeChart() {
       const container = document.getElementById('volumeChartContainer');
+      const tonnageMap = typeof getAllDailyTonnageMap === 'function' ? getAllDailyTonnageMap() : new Map();
+      if (typeof renderAcwrAnalyticsCard === 'function') {
+        renderAcwrAnalyticsCard(tonnageMap);
+      }
       if (!container) return;
 
       const totalCompleted = completedDays.size;
